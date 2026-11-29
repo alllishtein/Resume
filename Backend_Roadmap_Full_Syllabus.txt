@@ -1,0 +1,4312 @@
+################################################################################
+#  Backend Engineering Mastery Roadmap
+#  سرفصل‌های کامل ۱۳ مرحله
+#  مسیر Senior .NET Backend Engineer تا Backend Tech Lead
+################################################################################
+
+ترتیب پیشنهادی یادگیری از پایه تا رهبری فنی:
+
+  Phase 01 — Computer Science & Engineering Fundamentals      (اولویت: بسیار بالا)
+  Phase 02 — C# Deep Mastery                                   (اولویت: بسیار بالا)
+  Phase 03 — .NET Runtime & Internals                          (اولویت: بسیار بالا)
+  Phase 04 — ASP.NET Core Deep Mastery                         (اولویت: بسیار بالا)
+  Phase 05 — Database Engineering                              (اولویت: بسیار بالا)
+  Phase 06 — Software Engineering & Design Patterns            (اولویت: بسیار بالا)
+  Phase 07 — Software Architecture                             (اولویت: بسیار بالا)
+  Phase 08 — Distributed Systems                               (اولویت: بسیار بالا)
+  Phase 09 — System Design                                     (اولویت: بسیار بالا)
+  Phase 10 — Performance & Observability                       (اولویت: بالا)
+  Phase 11 — Security Engineering                              (اولویت: بالا)
+  Phase 12 — DevOps & Cloud Native                             (اولویت: بالا)
+  Phase 13 — Technical Leadership                              (هدف نهایی)
+
+برای هر مرحله سه چیز مشخص شده است:
+  - چه موضوعاتی باید یاد بگیری؟
+  - چرا یادگیری آن‌ها مهم است؟
+  - پیش‌نیازشان چیست؟
+
+================================================================================
+Phase 01 — Computer Science & Engineering Fundamentals
+================================================================================
+
+اولویت: بسیار بالا
+پیش‌نیاز: پیش‌نیاز تمام مراحل
+
+این مرحله پایه مهندسی نرم‌افزار تو است. نمی‌خواهم فقط یک برنامه‌نویس C# باشی
+که چند کتابخانه را می‌شناسد؛ باید مفاهیم اصلی علوم کامپیوتر را هم بفهمی.
+
+--------------------------------------------------------------------------------
+1.1 — Computer Fundamentals
+--------------------------------------------------------------------------------
+- نحوه کار CPU
+- CPU Core و Thread
+- Clock Speed
+- Instruction Set
+- Registers
+- Cache Memory (L1, L2, L3)
+- RAM و Virtual Memory
+- تفاوت HDD و SSD
+- Binary و Hexadecimal
+- Bit و Byte
+- Endianness
+- Process و Thread
+- User Mode و Kernel Mode
+- System Calls
+- Context Switching
+- Interrupts
+
+--------------------------------------------------------------------------------
+1.2 — Operating Systems
+--------------------------------------------------------------------------------
+- Process چیست؟
+- Thread چیست؟
+- تفاوت Process و Thread
+- Process Scheduling
+- Thread Scheduling
+- Multitasking
+- Multithreading
+- Concurrency و Parallelism
+- Race Condition
+- Deadlock
+- Starvation
+- Mutex
+- Semaphore
+- SemaphoreSlim
+- Monitor و Lock
+- Critical Section
+- Atomic Operations
+- Memory Management
+- Virtual Memory
+- Stack و Heap
+- File Systems
+- I/O Operations
+- Blocking و Non-blocking I/O
+
+--------------------------------------------------------------------------------
+1.3 — Data Structures
+--------------------------------------------------------------------------------
+این قسمت برای حل مسائل، تحلیل Performance و انتخاب ساختار مناسب داده ضروری است.
+
+- Array
+- Linked List
+- Stack
+- Queue
+- Circular Queue
+- Hash Table
+- Dictionary
+- HashSet
+- Tree
+- Binary Tree
+- Binary Search Tree
+- AVL Tree
+- Red-Black Tree
+- Heap
+- Priority Queue
+- Trie
+- Graph
+- Adjacency Matrix
+- Adjacency List
+
+--------------------------------------------------------------------------------
+1.4 — Algorithms
+--------------------------------------------------------------------------------
+- Big O Notation
+- Time Complexity
+- Space Complexity
+- Best / Average / Worst Case
+- Linear Search
+- Binary Search
+- Bubble Sort
+- Selection Sort
+- Insertion Sort
+- Merge Sort
+- Quick Sort
+- Heap Sort
+- Recursion
+- Backtracking
+- Two Pointers
+- Sliding Window
+- BFS
+- DFS
+- Dijkstra
+- Dynamic Programming
+- Greedy Algorithms
+
+--------------------------------------------------------------------------------
+1.5 — Networking Fundamentals
+--------------------------------------------------------------------------------
+برای یک Backend Engineer این بخش بسیار مهم است.
+
+- OSI Model
+- TCP/IP Model
+- IP Address
+- Subnet
+- MAC Address
+- DNS
+- DHCP
+- ARP
+- TCP
+- UDP
+- TCP Three-Way Handshake
+- TCP Connection Termination
+- Ports
+- Sockets
+- HTTP
+- HTTPS
+- TLS / SSL
+- HTTP/1.1
+- HTTP/2
+- HTTP/3
+- HTTP Methods
+- HTTP Status Codes
+- HTTP Headers
+- Cookies
+- Sessions
+- CORS
+- Reverse Proxy
+- Forward Proxy
+- Load Balancer
+- CDN
+- WebSocket
+- gRPC
+- REST
+- DNS Resolution
+- Connection Pooling
+- Keep-Alive
+
+--------------------------------------------------------------------------------
+1.6 — Software Engineering Fundamentals
+--------------------------------------------------------------------------------
+- Compilation و Interpretation
+- Source Code و Machine Code
+- Compiler و Runtime
+- Static و Dynamic Typing
+- Strong و Weak Typing
+- Imperative و Declarative Programming
+- Procedural Programming
+- Object-Oriented Programming
+- Functional Programming
+- Abstraction
+- Encapsulation
+- Modularity
+- Coupling
+- Cohesion
+- Separation of Concerns
+- Technical Debt
+- Refactoring
+- Maintainability
+- Testability
+- Readability
+
+خروجی این مرحله: بتوانی اتفاقاتی را که در سطح سیستم‌عامل، حافظه، CPU و شبکه
+هنگام اجرای یک برنامه رخ می‌دهند، توضیح بدهی.
+
+================================================================================
+Phase 02 — C# Deep Mastery
+================================================================================
+
+اولویت: بسیار بالا
+پیش‌نیاز: Phase 01
+
+اینجا قرار است C# را واقعاً یاد بگیریم، نه صرفاً برای نوشتن Controller و Service.
+این بخش یکی از مهم‌ترین بخش‌های کل Roadmap است.
+
+--------------------------------------------------------------------------------
+2.1 — C# Language Fundamentals
+--------------------------------------------------------------------------------
+- C# Syntax
+- Variables
+- Constants
+- Data Types
+- Value Types
+- Reference Types
+- Primitive Types
+- Implicit و Explicit Conversion
+- Type Casting
+- Boxing و Unboxing
+- Nullable Value Types
+- Nullable Reference Types
+- Operators
+- Control Flow
+- Loops
+- Methods
+- Method Overloading
+- Optional Parameters
+- Named Arguments
+- Params
+- Ref و Out و In
+- Scope
+- Access Modifiers
+- Namespaces
+- Using Directives
+- Global Using
+- File-scoped Namespaces
+
+--------------------------------------------------------------------------------
+2.2 — Object-Oriented Programming
+--------------------------------------------------------------------------------
+- Class
+- Object
+- Constructor
+- Static Constructor
+- Instance Constructor
+- Destructor / Finalizer
+- Fields
+- Properties
+- Auto Properties
+- Init-only Properties
+- Readonly
+- Const
+- Static Members
+- Inheritance
+- Composition
+- Aggregation
+- Association
+- Polymorphism
+- Abstraction
+- Encapsulation
+- Abstract Class
+- Interface
+- Virtual
+- Override
+- New Keyword (Member Hiding)
+- Sealed
+- Partial Class
+- Nested Class
+- Object Initializers
+- Collection Initializers
+- Object Lifecycle
+
+--------------------------------------------------------------------------------
+2.3 — Advanced Types
+--------------------------------------------------------------------------------
+- Struct
+- Class
+- Record
+- Record Struct
+- Enum
+- Tuple
+- ValueTuple
+- Anonymous Types
+- Dynamic
+- Object
+- Nullable Types
+- Ref Struct
+- Readonly Struct
+- Static Class
+- Generic Types
+- Generic Methods
+- Generic Constraints
+- Covariance
+- Contravariance
+- Invariance
+- Type Parameters
+- Type Inference
+
+--------------------------------------------------------------------------------
+2.4 — Advanced C# Features
+--------------------------------------------------------------------------------
+- Pattern Matching
+- Switch Expressions
+- Property Patterns
+- List Patterns
+- Relational Patterns
+- Deconstruction
+- Extension Methods
+- Indexers
+- Operator Overloading
+- Expression-bodied Members
+- Lambda Expressions
+- Local Functions
+- Delegates
+- Multicast Delegates
+- Events
+- Event Handlers
+- Anonymous Methods
+- Expression Trees
+- Attributes
+- Reflection
+- Dynamic Binding
+- Source Generators
+- Partial Methods
+- Required Members
+- Primary Constructors
+- Collection Expressions
+- Global Usings
+- nameof
+- typeof
+- default
+- is و as
+
+--------------------------------------------------------------------------------
+2.5 — Collections & LINQ
+--------------------------------------------------------------------------------
+- IEnumerable
+- IEnumerator
+- ICollection
+- IList
+- IReadOnlyCollection
+- IReadOnlyList
+- IQueryable
+- Array
+- List
+- Dictionary
+- HashSet
+- Queue
+- Stack
+- LinkedList
+- ConcurrentDictionary
+- ConcurrentQueue
+- Immutable Collections
+- Frozen Collections
+- Collection Performance
+- LINQ
+- Deferred Execution
+- Immediate Execution
+- Lazy Evaluation
+- Projection
+- Filtering
+- Grouping
+- Joining
+- Ordering
+- Aggregation
+- Select
+- SelectMany
+- Where
+- Any
+- All
+- First
+- FirstOrDefault
+- Single
+- SingleOrDefault
+- GroupBy
+- Join
+- GroupJoin
+- Aggregate
+- Distinct
+- ToDictionary
+- ToLookup
+- Count vs Any
+- Multiple Enumeration
+- IQueryable vs IEnumerable
+- Expression vs Func
+
+--------------------------------------------------------------------------------
+2.6 — Exception Handling
+--------------------------------------------------------------------------------
+- Exception Hierarchy
+- Try / Catch / Finally
+- Throw
+- Throw vs Throw ex
+- Custom Exceptions
+- Inner Exception
+- Exception Filters
+- Global Exception Handling
+- Exception Performance
+- When to Throw Exceptions
+- Result Pattern
+- Error Handling Strategies
+
+--------------------------------------------------------------------------------
+2.7 — Async Programming
+--------------------------------------------------------------------------------
+این بخش را بسیار عمیق کار خواهیم کرد.
+
+مفاهیم پایه:
+- Synchronous vs Asynchronous
+- Blocking vs Non-blocking
+- I/O-bound vs CPU-bound
+- Concurrency vs Parallelism vs Asynchrony
+- چرا Async به معنی ایجاد Thread جدید نیست؟
+- Task
+- Task<T>
+- ValueTask
+- ValueTask<T>
+- Task.CompletedTask
+- Task.FromResult
+- Task.FromCanceled / Task.FromException
+- async / await
+- Async Method Return Types (Task, Task<T>, ValueTask, void, IAsyncEnumerable<T>)
+- Async Lambda
+- Async Local Functions
+
+داخل Compiler و Runtime:
+- Async State Machine
+- IAsyncStateMachine
+- AsyncTaskMethodBuilder
+- AsyncMethodBuilder Attribute
+- Awaitable / Awaiter Pattern
+- GetAwaiter
+- IsCompleted / OnCompleted / UnsafeOnCompleted / GetResult
+- تبدیل async method به struct و class توسط Compiler
+- Boxing و Allocation در State Machine
+- Synchronous Completion Fast Path
+- Continuation
+- Task Continuation (ContinueWith)
+- TaskContinuationOptions
+- Task Lifecycle و Task Status
+
+Context ها:
+- SynchronizationContext
+- ASP.NET Core و نبود SynchronizationContext
+- UI SynchronizationContext
+- TaskScheduler
+- ExecutionContext
+- Context Capture
+- ConfigureAwait(true/false)
+- ConfigureAwait در Library Code و Application Code
+- AsyncLocal و ExecutionContext Flow
+- SuppressFlow
+
+ساخت و کنترل Task:
+- Task.Run
+- Task.Run vs Task.Factory.StartNew
+- Task.Delay
+- Task.Yield
+- Task.WhenAll
+- Task.WhenAny
+- Task.WhenEach
+- Task.WaitAsync
+- Task.Wait / Task.Result / GetAwaiter().GetResult()
+- TaskCompletionSource
+- TaskCreationOptions
+- Task.Run در ASP.NET Core و چرا معمولاً اشتباه است
+- Fire and Forget
+- Async Void و دلیل خطرناک بودن آن
+- Async over Sync
+- Sync over Async
+- Deadlock در Async Code
+- Async Lazy
+- Async Initialization Patterns
+
+Exception و Cancellation:
+- Async Exception Handling
+- AggregateException
+- Exception در Task.WhenAll
+- Unobserved Task Exception
+- CancellationToken
+- CancellationTokenSource
+- Linked CancellationTokenSource
+- Cooperative Cancellation
+- OperationCanceledException
+- Timeout با CancelAfter
+- CancellationToken Propagation
+- RequestAborted در ASP.NET Core
+- Cleanup بعد از Cancellation
+
+Async Streams و Resource Management:
+- IAsyncEnumerable<T>
+- await foreach
+- EnumeratorCancellation
+- IAsyncDisposable
+- await using
+- Async Streams در EF Core و API
+- Progress<T> و IProgress<T>
+
+Parallel و Concurrency Utilities:
+- Parallel.For
+- Parallel.ForEach
+- Parallel.ForEachAsync
+- MaxDegreeOfParallelism
+- PLINQ
+- Task Parallel Library (TPL)
+- TPL Dataflow
+- System.Threading.Channels
+- Bounded و Unbounded Channel
+- Producer / Consumer
+- Backpressure
+- SemaphoreSlim.WaitAsync به عنوان Async Lock
+- Async Coordination Primitives
+- PeriodicTimer
+- Async Queue
+
+ThreadPool و عملکرد:
+- ThreadPool
+- Worker Threads
+- I/O Completion Threads
+- Global Queue و Local Queue
+- Work Stealing
+- Thread Injection و Hill Climbing
+- ThreadPool Starvation
+- علائم، علل و روش تشخیص ThreadPool Starvation
+- Blocking Calls در ThreadPool
+- Async در ASP.NET Core زیر بار سنگین
+- Async Best Practices
+- Async Anti-patterns
+
+--------------------------------------------------------------------------------
+2.8 — Multithreading & Concurrency
+--------------------------------------------------------------------------------
+- Thread
+- Thread Lifecycle
+- Foreground و Background Threads
+- Thread Priority
+- ThreadPool
+- Thread Safety
+- Shared State
+- Race Condition
+- Data Race
+- Deadlock
+- Livelock
+- Starvation
+- lock Statement
+- Monitor
+- System.Threading.Lock
+- Mutex
+- Named Mutex
+- Semaphore
+- SemaphoreSlim
+- ReaderWriterLockSlim
+- SpinLock
+- SpinWait
+- Interlocked
+- Volatile
+- Memory Barriers
+- .NET Memory Model
+- Instruction Reordering
+- Double-checked Locking
+- Lazy<T>
+- LazyThreadSafetyMode
+- ThreadStatic
+- ThreadLocal<T>
+- AsyncLocal<T>
+- ManualResetEvent
+- ManualResetEventSlim
+- AutoResetEvent
+- CountdownEvent
+- Barrier
+- Lock-free Programming
+- Compare-And-Swap
+- Concurrent Collections
+- ConcurrentBag
+- BlockingCollection
+- Immutability به عنوان راه حل Concurrency
+- Thread-safe Design
+- Parallel Patterns
+- Concurrency Bugs و روش‌های Debug
+
+--------------------------------------------------------------------------------
+2.9 — Memory, Performance & Low-level C#
+--------------------------------------------------------------------------------
+- Stack vs Heap در C#
+- Memory Layout of Value Types و Reference Types
+- Object Header و Method Table
+- Struct vs Class از دید Performance
+- Defensive Copies
+- in Parameters
+- ref Returns
+- ref Locals
+- ref Fields
+- ref Struct
+- Span<T>
+- ReadOnlySpan<T>
+- Memory<T>
+- ReadOnlyMemory<T>
+- stackalloc
+- ArrayPool<T>
+- MemoryPool<T>
+- ObjectPool
+- CollectionsMarshal
+- MemoryMarshal
+- Unsafe Class
+- unsafe Code
+- Pointers
+- fixed
+- Pinning
+- Marshalling Basics
+- IDisposable
+- Dispose Pattern
+- Finalizer
+- SafeHandle
+- using Declaration
+- GC Basics (جزئیات در Phase 03)
+- Allocation Reduction
+- Boxing Avoidance
+- Closure Allocation
+- static Lambda
+- Struct Enumerator
+- LINQ Allocation
+- Generic Math
+- SIMD Basics
+- Vector<T>
+- Benchmarking Basics
+
+--------------------------------------------------------------------------------
+2.10 — Strings, Text, Date/Time & Numbers
+--------------------------------------------------------------------------------
+- string
+- String Immutability
+- String Interning
+- char
+- StringBuilder
+- string.Create
+- Interpolated String Handlers
+- Raw String Literals
+- UTF-8 String Literals
+- Encoding (ASCII, UTF-8, UTF-16, UTF-32)
+- Unicode
+- Culture
+- CultureInfo
+- InvariantCulture
+- Globalization
+- String Comparison
+- Ordinal vs Culture-sensitive Comparison
+- String Normalization
+- Formatting
+- Parsing
+- TryParse
+- Regex
+- Source-generated Regex
+- Regex Performance و ReDoS
+- DateTime
+- DateTimeOffset
+- DateOnly
+- TimeOnly
+- TimeSpan
+- TimeZoneInfo
+- UTC و Local Time
+- TimeProvider
+- int / long / short / byte
+- float / double
+- decimal
+- Floating-point Precision
+- Rounding
+- BigInteger
+- Int128
+- Half
+- Math
+- checked و unchecked
+- Overflow
+- Random
+- RandomNumberGenerator
+- Guid
+- UUID v7
+- Enum Flags
+- BitOperations
+
+--------------------------------------------------------------------------------
+2.11 — I/O, Streams & Serialization
+--------------------------------------------------------------------------------
+- File
+- Directory
+- Path
+- FileInfo
+- FileStream
+- Stream
+- MemoryStream
+- StreamReader و StreamWriter
+- BinaryReader و BinaryWriter
+- Buffering
+- Async File I/O
+- File Locking
+- System.IO.Pipelines
+- PipeReader و PipeWriter
+- System.Text.Json
+- JsonSerializerOptions
+- Custom JsonConverter
+- JSON Source Generator
+- Utf8JsonReader و Utf8JsonWriter
+- JsonDocument و JsonNode
+- Polymorphic Serialization
+- Newtonsoft.Json
+- XML Serialization
+- Protobuf
+- MessagePack
+- Serialization Security
+- Binary Serialization و دلیل حذف BinaryFormatter
+- Compression (GZip, Brotli, Deflate)
+- Base64
+- Hashing
+- Streaming Large Data
+
+--------------------------------------------------------------------------------
+2.12 — Object Contracts & Core Interfaces
+--------------------------------------------------------------------------------
+- Object.Equals
+- Object.GetHashCode
+- Object.ToString
+- == Operator
+- Reference Equality vs Value Equality
+- IEquatable<T>
+- IComparable<T>
+- IComparer<T>
+- IEqualityComparer<T>
+- IFormattable
+- IFormatProvider
+- IConvertible
+- ICloneable و مشکلات آن
+- IDisposable
+- IAsyncDisposable
+- IEnumerable<T>
+- IObservable<T> و IObserver<T>
+- INotifyPropertyChanged
+- Equality در Record
+- with Expression
+- Immutability
+- Value Object در C#
+- Default Interface Methods
+- Static Abstract Members in Interfaces
+- Generic Math Interfaces
+- Marker Interface
+- Interface Segregation در عمل
+- Explicit Interface Implementation
+
+--------------------------------------------------------------------------------
+2.13 — Modern C# (از C# 8 تا C# 14)
+--------------------------------------------------------------------------------
+- Nullable Reference Types
+- Ranges و Indices
+- Async Streams
+- Default Interface Methods
+- Records
+- Init-only Setters
+- Top-level Statements
+- Target-typed new
+- File-scoped Namespaces
+- Global Usings
+- Extended Property Patterns
+- Required Members
+- Raw String Literals
+- List Patterns
+- Generic Attributes
+- Generic Math
+- UTF-8 String Literals
+- Primary Constructors
+- Collection Expressions
+- Alias Any Type
+- Inline Arrays
+- Optional Parameters در Lambda
+- params Collections
+- field Keyword
+- Extension Members
+- Null-conditional Assignment
+- Partial Properties
+- ref struct Interfaces
+- C# Language Version و Target Framework
+- .NET Release Cadence
+- LTS و STS
+- خواندن Release Notes و Breaking Changes
+- Preview Features
+
+--------------------------------------------------------------------------------
+2.14 — Tooling & Project System
+--------------------------------------------------------------------------------
+- dotnet CLI
+- SDK-style Project
+- csproj
+- Solution (.sln / .slnx)
+- Target Framework
+- NuGet
+- Package Reference
+- Central Package Management
+- Directory.Build.props
+- Directory.Packages.props
+- Roslyn Analyzers
+- .editorconfig
+- Nullable Setting
+- Warnings as Errors
+- Debugging
+- Breakpoints و Conditional Breakpoints
+- Hot Reload
+- dotnet watch
+- User Secrets
+- Visual Studio و Rider
+- VS Code
+- ILSpy و dnSpy
+- SharpLab
+- LINQPad
+- Git Basics
+
+خروجی این مرحله: بتوانی C# را در سطح Compiler و Runtime توضیح بدهی؛ مثلاً بدانی
+await دقیقاً چه کدی تولید می‌کند، چرا یک Struct یا Class برای مسئله‌ای مناسب‌تر
+است، چرا Deadlock رخ می‌دهد و چرا ThreadPool Starvation اتفاق می‌افتد.
+
+================================================================================
+Phase 03 — .NET Runtime & Internals
+================================================================================
+
+اولویت: بسیار بالا
+پیش‌نیاز: Phase 01 و Phase 02
+
+اینجا زیر پوسته .NET را می‌بینیم: کد C# چطور به IL تبدیل می‌شود، JIT چه می‌کند،
+GC چگونه حافظه را مدیریت می‌کند و ThreadPool چطور کار می‌کند. بدون این مرحله،
+تحلیل مشکلات Performance و Memory Leak فقط حدس زدن خواهد بود.
+
+--------------------------------------------------------------------------------
+3.1 — .NET Platform Architecture
+--------------------------------------------------------------------------------
+- .NET Framework vs .NET Core vs .NET (Unified) vs .NET Standard vs Mono
+- CLR (Common Language Runtime)
+- CTS (Common Type System)
+- CLS (Common Language Specification)
+- BCL (Base Class Library)
+- CIL / IL / MSIL
+- Assembly
+- Metadata
+- Manifest
+- Assembly Loading
+- AssemblyLoadContext
+- Strong Naming
+- Assembly Versioning
+- Target Framework Moniker (TFM)
+- Runtime Identifier (RID)
+- runtimeconfig.json
+- deps.json
+- Host Resolver (hostfxr و hostpolicy)
+- Framework-dependent vs Self-contained Deployment
+- Single-file Deployment
+- Trimming
+- ReadyToRun (R2R)
+- Native AOT
+- محدودیت‌های Native AOT
+- Roll-forward Policy
+- Side-by-side Installation
+- .NET Release Cadence، LTS و STS
+
+--------------------------------------------------------------------------------
+3.2 — Compilation Pipeline: Roslyn, IL & JIT
+--------------------------------------------------------------------------------
+- Roslyn Compiler Platform
+- Syntax Tree
+- Semantic Model
+- Compiler Lowering
+- Compiler-generated Code (Closures, Iterators, Async, Lambdas)
+- IL Instructions پایه
+- Evaluation Stack
+- خواندن IL با ILSpy
+- JIT Compiler
+- Tiered Compilation
+- Tier-0 و Tier-1
+- On-Stack Replacement (OSR)
+- Dynamic PGO
+- Inlining
+- Devirtualization
+- Guarded Devirtualization
+- Loop Optimizations
+- Bounds Check Elimination
+- Escape Analysis و Stack Allocation
+- Hardware Intrinsics
+- Vectorization
+- ReadyToRun و Crossgen
+- Native AOT و ILC
+- JIT Disassembly
+- Startup Time vs Steady-state Performance
+- Warmup
+
+--------------------------------------------------------------------------------
+3.3 — Type System & Object Layout
+--------------------------------------------------------------------------------
+- Method Table
+- EEClass
+- Type Handle
+- Object Header
+- Sync Block
+- Object Memory Layout
+- Struct Layout
+- StructLayout و FieldOffset
+- Alignment و Padding
+- Virtual Method Dispatch
+- vtable
+- Interface Dispatch
+- Virtual Stub Dispatch
+- Static Fields
+- Type Initialization
+- beforefieldinit
+- Static Constructor Semantics
+- Boxing در سطح IL
+- Generics Under the Hood
+- Reified Generics
+- Shared Canonical Code برای Reference Types
+- Specialization برای Value Types
+- Type Loading
+- RuntimeHelpers
+- Type Safety و Verification
+
+--------------------------------------------------------------------------------
+3.4 — Memory Management & Garbage Collection
+--------------------------------------------------------------------------------
+- Managed Heap
+- Small Object Heap (SOH)
+- Large Object Heap (LOH)
+- Pinned Object Heap (POH)
+- Generations (Gen 0, Gen 1, Gen 2)
+- Allocation Context
+- Bump Pointer Allocation
+- GC Roots
+- Mark, Sweep, Compact
+- Card Table
+- Write Barrier
+- GC Regions
+- Generational Hypothesis
+- Workstation GC vs Server GC
+- Concurrent GC و Background GC
+- GC Modes و Latency Modes
+- Gen 0 Budget
+- Dynamic Adaptation To Application Sizes (DATAS)
+- GC Settings (GCHeapCount, GCHeapAffinitizeMask, GCConserveMemory, GCHeapHardLimit)
+- GC Pause
+- GC.Collect و چرا معمولاً نباید صدا زده شود
+- GC.TryStartNoGCRegion
+- GCSettings.LatencyMode
+- Memory Fragmentation
+- LOH Compaction
+- Finalization Queue
+- F-reachable Queue
+- Finalizer Thread
+- Dispose vs Finalize
+- WeakReference و WeakReference<T>
+- GCHandle
+- Pinned Objects
+- Memory Leak در .NET
+- علل رایج Leak (Event Handlers، Static Fields، Cache، Timer، Closure، Singleton)
+- Unmanaged Memory
+- NativeMemory
+- SafeHandle
+- GC در Container و محدودیت‌های cgroup
+- Memory Limit در Docker و Kubernetes
+- GC Performance Counters و Metrics
+
+--------------------------------------------------------------------------------
+3.5 — Threading, ThreadPool & Async Internals
+--------------------------------------------------------------------------------
+- OS Thread vs Managed Thread
+- Thread Stack Size
+- Thread Creation Cost
+- ThreadPool Architecture
+- Global Queue و Local Work-stealing Queues
+- Worker Threads و I/O Threads
+- Hill-climbing Algorithm
+- Thread Injection Rate
+- Portable ThreadPool
+- Min و Max Threads
+- Blocking در ThreadPool
+- IOCP در Windows
+- epoll در Linux
+- kqueue در macOS
+- Async I/O در Linux
+- Timer Queue
+- SynchronizationContext Internals
+- Task Internals
+- Task State و Continuation Chain
+- TaskScheduler
+- ExecutionContext Flow
+- Async State Machine Internals
+- State Machine به عنوان Struct و Boxing آن
+- AsyncTaskMethodBuilder
+- ValueTask و IValueTaskSource
+- PoolingAsyncValueTaskMethodBuilder
+- Monitor Internals
+- Thin Lock و Thick Lock
+- Lock Contention
+- Spinning و Waiting
+- ThreadPool Starvation Diagnosis
+- Memory Model در سطح Runtime
+
+--------------------------------------------------------------------------------
+3.6 — Exceptions & Error Handling Internals
+--------------------------------------------------------------------------------
+- Exception Handling Mechanism
+- Two-pass Exception Handling
+- Stack Unwinding
+- Stack Trace Capture
+- Cost of Exceptions
+- First-chance و Second-chance Exceptions
+- Unhandled Exception
+- Finalizer Thread Exceptions
+- Environment.FailFast
+- AppDomain Events
+- Crash Dump
+- Corrupted State Exceptions
+- StackOverflowException
+- OutOfMemoryException
+- ThreadAbort و دلیل حذف آن
+- Exception در Async Code
+- Exception در Iterator
+
+--------------------------------------------------------------------------------
+3.7 — Interop & Native Code
+--------------------------------------------------------------------------------
+- P/Invoke
+- DllImport
+- LibraryImport (Source-generated)
+- Marshalling
+- Blittable Types
+- SafeHandle
+- COM Interop
+- Function Pointers
+- UnmanagedCallersOnly
+- Native Memory Management
+- Native Library Loading
+- Interop با C/C++
+- Cross-platform Interop
+- Native AOT و Interop
+
+--------------------------------------------------------------------------------
+3.8 — Reflection & Runtime Code Generation
+--------------------------------------------------------------------------------
+- Reflection Internals
+- Type و MethodInfo
+- PropertyInfo و FieldInfo
+- Activator
+- Reflection Cost
+- Reflection Caching
+- Expression Trees و Compile
+- Reflection.Emit
+- DynamicMethod
+- DispatchProxy
+- Castle DynamicProxy
+- Source Generators به عنوان جایگزین Reflection
+- Trimming و Reflection
+- Native AOT و Reflection
+- Attribute Processing
+- Assembly Scanning
+
+--------------------------------------------------------------------------------
+3.9 — Runtime Diagnostics & Tools
+--------------------------------------------------------------------------------
+- EventPipe
+- ETW
+- EventSource
+- Runtime Events
+- dotnet-counters
+- dotnet-trace
+- dotnet-dump
+- dotnet-gcdump
+- dotnet-stack
+- dotnet-monitor
+- PerfView
+- Visual Studio Diagnostic Tools
+- JetBrains dotMemory و dotTrace
+- WinDbg و SOS
+- lldb
+- Memory Dump Analysis
+- Thread Dump Analysis
+- Heap Analysis
+- Deadlock Analysis
+- High CPU Analysis
+- Memory Leak Analysis
+- ThreadPool Starvation Analysis
+- GC Analysis
+- Exception Analysis
+- Core Dump در Linux و Container
+
+--------------------------------------------------------------------------------
+3.10 — Runtime Configuration & Deployment Tuning
+--------------------------------------------------------------------------------
+- DOTNET_ Environment Variables
+- runtimeconfig Knobs
+- TieredCompilation و TieredPGO
+- Server GC و Concurrent GC Settings
+- ThreadPool Settings
+- Container CPU و Memory Limits
+- Container-aware Runtime
+- Startup Optimization
+- ReadyToRun در Production
+- Native AOT Trade-offs
+- Invariant Globalization
+- Trimming Settings
+- Self-contained در Container
+- Chiseled و Distroless Images
+
+خروجی این مرحله: بتوانی توضیح بدهی کد C# تا اجرا چه مسیری را طی می‌کند، GC
+چه زمانی و چرا اجرا می‌شود، ThreadPool چطور تصمیم می‌گیرد، و با ابزارهای
+Diagnostic یک Memory Leak، High CPU یا Starvation را در Production پیدا کنی.
+
+================================================================================
+Phase 04 — ASP.NET Core Deep Mastery
+================================================================================
+
+اولویت: بسیار بالا
+پیش‌نیاز: Phase 02 و Phase 03
+
+هدف این است که ASP.NET Core را مثل یک جعبه سیاه استفاده نکنی؛ از لحظه‌ای که
+Request به Kestrel می‌رسد تا لحظه‌ای که Response برمی‌گردد، بدانی چه اتفاقی
+می‌افتد و در هر نقطه چه تصمیمی می‌شود گرفت.
+
+--------------------------------------------------------------------------------
+4.1 — Hosting & Application Foundations
+--------------------------------------------------------------------------------
+- تاریخچه ASP.NET تا ASP.NET Core
+- Generic Host
+- WebApplication و WebApplicationBuilder
+- Program.cs و Minimal Hosting Model
+- Host Lifetime
+- IHostApplicationLifetime
+- Graceful Shutdown
+- IHostedService
+- BackgroundService
+- Environments (Development, Staging, Production)
+- launchSettings.json
+- Kestrel Architecture
+- Kestrel Transports
+- Kestrel Limits
+- Kestrel HTTPS Configuration
+- HTTP/2 در Kestrel
+- HTTP/3 و QUIC
+- Backpressure در Kestrel
+- HTTP.sys
+- IIS In-process و Out-of-process
+- Kestrel vs IIS vs HTTP.sys
+- Reverse Proxy (Nginx, YARP, IIS, Envoy)
+- Forwarded Headers
+- Static Files
+- Health Checks
+- Server Features
+- Application URLs و Bindings
+
+--------------------------------------------------------------------------------
+4.2 — Request Pipeline & Middleware
+--------------------------------------------------------------------------------
+- HttpContext
+- HttpRequest
+- HttpResponse
+- Features Collection
+- Middleware Pipeline
+- Use / Run / Map / MapWhen / UseWhen
+- ترتیب Middleware و اهمیت آن
+- Custom Middleware (Convention-based)
+- IMiddleware (Factory-based)
+- Short-circuiting
+- Exception Handling Middleware
+- IExceptionHandler
+- ProblemDetails
+- Status Code Pages
+- HSTS
+- HTTPS Redirection
+- Response Compression
+- Request Decompression
+- Response Caching
+- Output Caching
+- Rate Limiting Middleware
+- Request Timeouts
+- CORS Middleware
+- Forwarded Headers Middleware
+- Request Buffering
+- EnableBuffering و خواندن Body
+- Streaming Request و Response
+- System.IO.Pipelines در ASP.NET Core
+- WebSockets
+- Server-Sent Events
+- Request Lifecycle End-to-End
+- Endpoint Routing
+- Route Templates
+- Route Constraints
+- Endpoint Metadata
+- Link Generation
+- Route Matching Performance
+
+--------------------------------------------------------------------------------
+4.3 — Dependency Injection
+--------------------------------------------------------------------------------
+- Inversion of Control
+- Dependency Injection Principle
+- DI Container
+- Service Lifetimes (Transient, Scoped, Singleton)
+- Captive Dependency
+- Scope Validation
+- Scope per Request
+- IServiceProvider
+- IServiceScopeFactory
+- Service Locator Anti-pattern
+- Constructor Injection
+- Keyed Services
+- Open Generics
+- Multiple Implementations
+- TryAdd
+- Factory Registration
+- Decorator Pattern با Scrutor
+- IDisposable و IAsyncDisposable در DI
+- Disposal Rules
+- DI در Middleware، Filter و BackgroundService
+- Circular Dependency
+- Options Injection
+- Module Registration
+- Third-party Containers (Autofac)
+- DI Performance
+- Compile-time DI
+
+--------------------------------------------------------------------------------
+4.4 — Web API & MVC
+--------------------------------------------------------------------------------
+- Minimal APIs vs Controllers
+- Controllers
+- [ApiController]
+- Attribute Routing
+- IActionResult و ActionResult<T>
+- TypedResults
+- Model Binding
+- Binding Sources (FromBody, FromQuery, FromRoute, FromHeader, FromForm, FromServices, AsParameters)
+- Custom Model Binder
+- Model Validation
+- DataAnnotations
+- FluentValidation
+- Validation در Minimal APIs
+- Content Negotiation
+- Input و Output Formatters
+- System.Text.Json Configuration
+- Filters (Authorization, Resource, Action, Exception, Result)
+- Endpoint Filters
+- Route Groups
+- API Versioning
+- OpenAPI
+- Swagger و Scalar
+- Problem Details (RFC 9457)
+- File Upload و Download
+- Streaming Responses
+- Pagination
+- Filtering و Sorting
+- Idempotency در API
+- ETag و Conditional Requests
+- Bulk Operations
+- Long-running Operation Pattern
+- Async Request-Reply
+- REST Maturity Model
+- API Design Guidelines
+- API Naming و Resource Modeling
+- Error Contract Design
+- Backward Compatibility در API
+- gRPC در ASP.NET Core
+- GraphQL (HotChocolate)
+- Razor Pages و MVC Views (Awareness)
+
+--------------------------------------------------------------------------------
+4.5 — Authentication & Authorization in ASP.NET Core
+--------------------------------------------------------------------------------
+جزئیات امنیتی در Phase 11 کار می‌شود؛ اینجا نحوه کار Framework را می‌بینیم.
+
+- Authentication Scheme
+- Authentication Handler
+- Cookie Authentication
+- JWT Bearer Authentication
+- ASP.NET Core Identity
+- Claims و ClaimsPrincipal
+- Authorization Policies
+- Requirements و Handlers
+- Role-based Authorization
+- Claims-based Authorization
+- Policy-based Authorization
+- Resource-based Authorization
+- [Authorize] و [AllowAnonymous]
+- Fallback Policy
+- Antiforgery
+- Data Protection API
+- External Login Providers
+- OpenID Connect Integration
+- Token Validation
+- Multiple Authentication Schemes
+- Authentication در Minimal APIs
+
+--------------------------------------------------------------------------------
+4.6 — Configuration, Options & Logging
+--------------------------------------------------------------------------------
+- Configuration Providers (JSON, Environment Variables, Command Line, User Secrets)
+- Configuration Hierarchy و Override Order
+- Reload on Change
+- Azure Key Vault و Secret Providers
+- Options Pattern
+- IOptions
+- IOptionsSnapshot
+- IOptionsMonitor
+- Named Options
+- Options Validation
+- ValidateOnStart
+- ILogger و ILoggerFactory
+- Log Levels
+- Log Scopes
+- Structured Logging
+- Serilog
+- LoggerMessage و Source-generated Logging
+- Log Filtering
+- Logging Providers و Sinks
+- HTTP Logging
+- W3C Logging
+- Correlation ID
+- Logging Performance
+
+--------------------------------------------------------------------------------
+4.7 — HttpClient & Outgoing Calls
+--------------------------------------------------------------------------------
+- HttpClient Pitfalls
+- Socket Exhaustion
+- DNS Changes و Stale Connections
+- IHttpClientFactory
+- Named Clients و Typed Clients
+- SocketsHttpHandler
+- PooledConnectionLifetime
+- DelegatingHandler
+- Polly
+- Microsoft.Extensions.Http.Resilience
+- Retry، Timeout، Circuit Breaker، Hedging
+- Refit
+- HttpClient Timeout vs CancellationToken
+- Streaming Responses
+- HTTP/2 Multiplexing
+- Connection Pooling
+- Outgoing Request Logging و Tracing
+- Calling Third-party APIs Safely
+
+--------------------------------------------------------------------------------
+4.8 — Caching in ASP.NET Core
+--------------------------------------------------------------------------------
+- IMemoryCache
+- IDistributedCache
+- HybridCache
+- Redis Integration
+- Response Caching
+- Output Caching
+- Cache-aside در ASP.NET Core
+- Cache Stampede
+- Expiration و Eviction
+- Cache Invalidation
+- HTTP Caching (Cache-Control, ETag, Last-Modified)
+- Cache Key Design
+- (جزئیات Distributed Caching در Phase 08)
+
+--------------------------------------------------------------------------------
+4.9 — Real-time & Background Processing
+--------------------------------------------------------------------------------
+- SignalR
+- Hubs
+- SignalR Transports
+- SignalR Scale-out
+- Redis Backplane
+- Azure SignalR Service
+- WebSockets
+- Server-Sent Events
+- BackgroundService
+- Worker Service
+- Channel-based Work Queues
+- Hangfire
+- Quartz.NET
+- PeriodicTimer
+- Outbox Processing
+- Graceful Shutdown در Background Jobs
+- Scheduled Jobs در Multi-instance Environment
+
+--------------------------------------------------------------------------------
+4.10 — Performance in ASP.NET Core
+--------------------------------------------------------------------------------
+- Throughput vs Latency
+- Async Best Practices
+- Avoiding Sync-over-Async
+- Object Pooling
+- ArrayPool در Request Handling
+- Minimizing Allocations
+- Response Compression
+- Output Caching
+- JSON Performance و Source Generator
+- Streaming vs Buffering
+- Pagination و Large Payloads
+- Kestrel Tuning
+- Connection Limits
+- ThreadPool Settings
+- Server GC vs Workstation GC در Web
+- Container CPU Limits و ThreadPool
+- Middleware Overhead
+- Logging Overhead
+- HTTP/2 و HTTP/3 Benefits
+- Native AOT در ASP.NET Core
+- Benchmarking و Load Testing
+- TechEmpower Benchmarks
+- Profiling یک Web Application
+
+--------------------------------------------------------------------------------
+4.11 — Testing ASP.NET Core
+--------------------------------------------------------------------------------
+- Unit Test برای Controller و Endpoint
+- WebApplicationFactory
+- Integration Testing
+- TestServer
+- Replace Services در Test
+- Testing با Database واقعی (Testcontainers)
+- Testing Authentication و Authorization
+- Testing Middleware
+- Testing Background Services
+- Contract Testing
+- Snapshot Testing
+- HTTP Files و ابزارهای API Testing (Postman, Bruno)
+
+--------------------------------------------------------------------------------
+4.12 — Advanced ASP.NET Core Topics
+--------------------------------------------------------------------------------
+- YARP (Reverse Proxy)
+- API Gateway Implementation
+- Aspire (Local Orchestration و Service Defaults)
+- Multi-tenancy
+- Feature Flags (Microsoft.FeatureManagement)
+- Localization و Globalization
+- Request Localization
+- Application Parts
+- IStartupFilter
+- IHostingStartup
+- MVC Internals و Application Model Conventions
+- Custom Model Binders و Custom Formatters
+- Custom Authentication Handler
+- Kestrel Connection Middleware
+- Request Delegate Generator
+- Blazor (Server, WebAssembly, Auto) در حد Awareness
+- BFF Pattern
+- SPA Hosting
+- Static Assets و Bundling
+
+خروجی این مرحله: بتوانی مسیر کامل یک Request را در ASP.NET Core توضیح بدهی،
+Pipeline را برای نیاز خاص طراحی کنی، API قابل نگهداری بسازی و مشکلات
+Performance و Lifetime در DI را تشخیص بدهی.
+
+================================================================================
+Phase 05 — Database Engineering
+================================================================================
+
+اولویت: بسیار بالا
+پیش‌نیاز: Phase 01 و Phase 02 (توصیه می‌شود موازی با Phase 04 پیش برود)
+
+بیشتر مشکلات Performance در سیستم‌های Backend ریشه در Database دارد. این مرحله
+فقط نوشتن Query نیست؛ فهمیدن اینکه Database چطور داده را ذخیره می‌کند، چطور
+Query را اجرا می‌کند و در شرایط همزمانی چه رفتاری دارد.
+
+--------------------------------------------------------------------------------
+5.1 — Database Fundamentals & Data Modeling
+--------------------------------------------------------------------------------
+- Data و DBMS
+- Relational Model
+- ACID
+- CAP Theorem
+- BASE
+- OLTP vs OLAP
+- Row-store vs Column-store
+- ER Diagram
+- Normalization (1NF, 2NF, 3NF, BCNF)
+- Denormalization و زمان استفاده از آن
+- Primary Key
+- Foreign Key
+- Composite Key
+- Surrogate Key vs Natural Key
+- Auto-increment vs GUID vs UUID v7 vs ULID
+- Constraints (Unique, Check, Not Null, Default)
+- Relationships (1-1, 1-N, M-N)
+- Data Types و انتخاب درست آن
+- NULL Semantics و Three-valued Logic
+- Schema Design
+- Naming Conventions
+- Soft Delete
+- Audit Columns
+- Temporal Tables
+- Multi-tenancy Data Models (Database per Tenant, Schema per Tenant, Shared Schema)
+- Hierarchical Data (Adjacency List, Materialized Path, Nested Set, ltree)
+- Many-to-Many Modeling
+- Polymorphic Associations
+- Money و Decimal Modeling
+- Time و Timezone در Database
+
+--------------------------------------------------------------------------------
+5.2 — SQL Mastery
+--------------------------------------------------------------------------------
+- DDL, DML, DQL, DCL, TCL
+- SELECT, WHERE, ORDER BY
+- JOIN (Inner, Left, Right, Full, Cross, Self)
+- APPLY و LATERAL
+- Set Operators (UNION, INTERSECT, EXCEPT)
+- Subquery
+- Correlated Subquery
+- EXISTS vs IN
+- CTE
+- Recursive CTE
+- Window Functions
+- ROW_NUMBER, RANK, DENSE_RANK
+- LAG و LEAD
+- NTILE
+- Aggregate Window Functions و Frame
+- GROUP BY و HAVING
+- CASE
+- String، Date و Math Functions
+- JSON در SQL
+- PIVOT و UNPIVOT
+- MERGE و UPSERT
+- Views
+- Materialized Views
+- Stored Procedures
+- User-defined Functions
+- Triggers
+- Sequences و Identity
+- Temp Tables و Table Variables
+- Dynamic SQL
+- SQL Injection
+- Pagination (OFFSET vs Keyset)
+- Bulk Insert و COPY
+- Gaps and Islands
+- Top-N per Group
+- Running Totals
+
+--------------------------------------------------------------------------------
+5.3 — Indexing
+--------------------------------------------------------------------------------
+- B-Tree و B+ Tree
+- Clustered vs Non-clustered Index
+- Heap Table
+- Covering Index
+- Included Columns
+- Composite Index و ترتیب ستون‌ها
+- Selectivity و Cardinality
+- Unique Index
+- Filtered و Partial Index
+- Expression Index
+- Hash Index
+- GIN و GiST
+- BRIN
+- Full-text Index
+- Columnstore Index
+- Index Scan vs Index Seek
+- SARGable Predicates
+- LIKE و Index
+- Index و Sorting
+- Index و Pagination
+- Index Fragmentation
+- Fill Factor
+- Page Split
+- Index Maintenance
+- Over-indexing و هزینه Write
+- Missing Index و Unused Index
+- Index Intersection
+
+--------------------------------------------------------------------------------
+5.4 — Query Execution & Optimization
+--------------------------------------------------------------------------------
+- Query Processing Pipeline
+- Parser و Optimizer
+- Cost-based Optimizer
+- Execution Plan
+- Estimated vs Actual Plan
+- Statistics
+- Cardinality Estimation
+- Join Algorithms (Nested Loop, Hash Join, Merge Join)
+- Scan Types (Seq Scan, Index Scan, Index Seek, Bitmap Scan)
+- Key Lookup
+- Sort و Memory Grant
+- Spool
+- Parallel Execution
+- Parameter Sniffing
+- Plan Cache
+- Query Store
+- EXPLAIN و EXPLAIN ANALYZE
+- Query Hints
+- Plan Regression
+- Slow Query Analysis
+- N+1 Query Problem
+- Table Scan و علل آن
+- tempdb و Temp Spill
+- Statistics Update
+- Query Rewriting
+- Anti-patterns در SQL
+
+--------------------------------------------------------------------------------
+5.5 — Transactions & Concurrency Control
+--------------------------------------------------------------------------------
+- Transaction
+- ACID در عمل
+- Isolation Levels (Read Uncommitted, Read Committed, Repeatable Read, Serializable, Snapshot)
+- Anomalies (Dirty Read, Non-repeatable Read, Phantom Read, Lost Update, Write Skew)
+- Locks (Shared, Exclusive, Update, Intent, Range)
+- Lock Escalation
+- Blocking
+- Deadlock و روش تشخیص آن
+- Lock Timeout
+- MVCC
+- MVCC در PostgreSQL
+- Snapshot و RCSI در SQL Server
+- Pessimistic vs Optimistic Concurrency
+- Row Versioning
+- Concurrency Tokens (rowversion, xmin)
+- SELECT FOR UPDATE
+- SKIP LOCKED
+- Advisory Locks
+- Application Locks
+- Savepoints
+- Write-Ahead Log (WAL)
+- Transaction Log
+- Checkpoint
+- Crash Recovery
+- Long-running Transactions و خطرات آن
+- Idempotency در Database
+- Transaction Scope و Distributed Transactions (Awareness)
+
+--------------------------------------------------------------------------------
+5.6 — PostgreSQL Deep Dive
+--------------------------------------------------------------------------------
+- PostgreSQL Architecture
+- Processes و Shared Buffers
+- WAL و Checkpointer
+- Background Writer
+- MVCC و Tuple Versions
+- VACUUM و Autovacuum
+- Table Bloat
+- HOT Updates
+- TOAST
+- Index Types
+- JSONB
+- Arrays
+- CTE Materialization
+- Partitioning
+- Extensions (pg_stat_statements, pg_trgm, PostGIS, pgvector)
+- Full-text Search
+- LISTEN / NOTIFY
+- Roles و Privileges
+- Row-level Security
+- Physical Replication
+- Logical Replication
+- Streaming Replication
+- Connection Pooling با PgBouncer
+- Configuration Tuning (shared_buffers, work_mem, effective_cache_size)
+- EXPLAIN (ANALYZE, BUFFERS)
+- Lock Monitoring
+- Backup (pg_dump, pg_basebackup, PITR)
+- Npgsql
+
+--------------------------------------------------------------------------------
+5.7 — SQL Server Deep Dive
+--------------------------------------------------------------------------------
+- SQL Server Architecture
+- Pages و Extents
+- Buffer Pool
+- Transaction Log
+- tempdb
+- Collation
+- Isolation در SQL Server و RCSI
+- Execution Plans
+- Query Store
+- DMVs
+- Wait Statistics
+- Indexing Strategies
+- Columnstore
+- In-Memory OLTP
+- Temporal Tables
+- Partitioning
+- Locking Hints
+- Statistics
+- Always On Availability Groups
+- Backup Types و Recovery Models
+- SQL Agent
+- Row-level Security
+- Dynamic Data Masking
+- Always Encrypted
+- JSON Support
+- Change Tracking و CDC
+- Microsoft.Data.SqlClient
+
+--------------------------------------------------------------------------------
+5.8 — ADO.NET & Dapper
+--------------------------------------------------------------------------------
+- ADO.NET Architecture
+- DbConnection, DbCommand, DbDataReader
+- DbTransaction
+- Connection Pooling
+- Parameterized Queries
+- Async ADO.NET
+- Streaming Readers
+- Dapper
+- Query و Execute
+- Multi-mapping
+- Buffered vs Unbuffered
+- Type Handlers
+- Calling Stored Procedures
+- Dapper vs EF Core
+- Bulk Operations (SqlBulkCopy, Npgsql COPY)
+- Raw SQL Best Practices
+- Connection Pool Exhaustion
+
+--------------------------------------------------------------------------------
+5.9 — EF Core Deep Mastery
+--------------------------------------------------------------------------------
+- ORM و Object-Relational Impedance Mismatch
+- DbContext
+- DbContext Lifetime
+- DbContext Pooling
+- Thread-safety در DbContext
+- DbSet
+- Change Tracker
+- Entity States
+- Tracking vs No-tracking
+- Identity Resolution
+- Snapshot Change Tracking
+- Fluent API vs Attributes
+- Conventions
+- Entity Type Configuration
+- Relationships (1-1, 1-N, M-N)
+- Owned Types
+- Complex Types
+- Value Objects
+- Value Converters
+- Shadow Properties
+- Backing Fields
+- Inheritance Mapping (TPH, TPT, TPC)
+- JSON Columns
+- Query Translation
+- Eager Loading, Lazy Loading, Explicit Loading
+- Include و ThenInclude
+- Split Queries
+- Cartesian Explosion
+- Projection با Select
+- Compiled Queries
+- Global Query Filters
+- Raw SQL (FromSql)
+- ExecuteUpdate و ExecuteDelete
+- Interceptors
+- SaveChanges Internals
+- Batching
+- Concurrency Tokens
+- DbUpdateConcurrencyException
+- Transactions در EF Core
+- Execution Strategy و Retry
+- Migrations
+- Idempotent Scripts و Migration Bundles
+- Data Migration
+- Zero-downtime Migrations
+- Seeding
+- Mapping to Views
+- Query Tags
+- Logging و Sensitive Data Logging
+- Performance Pitfalls (N+1, Tracking Overhead, Over-fetching)
+- Compiled Models
+- Multiple DbContexts
+- Multi-tenancy با EF Core
+- Soft Delete و Audit با Interceptor
+- Domain Events با EF Core
+- Testing با EF Core (SQLite, Testcontainers, InMemory و محدودیت‌های آن)
+- ترکیب EF Core و Dapper
+- Limitations of EF Core
+
+--------------------------------------------------------------------------------
+5.10 — Database Scaling & Operations
+--------------------------------------------------------------------------------
+- Vertical vs Horizontal Scaling
+- Connection Pooling
+- Read Replicas
+- Replication (Sync و Async)
+- Replication Lag
+- Sharding
+- Partitioning (Range, List, Hash)
+- Failover و High Availability
+- Backup و Restore
+- Point-in-time Recovery
+- Disaster Recovery
+- RPO و RTO
+- Change Data Capture (CDC)
+- Schema Evolution
+- Expand / Contract Migration
+- Online DDL
+- Data Archiving
+- Multi-region Data
+- Capacity Planning
+- Database Monitoring
+- Slow Query Log
+- Maintenance Jobs
+- Polyglot Persistence
+
+--------------------------------------------------------------------------------
+5.11 — NoSQL & Other Data Stores
+--------------------------------------------------------------------------------
+- NoSQL Categories
+- Key-Value Stores (Redis, DynamoDB)
+- Document Stores (MongoDB, Cosmos DB)
+- Wide-column Stores (Cassandra)
+- Graph Databases (Neo4j)
+- Time-series Databases (TimescaleDB, InfluxDB)
+- Search Engines (Elasticsearch, OpenSearch)
+- Vector Databases (pgvector, Qdrant)
+- Object Storage (S3, MinIO, Azure Blob)
+- Data Modeling در MongoDB
+- Cosmos DB Partitioning و RU
+- Consistency Levels
+- MongoDB .NET Driver
+- Elasticsearch .NET Client
+- انتخاب SQL یا NoSQL و معیارهای آن
+- (جزئیات Redis در Phase 08)
+
+--------------------------------------------------------------------------------
+5.12 — Database Security & Governance
+--------------------------------------------------------------------------------
+- Least Privilege
+- Encryption at Rest
+- Encryption in Transit
+- Secrets و Connection Strings
+- SQL Injection Prevention
+- Row-level Security
+- Column-level Encryption
+- Data Masking
+- Auditing
+- Backup Encryption
+- Data Retention
+- Data Privacy و GDPR (Awareness)
+- Migration در CI/CD
+- Database per Service
+
+خروجی این مرحله: بتوانی Execution Plan را بخوانی، Index درست طراحی کنی،
+Isolation Level مناسب انتخاب کنی، مشکلات Locking و Deadlock را تحلیل کنی و
+بدانی EF Core دقیقاً چه SQL ای تولید می‌کند و چرا.
+
+================================================================================
+Phase 06 — Software Engineering & Design Patterns
+================================================================================
+
+اولویت: بسیار بالا
+پیش‌نیاز: Phase 02
+
+اینجا از «کد نوشتن» به «طراحی کد» می‌رسیم: اصول طراحی، الگوهای رایج، کد تمیز،
+Refactoring و تست. این مرحله پایه تصمیم‌های معماری در Phase 07 است.
+
+--------------------------------------------------------------------------------
+6.1 — OOP Mastery & Design Principles
+--------------------------------------------------------------------------------
+- Abstraction, Encapsulation, Inheritance, Polymorphism در عمق
+- Composition over Inheritance
+- Tell, Don't Ask
+- Law of Demeter
+- DRY
+- KISS
+- YAGNI
+- Principle of Least Astonishment
+- Separation of Concerns
+- Command-Query Separation
+- Fail Fast
+- Defensive Programming
+- Design by Contract
+- Immutability
+- Anemic Domain Model vs Rich Domain Model
+- Primitive Obsession
+- Feature Envy
+- God Object
+- Coupling و Cohesion در عمل
+- Information Hiding
+- Abstraction Leaks
+- Over-engineering و Under-engineering
+
+--------------------------------------------------------------------------------
+6.2 — SOLID
+--------------------------------------------------------------------------------
+- Single Responsibility Principle
+- Open/Closed Principle
+- Liskov Substitution Principle
+- Interface Segregation Principle
+- Dependency Inversion Principle
+- نمونه نقض هر اصل و Refactoring آن
+- DIP vs DI vs IoC
+- SOLID و Testability
+- SOLID و Performance
+- سوءاستفاده از SOLID و Over-abstraction
+- GRASP Principles
+- Package Principles (REP, CCP, CRP, ADP, SDP, SAP)
+
+--------------------------------------------------------------------------------
+6.3 — Creational Patterns
+--------------------------------------------------------------------------------
+- Singleton
+- Factory Method
+- Abstract Factory
+- Builder
+- Prototype
+- Object Pool
+- Lazy Initialization
+- Static Factory Method
+- Dependency Injection به عنوان Pattern
+- Singleton vs DI Singleton
+- Fluent Builder
+
+--------------------------------------------------------------------------------
+6.4 — Structural Patterns
+--------------------------------------------------------------------------------
+- Adapter
+- Bridge
+- Composite
+- Decorator
+- Facade
+- Flyweight
+- Proxy
+- Anti-Corruption Layer
+- Wrapper
+- Module
+- Decorator در DI (Scrutor)
+
+--------------------------------------------------------------------------------
+6.5 — Behavioral Patterns
+--------------------------------------------------------------------------------
+- Strategy
+- Observer
+- Command
+- State
+- Template Method
+- Chain of Responsibility
+- Mediator
+- Iterator
+- Memento
+- Visitor
+- Interpreter
+- Specification
+- Null Object
+- Publish/Subscribe
+- Pipeline Pattern
+- Middleware Pattern
+
+--------------------------------------------------------------------------------
+6.6 — Enterprise & Application Patterns
+--------------------------------------------------------------------------------
+- Repository
+- Unit of Work
+- Generic Repository و بحث مخالفان آن
+- Data Mapper
+- Active Record
+- Identity Map
+- Lazy Load
+- Query Object
+- Specification Pattern در Repository
+- Service Layer
+- Application Service
+- Domain Service
+- DTO
+- Mapping (Mapperly، Mapping دستی، AutoMapper)
+- Gateway
+- Transaction Script
+- Domain Model
+- Table Module
+- Value Object
+- Special Case
+- Layer Supertype
+- Registry
+- Plugin
+- Optimistic Offline Lock
+- Pessimistic Offline Lock
+- Mediator Libraries و Pipeline Behaviors
+- Result Pattern
+- Options Pattern
+- Outbox Pattern (معرفی)
+- Open-source Sustainability و تغییر مجوز کتابخانه‌ها (مثل MediatR، AutoMapper، MassTransit، FluentAssertions)
+
+--------------------------------------------------------------------------------
+6.7 — Functional Programming in C#
+--------------------------------------------------------------------------------
+- Pure Functions
+- Side Effects
+- Immutability
+- Higher-order Functions
+- Function Composition
+- Currying و Partial Application
+- Option / Maybe
+- Result / Either
+- Railway-oriented Programming
+- LINQ به عنوان Functional Style
+- Record و with Expression
+- Pattern Matching به عنوان ابزار Functional
+- Libraries (LanguageExt, ErrorOr, OneOf)
+- Reactive Programming (Rx.NET)
+- Functional Core, Imperative Shell
+
+--------------------------------------------------------------------------------
+6.8 — Clean Code & Refactoring
+--------------------------------------------------------------------------------
+- Naming
+- Functions کوچک و واضح
+- Comments خوب و بد
+- Formatting
+- Error Handling تمیز
+- Code Smells
+- Long Method
+- Large Class
+- Long Parameter List
+- Duplicated Code
+- Shotgun Surgery
+- Divergent Change
+- Data Clumps
+- Switch Statements Smell
+- Refactoring Techniques
+- Extract Method
+- Extract Class
+- Move Method
+- Replace Conditional with Polymorphism
+- Introduce Parameter Object
+- Replace Magic Number
+- Refactoring Tools
+- Characterization Tests
+- Working Effectively with Legacy Code
+- Boy Scout Rule
+- Cyclomatic Complexity
+- Cognitive Complexity
+- Code Metrics
+- Static Analysis (Roslyn Analyzers, SonarQube)
+- Technical Debt Quadrant
+
+--------------------------------------------------------------------------------
+6.9 — Testing & TDD
+--------------------------------------------------------------------------------
+- Test Pyramid
+- Unit Test
+- Integration Test
+- Component Test
+- Contract Test
+- End-to-End Test
+- xUnit
+- NUnit
+- MSTest
+- Assertion Libraries
+- Mocking (Moq, NSubstitute, FakeItEasy)
+- Test Doubles (Dummy, Stub, Spy, Mock, Fake)
+- Arrange-Act-Assert
+- Given-When-Then
+- TDD (Red-Green-Refactor)
+- BDD
+- Property-based Testing
+- Test Data Builders
+- Object Mother
+- AutoFixture و Bogus
+- Testcontainers
+- Code Coverage و محدودیت آن
+- Mutation Testing (Stryker.NET)
+- Flaky Tests
+- Testing Time با TimeProvider
+- Testing Async Code
+- Architecture Tests (NetArchTest, ArchUnitNET)
+- Snapshot و Approval Testing
+- Performance Tests
+- Test Naming
+- Designing for Testability
+- Test Strategy برای یک سیستم واقعی
+
+--------------------------------------------------------------------------------
+6.10 — API & Library Design
+--------------------------------------------------------------------------------
+- Public API Surface
+- Naming Guidelines
+- .NET Framework Design Guidelines
+- Fluent Interface
+- Immutable API
+- Options Object
+- Extensibility Points
+- Error Design در API
+- Backward Compatibility
+- Breaking Changes
+- Semantic Versioning
+- Deprecation Policy
+- Documentation و XML Docs
+- Internal NuGet Packages
+- Shared Libraries و خطرات آن
+
+--------------------------------------------------------------------------------
+6.11 — Collaboration, Version Control & Modeling
+--------------------------------------------------------------------------------
+- Git Internals (Blob, Tree, Commit)
+- Branching Strategies (Git Flow, GitHub Flow, Trunk-based Development)
+- Merge vs Rebase
+- Squash
+- Cherry-pick
+- Bisect
+- Reflog
+- Conventional Commits
+- Pull Request Workflow
+- Code Review Basics
+- Monorepo vs Polyrepo
+- Git Hooks
+- UML (Class, Sequence, Component, State)
+- Agile
+- Scrum
+- Kanban
+- Definition of Done
+- Technical Documentation
+- Architecture Decision Record (معرفی)
+
+خروجی این مرحله: بتوانی برای یک مسئله مشخص، الگوی مناسب (و گاهی بدون الگو)
+را انتخاب کنی، کد را بدون ترس Refactor کنی، تست مؤثر بنویسی و دلیل هر تصمیم
+طراحی را توضیح بدهی.
+
+================================================================================
+Phase 07 — Software Architecture
+================================================================================
+
+اولویت: بسیار بالا
+پیش‌نیاز: Phase 04، Phase 05 و Phase 06
+
+معماری یعنی تصمیم‌هایی که تغییرشان گران است. در این مرحله یاد می‌گیری
+گزینه‌های مختلف را بشناسی، Trade-off ها را بسنجی و متناسب با نیاز کسب‌وکار
+تصمیم بگیری؛ نه اینکه هر الگوی مد روز را اجرا کنی.
+
+--------------------------------------------------------------------------------
+7.1 — Architecture Fundamentals
+--------------------------------------------------------------------------------
+- Architecture vs Design
+- Architecturally Significant Requirements
+- Functional vs Non-functional Requirements
+- Quality Attributes (Scalability, Availability, Reliability, Maintainability, Performance, Security, Observability, Testability, Modifiability, Deployability, Cost)
+- Trade-off Analysis
+- ATAM
+- Constraints و Architectural Drivers
+- Evolutionary Architecture
+- Fitness Functions
+- Conway's Law و Inverse Conway Maneuver
+- Coupling (Afferent و Efferent)
+- Connascence
+- Modularity
+- Architecture Decision Records (ADR)
+- C4 Model
+- arc42
+- Diagrams as Code (Structurizr, Mermaid, PlantUML)
+- Big Ball of Mud
+- Architecture Erosion
+- Architecture Review
+- Risk Storming
+- Twelve-Factor App
+
+--------------------------------------------------------------------------------
+7.2 — Classical Architecture Styles
+--------------------------------------------------------------------------------
+- Layered Architecture
+- N-Tier
+- Client-Server
+- Monolith
+- MVC, MVP, MVVM
+- Pipe and Filter
+- Microkernel (Plug-in)
+- Service-based Architecture
+- Space-based Architecture
+- Event-driven Architecture
+- Serverless Architecture
+- Orchestration vs Choreography
+- Strict vs Relaxed Layers
+- Layered Architecture Anti-patterns
+
+--------------------------------------------------------------------------------
+7.3 — Clean, Hexagonal, Onion & Vertical Slice
+--------------------------------------------------------------------------------
+- Ports and Adapters
+- Hexagonal Architecture
+- Onion Architecture
+- Clean Architecture
+- Dependency Rule
+- Domain Layer
+- Application Layer
+- Infrastructure Layer
+- Presentation Layer
+- Use Cases / Interactors
+- Screaming Architecture
+- Vertical Slice Architecture
+- Feature Folders
+- مقایسه Clean Architecture و Vertical Slice
+- Project Structure در .NET
+- جای Validation، Mapping و Transaction
+- Repository: ضرورت یا Over-abstraction
+- Layer Leakage
+- Common Mistakes
+
+--------------------------------------------------------------------------------
+7.4 — CQRS & Event Sourcing
+--------------------------------------------------------------------------------
+- CQRS
+- Command و Query
+- Command Handler و Query Handler
+- Read Model و Write Model
+- Separate Read Database
+- Mediator و Pipeline Behaviors
+- Eventual Consistency در CQRS
+- زمان استفاده و عدم استفاده از CQRS
+- Event Sourcing
+- Event Store
+- Aggregate Reconstitution
+- Snapshots
+- Projections
+- Replay
+- Event Versioning و Upcasting
+- Marten
+- EventStoreDB (KurrentDB)
+- Rebuild Read Models
+- Temporal Queries
+- چالش‌های Event Sourcing (پیچیدگی، حذف داده، Schema Evolution)
+
+--------------------------------------------------------------------------------
+7.5 — Domain-Driven Design
+--------------------------------------------------------------------------------
+Strategic Design:
+- Domain و Subdomain (Core, Supporting, Generic)
+- Ubiquitous Language
+- Bounded Context
+- Context Mapping
+- Shared Kernel
+- Customer-Supplier
+- Conformist
+- Anti-Corruption Layer
+- Open Host Service
+- Published Language
+- Partnership
+- Separate Ways
+- Event Storming (Big Picture, Process-level, Design-level)
+- Domain Storytelling
+- Domain Expert Collaboration
+
+Tactical Design:
+- Entity
+- Value Object
+- Aggregate
+- Aggregate Root
+- Invariants
+- Consistency Boundary
+- Aggregate Design Rules
+- Domain Service
+- Application Service
+- Repository
+- Factory
+- Domain Event
+- Integration Event
+- Specification
+- Module
+- Strongly-typed IDs
+- Domain Validation
+- Domain Exceptions vs Result
+- Persistence Ignorance
+- DDD با EF Core
+- Eventual Consistency بین Aggregate ها
+- Anemic vs Rich Domain Model
+- DDD Pitfalls
+- زمانی که DDD Over-engineering است
+- DDD و Microservices
+
+--------------------------------------------------------------------------------
+7.6 — Modular Monolith
+--------------------------------------------------------------------------------
+- تعریف Modular Monolith
+- Module Boundaries
+- Public API هر Module
+- Internal vs Public
+- Module Communication (In-process Calls و Events)
+- Data Ownership per Module
+- Schema per Module
+- Enforcing Boundaries (Architecture Tests، internal)
+- Shared Kernel
+- Testing در Modular Monolith
+- Deployment
+- Distributed Monolith داخل یک Process
+- مسیر مهاجرت به Microservices
+- مثال‌های واقعی
+
+--------------------------------------------------------------------------------
+7.7 — Microservices
+--------------------------------------------------------------------------------
+- تعریف و ویژگی‌ها
+- زمان استفاده و عدم استفاده
+- Monolith vs Microservices
+- Decomposition (Business Capability, Subdomain)
+- Strangler Fig Pattern
+- Branch by Abstraction
+- Service Boundaries
+- Database per Service
+- API Gateway
+- Backend for Frontend (BFF)
+- Service Discovery
+- Inter-service Communication (Sync و Async)
+- Data Consistency
+- Saga
+- Distributed Transactions
+- Service Mesh
+- Sidecar
+- Ambassador
+- Configuration Management
+- Versioning
+- Contract Testing
+- Independent Deployment
+- Observability در Microservices
+- Distributed Monolith
+- Shared Libraries Problem
+- Event-carried State Transfer
+- Idempotency
+- Fault Tolerance
+- Team Topologies و Ownership
+- Cell-based Architecture
+- Microservices Anti-patterns
+- مهاجرت از Monolith
+
+--------------------------------------------------------------------------------
+7.8 — Event-Driven Architecture
+--------------------------------------------------------------------------------
+- Event vs Command vs Message
+- Event Notification
+- Event-carried State Transfer
+- Event Sourcing
+- Pub/Sub
+- Choreography vs Orchestration
+- Saga و Process Manager
+- Outbox و Inbox
+- Idempotent Consumers
+- Dead Letter
+- Ordering
+- Delivery Guarantees
+- Schema Registry
+- Event Versioning
+- CloudEvents
+- AsyncAPI
+- Eventual Consistency و تجربه کاربر
+- Debugging Event-driven Systems
+- Pitfalls
+
+--------------------------------------------------------------------------------
+7.9 — Integration & API Architecture
+--------------------------------------------------------------------------------
+- REST
+- gRPC
+- GraphQL
+- WebSocket
+- Webhooks
+- SOAP (Awareness)
+- API Gateway
+- BFF
+- API-first و Contract-first
+- OpenAPI
+- Idempotency Keys
+- Pagination
+- Rate Limiting
+- Anti-Corruption Layer
+- Enterprise Integration Patterns
+- Message Channel, Router, Translator, Aggregator, Splitter
+- Claim Check
+- Content-based Router
+- Competing Consumers
+- Scatter-Gather
+- Webhook Reliability
+- ETL و ELT
+- Batch vs Stream
+- File-based Integration
+- Third-party Integration
+- Legacy Integration
+
+--------------------------------------------------------------------------------
+7.10 — Architecture Trade-offs & Decision Making
+--------------------------------------------------------------------------------
+- Monolith vs Microservices
+- SQL vs NoSQL
+- Sync vs Async
+- Orchestration vs Choreography
+- Strong vs Eventual Consistency
+- Build vs Buy
+- Rewrite vs Refactor
+- Cost vs Performance
+- Framework و Technology Selection
+- Proof of Concept و Spike
+- Two-way Doors vs One-way Doors
+- Technology Radar
+- Risk Assessment
+- Documenting Trade-offs
+- ADR Templates
+- Evolutionary Architecture در عمل
+- Fitness Functions
+
+--------------------------------------------------------------------------------
+7.11 — Architecture in the .NET Ecosystem
+--------------------------------------------------------------------------------
+- Solution Structure
+- Project Dependencies
+- Shared Libraries
+- Internal NuGet Packages
+- Central Package Management
+- Directory.Build.props
+- Roslyn Analyzers
+- Architecture Tests
+- Aspire
+- Dapr
+- MassTransit, Wolverine, NServiceBus, Brighter
+- Mediator Libraries
+- Minimal API و Vertical Slices
+- FastEndpoints و Carter
+- Mapperly
+- Scrutor
+- Polly و Resilience
+- OpenTelemetry
+- Feature Management
+- Modular Monolith Templates
+
+خروجی این مرحله: بتوانی برای یک نیاز کسب‌وکاری، چند معماری ممکن را مقایسه
+کنی، Trade-off ها را مستند کنی، مرز Bounded Context ها را تشخیص بدهی و دلیل
+انتخاب Monolith، Modular Monolith یا Microservices را شفاف توضیح بدهی.
+
+================================================================================
+Phase 08 — Distributed Systems
+================================================================================
+
+اولویت: بسیار بالا
+پیش‌نیاز: Phase 01، Phase 04، Phase 05 و Phase 07
+
+به محض اینکه سیستم از یک Process فراتر می‌رود، شبکه، زمان و خطای جزئی وارد
+بازی می‌شوند. این مرحله نظریه و ابزارهای عملی کار با چنین سیستم‌هایی است.
+
+--------------------------------------------------------------------------------
+8.1 — Distributed Systems Fundamentals
+--------------------------------------------------------------------------------
+- Distributed System چیست؟
+- Fallacies of Distributed Computing
+- Latency Numbers
+- Network Partition
+- Partial Failure
+- Physical Clock و Clock Skew
+- Logical Clocks (Lamport, Vector Clock)
+- Hybrid Logical Clock
+- Ordering of Events
+- CAP Theorem
+- PACELC
+- Consistency Models
+- Linearizability
+- Sequential Consistency
+- Causal Consistency
+- Eventual Consistency
+- Read-your-writes
+- Monotonic Reads
+- Replication Models (Leader-Follower, Multi-leader, Leaderless)
+- Quorum (R + W > N)
+- Consensus
+- Paxos
+- Raft
+- Leader Election
+- Gossip Protocol
+- Failure Detection و Heartbeat
+- Split-brain
+- Fencing Token
+- Two Generals Problem
+- Byzantine Fault (Awareness)
+- CRDT
+- Delivery Semantics (At-most-once, At-least-once, Exactly-once)
+- افسانه Exactly-once
+- Consistent Hashing
+- Merkle Tree
+- Bloom Filter
+- Sharding و Rebalancing
+- Hot Partition
+
+--------------------------------------------------------------------------------
+8.2 — Messaging Fundamentals
+--------------------------------------------------------------------------------
+- Message Queue vs Event Streaming
+- Broker
+- Producer و Consumer
+- Topic و Queue
+- Exchange و Routing
+- Ack و Nack
+- Prefetch
+- Retry
+- Dead Letter Queue
+- Poison Message
+- Message Ordering
+- Delivery Guarantees
+- Idempotent Consumer
+- Deduplication
+- Backpressure
+- Competing Consumers
+- Fan-out
+- Priority Queue
+- Message TTL
+- Message Schema
+- Serialization (JSON, Avro, Protobuf)
+- Schema Evolution
+- Claim Check
+- Request-Reply
+- Correlation ID
+- Transactional Messaging
+- Outbox و Inbox
+
+--------------------------------------------------------------------------------
+8.3 — RabbitMQ
+--------------------------------------------------------------------------------
+- AMQP
+- RabbitMQ Architecture
+- Exchanges (Direct, Topic, Fanout, Headers)
+- Queues و Bindings
+- Virtual Hosts
+- Connections و Channels
+- Acknowledgements
+- Publisher Confirms
+- Consumer Prefetch (QoS)
+- Durability و Persistent Messages
+- Quorum Queues
+- Classic Queues
+- Streams
+- Dead Letter Exchange
+- TTL
+- Delayed Messages
+- Priority Queues
+- Clustering
+- Federation و Shovel
+- Policies
+- Management UI
+- Monitoring
+- RabbitMQ.Client در .NET
+- Connection Recovery
+- Work Queues
+- Pub/Sub
+- RPC Pattern
+- Performance Tuning
+- Failure Scenarios
+
+--------------------------------------------------------------------------------
+8.4 — Apache Kafka
+--------------------------------------------------------------------------------
+- Kafka Architecture
+- Broker
+- Topic و Partition
+- Offset
+- Replication
+- ISR
+- Leader و Follower
+- Producer (acks, Idempotent Producer, Batching, linger.ms, Compression)
+- Consumer
+- Consumer Group
+- Rebalancing
+- Offset Commit
+- Delivery Semantics
+- Exactly-once و Transactions
+- Retention
+- Log Compaction
+- Partitioning Strategy و Message Key
+- Ordering Guarantees
+- Schema Registry
+- Avro و Protobuf
+- Kafka Connect
+- Kafka Streams
+- ksqlDB
+- KRaft vs ZooKeeper
+- Consumer Lag
+- Monitoring
+- Confluent.Kafka در .NET
+- Redpanda
+- Tiered Storage
+- Capacity Planning
+- Kafka vs RabbitMQ
+
+--------------------------------------------------------------------------------
+8.5 — Other Messaging & Streaming Systems
+--------------------------------------------------------------------------------
+- Azure Service Bus
+- Azure Event Hubs
+- AWS SQS و SNS
+- AWS Kinesis
+- Google Pub/Sub
+- NATS و JetStream
+- Apache Pulsar
+- ActiveMQ
+- Redis Streams
+- معیارهای انتخاب Messaging System
+
+--------------------------------------------------------------------------------
+8.6 — Messaging Libraries in .NET
+--------------------------------------------------------------------------------
+- MassTransit
+- Wolverine
+- NServiceBus
+- Brighter
+- Rebus
+- CAP
+- Dapr Pub/Sub
+- Consumers
+- Sagas و State Machines
+- Retry و Redelivery
+- Outbox
+- Request/Response
+- Message Scheduling
+- Test Harness
+- Observability در Messaging
+- مجوز و هزینه کتابخانه‌ها
+
+--------------------------------------------------------------------------------
+8.7 — Redis
+--------------------------------------------------------------------------------
+- Redis Data Structures
+- String, List, Set, Sorted Set, Hash
+- Stream
+- Bitmap
+- HyperLogLog
+- Geo
+- RDB و AOF Persistence
+- Replication
+- Sentinel
+- Redis Cluster
+- Eviction Policies
+- TTL
+- Pub/Sub
+- Transactions (MULTI/EXEC)
+- Lua Scripting
+- Pipelining
+- Memory Optimization
+- Big Keys و Hot Keys
+- Redis به عنوان Cache
+- Redis به عنوان Session Store
+- Redis به عنوان Rate Limiter
+- Redis به عنوان Distributed Lock
+- Redis به عنوان Queue
+- Leaderboard با Sorted Set
+- StackExchange.Redis
+- ConnectionMultiplexer
+- Timeouts و Connection Management
+- Valkey, Dragonfly, KeyDB
+- Managed Redis
+
+--------------------------------------------------------------------------------
+8.8 — Caching Strategies
+--------------------------------------------------------------------------------
+- Cache-aside
+- Read-through
+- Write-through
+- Write-behind
+- Refresh-ahead
+- Cache Stampede
+- Thundering Herd
+- Cache Penetration
+- Cache Avalanche
+- Cache Invalidation
+- TTL و Jitter
+- Negative Caching
+- Multi-level Cache (L1 و L2)
+- HybridCache
+- CDN Caching
+- HTTP Caching
+- Cache Consistency
+- Local Cache Invalidation با Pub/Sub
+- Cache Warming
+- Eviction Policies (LRU, LFU, FIFO)
+- Hit Ratio
+- Cache Sizing
+- Cache Key Design
+- Serialization در Cache
+
+--------------------------------------------------------------------------------
+8.9 — Data Consistency & Distributed Transactions
+--------------------------------------------------------------------------------
+- ACID vs BASE
+- Two-phase Commit (2PC)
+- Three-phase Commit
+- XA Transactions
+- Saga Pattern
+- Saga Orchestration
+- Saga Choreography
+- Compensating Transaction
+- TCC
+- Outbox Pattern
+- Inbox Pattern
+- Transactional Messaging
+- Change Data Capture
+- Debezium
+- Dual Write Problem
+- Idempotency Key
+- Exactly-once Processing
+- Read-your-writes
+- Optimistic Concurrency
+- Distributed Lock
+- Lease
+- Fencing Token
+- Process Manager
+- Workflow Engines (Temporal, Camunda, Elsa, Dapr Workflow, Durable Functions)
+- Reconciliation Jobs
+
+--------------------------------------------------------------------------------
+8.10 — Resilience Patterns
+--------------------------------------------------------------------------------
+- Timeout
+- Retry
+- Exponential Backoff
+- Jitter
+- Retry Budget
+- Circuit Breaker
+- Bulkhead
+- Rate Limiting
+- Throttling
+- Load Shedding
+- Backpressure
+- Fallback
+- Hedging
+- Graceful Degradation
+- Health Checks
+- Dead Letter Handling
+- Cascading Failure
+- Retry Storm
+- Chaos Engineering
+- Failure Mode Analysis
+- Polly v8 و ResiliencePipeline
+- Microsoft.Extensions.Resilience
+- Redundancy
+- Failover
+- Active-Active و Active-Passive
+- Multi-AZ و Multi-region
+- Disaster Recovery
+
+--------------------------------------------------------------------------------
+8.11 — Service Communication & Discovery
+--------------------------------------------------------------------------------
+- REST vs gRPC vs Messaging
+- gRPC و Protobuf
+- gRPC Streaming Types
+- Deadlines در gRPC
+- gRPC Interceptors
+- gRPC Load Balancing
+- gRPC-Web
+- Service Discovery
+- Consul
+- DNS-based Discovery
+- Kubernetes DNS
+- Client-side vs Server-side Load Balancing
+- Load Balancing Algorithms (Round Robin, Least Connections, Weighted, IP Hash, Consistent Hashing)
+- L4 vs L7 Load Balancing
+- API Gateway (YARP, Ocelot, Kong, Envoy, NGINX, Azure API Management)
+- Service Mesh (Istio, Linkerd, Dapr)
+- mTLS بین Service ها
+- Sidecar
+- Contract Versioning
+
+--------------------------------------------------------------------------------
+8.12 — Distributed Data & Scaling
+--------------------------------------------------------------------------------
+- Sharding Strategies
+- Shard Key Selection
+- Partitioning
+- Resharding
+- Hot Shard
+- Replication
+- Read Replica
+- Distributed ID Generation (Snowflake, UUID v7, ULID)
+- Distributed Search
+- Data Locality
+- Geo-distribution
+- Multi-region Data
+- Conflict Resolution (LWW, CRDT)
+- Event Streaming Pipelines
+- Distributed Scheduling
+- Quartz Clustering و Hangfire
+- Leader Election در .NET
+- etcd و ZooKeeper
+- Distributed Configuration
+
+--------------------------------------------------------------------------------
+8.13 — Testing Distributed Systems
+--------------------------------------------------------------------------------
+- Chaos Testing
+- Fault Injection
+- Toxiproxy
+- Network Partition Simulation
+- Jepsen (Awareness)
+- Contract Testing
+- Consumer-driven Contracts (Pact)
+- Testcontainers
+- End-to-End Testing در Microservices
+- Deterministic Simulation
+- Testing Idempotency و Retry
+- Testing Eventual Consistency
+
+خروجی این مرحله: بتوانی سیستمی طراحی کنی که با خطای شبکه، تکرار پیام، ترتیب
+نامنظم و Failure جزئی درست کار کند و Trade-off بین Consistency، Availability و
+Latency را در هر سناریو توضیح بدهی.
+
+================================================================================
+Phase 09 — System Design
+================================================================================
+
+اولویت: بسیار بالا
+پیش‌نیاز: Phase 05، Phase 07 و Phase 08
+
+اینجا همه چیز را کنار هم می‌گذاریم: از نیازمندی تا تخمین ظرفیت، انتخاب اجزا،
+طراحی داده، پیدا کردن Bottleneck و بیان Trade-off ها.
+
+--------------------------------------------------------------------------------
+9.1 — System Design Methodology
+--------------------------------------------------------------------------------
+- System Design در مصاحبه vs دنیای واقعی
+- Functional و Non-functional Requirements
+- Scope و Assumptions
+- Back-of-the-envelope Estimation
+- QPS، Storage، Bandwidth و Memory Estimation
+- Latency Numbers
+- Capacity Planning
+- SLA، SLO و SLI
+- Error Budget
+- Read-heavy vs Write-heavy
+- چارچوب پاسخ: Requirements → Estimation → API → Data Model → High-level Design → Deep Dive → Bottlenecks → Trade-offs
+- Single Point of Failure
+- Bottleneck Identification
+- Diagramming
+- بیان Trade-off ها
+- Cost در Design
+- Real-world Constraints
+
+--------------------------------------------------------------------------------
+9.2 — Core Building Blocks
+--------------------------------------------------------------------------------
+- DNS
+- CDN
+- Load Balancer
+- Reverse Proxy
+- API Gateway
+- Stateless Application Servers
+- Cache
+- Relational Database
+- NoSQL Database
+- Message Queue
+- Object Storage
+- Search Engine
+- Rate Limiter
+- Service Discovery
+- Configuration Service
+- Monitoring
+- Job Scheduler
+- Notification Service
+- Distributed ID Generator
+- Workflow Engine
+
+--------------------------------------------------------------------------------
+9.3 — Scalability Techniques
+--------------------------------------------------------------------------------
+- Vertical vs Horizontal Scaling
+- Stateless Services
+- Session Management
+- Sticky Sessions
+- Load Balancing Algorithms
+- Auto-scaling و Metrics آن
+- Caching Layers
+- Database Scaling (Read Replicas, Sharding, Partitioning)
+- CQRS برای Scale
+- Async Processing
+- Queue-based Load Leveling
+- Batching
+- Fan-out on Read vs Fan-out on Write
+- Denormalization
+- Precomputation
+- Compression
+- Connection Pooling
+- Pagination
+- Hot Spots
+- Cold Start و Warm Pool
+- Amdahl's Law
+- Little's Law
+- Universal Scalability Law
+- Queueing Theory Basics
+
+--------------------------------------------------------------------------------
+9.4 — Availability & Reliability
+--------------------------------------------------------------------------------
+- Availability و Nines
+- محاسبه Availability در Service های زنجیره‌ای
+- Redundancy
+- Replication
+- Failover
+- Active-Active و Active-Passive
+- Health Checks
+- Multi-AZ و Multi-region
+- Disaster Recovery
+- RTO و RPO
+- Backup
+- Graceful Degradation
+- Bulkhead
+- Circuit Breaker
+- Blast Radius
+- Cell-based Architecture
+- Chaos Engineering
+- Zero-downtime Deployment
+- Blue-Green و Canary
+- Feature Flags
+- Rollback
+- Runbooks
+- Incident Management
+- Postmortem
+- MTTR و MTBF
+
+--------------------------------------------------------------------------------
+9.5 — Data Design at Scale
+--------------------------------------------------------------------------------
+- انتخاب Database بر اساس Access Pattern
+- Schema Design برای Scale
+- Sharding Key
+- Hot Keys
+- Time-series Design
+- Counters
+- Leaderboards
+- Inverted Index
+- Geo-spatial Indexing (Geohash, Quadtree, S2, H3)
+- Bloom Filter
+- HyperLogLog
+- Count-Min Sketch
+- LSM Tree vs B-Tree
+- SSTable و Compaction
+- Write Amplification
+- Columnar Storage
+- OLAP
+- Data Pipelines
+- Batch vs Stream Processing
+- Lambda و Kappa Architecture
+- Change Data Capture
+- Data Lake و Data Warehouse
+- Search Indexing
+- Typeahead و Trie
+- انتخاب Consistency برای هر Use Case
+
+--------------------------------------------------------------------------------
+9.6 — Classic System Design Problems
+--------------------------------------------------------------------------------
+- URL Shortener
+- Pastebin
+- Rate Limiter
+- Distributed Cache
+- Key-Value Store
+- Unique ID Generator
+- Notification System
+- Chat System
+- News Feed
+- Video Streaming
+- File Storage و Sync
+- Search Autocomplete
+- Web Crawler
+- Ride Sharing
+- Proximity Service
+- Payment System
+- Digital Wallet و Ledger
+- E-commerce (Cart, Order, Inventory)
+- Flash Sale
+- Ticket Booking
+- Hotel Reservation
+- Online Judge
+- Metrics و Monitoring System
+- Distributed Message Queue
+- Distributed Job Scheduler
+- API Gateway
+- Centralized Logging System
+- Collaborative Editor
+- Recommendation System
+- Email Service
+- Food Delivery
+- Social Graph
+- Feature Flag System
+- CI/CD System
+- Time-series Database
+
+--------------------------------------------------------------------------------
+9.7 — Real-world Concerns
+--------------------------------------------------------------------------------
+- Idempotent Payments
+- Double Spend
+- Inventory Oversell
+- Double-entry Ledger
+- Reconciliation
+- Multi-tenancy
+- Data Privacy
+- Abuse Prevention و Fraud
+- Notifications در مقیاس بالا
+- Webhooks
+- Batch Jobs و Cron
+- Data Migration و Backfill
+- Dark Launch
+- Feature Flags
+- Cost Optimization
+- Capacity Forecasting
+- Load Testing
+- Audit Logs
+- Data Retention و Archive
+- Latency بین Region ها
+- Localization و Timezone
+- Pagination در مقیاس بالا
+- Soft Delete
+
+--------------------------------------------------------------------------------
+9.8 — System Design with the .NET Stack
+--------------------------------------------------------------------------------
+- نگاشت اجزای System Design به ابزارهای .NET
+- ASP.NET Core Stateless Service
+- Redis
+- RabbitMQ و Kafka
+- PostgreSQL و SQL Server
+- Elasticsearch
+- Blob Storage
+- YARP
+- Hangfire و Quartz
+- SignalR Scale-out
+- Aspire
+- Kubernetes
+- Observability Stack
+- Reference Architecture
+- Capacity Planning یک سرویس ASP.NET Core
+- RPS per Core
+- Sizing ThreadPool و Connection Pool
+- محدودیت Connection در Database
+
+--------------------------------------------------------------------------------
+9.9 — Design Communication & Practice
+--------------------------------------------------------------------------------
+- Whiteboarding
+- Mock System Design Interview
+- نوشتن Design Doc و RFC
+- Design Review
+- Trade-off Table
+- خواندن Engineering Blog شرکت‌های بزرگ
+- مطالعه Postmortem و Outage واقعی
+- تحلیل معماری سیستم‌های معروف
+- Back-of-the-envelope در عمل
+- Presenting a Design
+
+خروجی این مرحله: بتوانی یک سیستم بزرگ را از صفر طراحی کنی، ظرفیت و Bottleneck
+ها را تخمین بزنی، گزینه‌ها را مقایسه کنی و تصمیم‌های خودت را به‌طور شفاف
+دفاع کنی.
+
+================================================================================
+Phase 10 — Performance & Observability
+================================================================================
+
+اولویت: بالا
+پیش‌نیاز: Phase 03، Phase 04 و Phase 05
+
+Performance را باید اندازه گرفت، نه حدس زد. و سیستمی که نتوانی در Production
+ببینی چه می‌کند، سیستمی است که نمی‌توانی مسئولیتش را بپذیری.
+
+--------------------------------------------------------------------------------
+10.1 — Performance Engineering Fundamentals
+--------------------------------------------------------------------------------
+- Performance vs Scalability
+- Latency vs Throughput
+- Percentiles (p50, p95, p99)
+- Tail Latency
+- چرا Average گمراه‌کننده است؟
+- Amdahl's Law
+- Little's Law
+- USE Method
+- RED Method
+- Four Golden Signals
+- Performance Budget
+- Premature Optimization
+- Measure-first Methodology
+- Hypothesis-driven Optimization
+- Bottleneck Identification
+- Coordinated Omission
+- Warmup
+- Noise در Measurement
+- Statistical Significance
+- Performance Regression
+- Queueing و Resource Contention
+
+--------------------------------------------------------------------------------
+10.2 — Benchmarking
+--------------------------------------------------------------------------------
+- BenchmarkDotNet
+- Jobs و Configuration
+- Diagnosers (Memory, Threading, Disassembly)
+- Params
+- Baseline
+- GlobalSetup و GlobalCleanup
+- Dead Code Elimination
+- Constant Folding
+- Release Mode
+- خواندن Statistical Output
+- Hardware Counters
+- Microbenchmark vs Macrobenchmark
+- Benchmarks در CI
+- مقایسه Allocation
+
+--------------------------------------------------------------------------------
+10.3 — Profiling & Diagnosing
+--------------------------------------------------------------------------------
+- CPU Profiling
+- Memory Profiling
+- Allocation Profiling
+- Sampling vs Instrumentation
+- Flame Graph
+- Call Tree
+- Hot Path
+- dotnet-trace
+- dotnet-counters
+- PerfView
+- Visual Studio Profiler
+- JetBrains dotTrace و dotMemory
+- Speedscope
+- perf در Linux
+- eBPF (Awareness)
+- Continuous Profiling (Pyroscope, Parca)
+- Heap Snapshot
+- بررسی Memory Leak
+- بررسی High CPU
+- بررسی ThreadPool Starvation
+- بررسی Lock Contention
+- بررسی GC Pressure
+- بررسی Exception Storm
+- Production Debugging
+
+--------------------------------------------------------------------------------
+10.4 — .NET Performance Optimization
+--------------------------------------------------------------------------------
+- Allocation Reduction
+- Span و Memory
+- ArrayPool و ObjectPool
+- StringBuilder
+- Avoiding Boxing
+- Struct Enumerators
+- LINQ Cost
+- Closure Allocation
+- Async State Machine Allocation
+- ValueTask
+- انتخاب Collection و Capacity
+- Dictionary vs FrozenDictionary
+- Parsing با Utf8Parser و Utf8JsonReader
+- SIMD
+- Bounds Check
+- Inlining
+- Tiered Compilation و PGO
+- ReadyToRun و Native AOT
+- Reflection Avoidance
+- Source Generators
+- Regex Performance
+- JSON Serialization Performance
+- Logging Performance
+- Exception Cost
+- Lock Reduction
+- False Sharing
+- NUMA Awareness
+- GC Tuning
+- Server GC و DATAS
+- Container Limits
+- Startup Performance
+
+--------------------------------------------------------------------------------
+10.5 — Database & Query Performance
+--------------------------------------------------------------------------------
+- Slow Query Logging
+- EXPLAIN Analysis
+- Index Tuning
+- N+1 Detection
+- EF Core Performance
+- Connection Pool Tuning
+- Batching
+- Caching
+- Read Replicas
+- Pagination
+- Locks و Blocking
+- Database Metrics (Cache Hit Ratio, Wait Stats, IOPS)
+- Connection Pool Exhaustion
+- pg_stat_statements
+- Query Store
+- ابزارهای Monitoring Database
+
+--------------------------------------------------------------------------------
+10.6 — Load, Stress & Capacity Testing
+--------------------------------------------------------------------------------
+- Load Test
+- Stress Test
+- Spike Test
+- Soak Test
+- Breakpoint Test
+- Tools (k6, NBomber, JMeter, Gatling, Locust, wrk, bombardier, Azure Load Testing)
+- طراحی Workload واقع‌گرایانه
+- Test Data
+- Think Time
+- Open Model vs Closed Model
+- پیدا کردن Saturation Point
+- Bottleneck Analysis
+- Capacity Planning
+- Autoscaling Validation
+- Production-like Environment
+- گزارش‌دهی نتایج
+- Performance Gate در CI
+- Chaos همراه با Load
+- Tail Latency Analysis
+
+--------------------------------------------------------------------------------
+10.7 — Observability Fundamentals
+--------------------------------------------------------------------------------
+- Monitoring vs Observability
+- Logs, Metrics, Traces
+- Profiles و Events
+- Cardinality
+- Structured Logging
+- Correlation
+- Context Propagation
+- W3C Trace Context
+- Baggage
+- Sampling (Head و Tail)
+- SLI، SLO و SLA
+- Alerting Philosophy
+- Symptom-based Alerts
+- Alert Fatigue
+- Dashboard Design
+- Runbooks
+- MTTD و MTTR
+- Synthetic Monitoring
+- Real User Monitoring
+- Health Checks (Liveness, Readiness, Startup)
+- Business Metrics
+
+--------------------------------------------------------------------------------
+10.8 — OpenTelemetry
+--------------------------------------------------------------------------------
+- Signals (Traces, Metrics, Logs)
+- API و SDK
+- Collector
+- Exporters
+- OTLP
+- Resource
+- Instrumentation Scope
+- Semantic Conventions
+- ActivitySource و Activity در .NET
+- System.Diagnostics.Metrics
+- Meter, Counter, Histogram, ObservableGauge
+- ILogger و OpenTelemetry
+- Auto-instrumentation (ASP.NET Core, HttpClient, SqlClient, EF Core, Redis, gRPC)
+- Custom Spans
+- Span Attributes, Events, Links
+- Propagators
+- Sampling
+- Collector Pipelines (Receivers, Processors, Exporters)
+- Agent vs Gateway
+- Tail Sampling
+- Backends (Jaeger, Tempo, Zipkin, Prometheus, Loki, Elastic, Azure Monitor, Datadog)
+- Aspire Dashboard
+- Exemplars
+
+--------------------------------------------------------------------------------
+10.9 — Metrics: Prometheus & Grafana
+--------------------------------------------------------------------------------
+- Prometheus Architecture
+- Pull Model
+- Metric Types (Counter, Gauge, Histogram, Summary)
+- Labels
+- Scraping
+- Exporters
+- PromQL (rate, irate, histogram_quantile, sum by)
+- Recording Rules
+- Alerting Rules
+- Alertmanager
+- Service Discovery
+- Federation
+- Thanos, Mimir, VictoriaMetrics
+- Pushgateway
+- Runtime Metrics در .NET (GC, ThreadPool, Exceptions, HTTP, Kestrel)
+- prometheus-net
+- OpenTelemetry Prometheus Exporter
+- Grafana Dashboards
+- Variables و Panels
+- Grafana Alerting
+- Provisioning و Dashboards as Code
+- RED و USE Dashboards
+
+--------------------------------------------------------------------------------
+10.10 — Logging
+--------------------------------------------------------------------------------
+- Log Levels
+- Structured Logging
+- Serilog
+- Sinks
+- Enrichers
+- Seq
+- ELK و EFK
+- Loki
+- Azure Monitor / Application Insights
+- Log Aggregation
+- Retention
+- Log Sampling
+- PII و داده حساس در Log
+- Correlation ID
+- Log Scopes
+- Log Volume و هزینه
+- Logging Performance
+- Audit Log vs Application Log
+- Log-based Alerts
+- Centralized Logging
+- OpenTelemetry Logs
+
+--------------------------------------------------------------------------------
+10.11 — Distributed Tracing
+--------------------------------------------------------------------------------
+- Trace و Span
+- Parent و Child Span
+- Context Propagation
+- Jaeger
+- Tempo
+- Zipkin
+- Trace Analysis
+- Latency Breakdown
+- Critical Path
+- Service Dependency Map
+- Tracing در Messaging (Kafka و RabbitMQ)
+- Span Links
+- Tracing Database Calls
+- Sampling Strategies
+- Tracing Cost
+- Correlating Logs و Traces
+- Exemplars
+
+--------------------------------------------------------------------------------
+10.12 — Incident & Reliability Practice
+--------------------------------------------------------------------------------
+- SRE Basics
+- SLO Design
+- Error Budget Policy
+- Incident Response
+- Severity Levels
+- On-call
+- Runbooks
+- War Room
+- Blameless Postmortem
+- Root Cause Analysis (5 Whys, Fishbone)
+- Change Management
+- Game Day
+- Alert Tuning
+- Production Debugging (dotnet-dump, dotnet-monitor)
+- Feature Flags برای Mitigation
+- Rollback
+- Status Page
+
+خروجی این مرحله: بتوانی یک Bottleneck را با Profiling و Metrics پیدا کنی، با
+Benchmark درستی راه‌حل را بسنجی، و سیستمی بسازی که با Log، Metric و Trace قابل
+فهمیدن و Debug در Production باشد.
+
+================================================================================
+Phase 11 — Security Engineering
+================================================================================
+
+اولویت: بالا
+پیش‌نیاز: Phase 01 و Phase 04
+
+امنیت یک قابلیت اضافه نیست؛ یک ویژگی کیفی است که از طراحی شروع می‌شود. یک
+Tech Lead باید مسئولیت امن بودن سیستم را درک کند و در طراحی منعکس کند.
+
+--------------------------------------------------------------------------------
+11.1 — Security Fundamentals
+--------------------------------------------------------------------------------
+- CIA Triad
+- Authentication vs Authorization vs Accounting
+- Least Privilege
+- Defense in Depth
+- Zero Trust
+- Attack Surface
+- Threat Actors
+- Risk
+- Secure by Design و Secure by Default
+- Fail Secure
+- Separation of Duties
+- Trust Boundaries
+- Security vs Usability
+- Secure SDLC
+- Shift-left Security
+- DevSecOps
+- Compliance Basics (GDPR, PCI-DSS, SOC 2, ISO 27001, HIPAA)
+
+--------------------------------------------------------------------------------
+11.2 — Cryptography Fundamentals
+--------------------------------------------------------------------------------
+- Symmetric Encryption (AES, GCM, ChaCha20)
+- Asymmetric Encryption (RSA, ECC, ECDSA, Ed25519)
+- Hashing (SHA-2, SHA-3)
+- Password Hashing (bcrypt, scrypt, Argon2, PBKDF2)
+- Salt و Pepper
+- HMAC
+- Digital Signature
+- Key Exchange (Diffie-Hellman, ECDH)
+- PKI
+- X.509 Certificates
+- Certificate Authority و Certificate Chain
+- TLS Handshake
+- TLS 1.3
+- mTLS
+- Certificate Pinning
+- Key Management (KMS, HSM, Key Vault)
+- Key Rotation
+- Envelope Encryption
+- Random Number Generation
+- تفاوت Encoding، Hashing و Encryption
+- اشتباهات رایج در Cryptography
+- Post-quantum (Awareness)
+- System.Security.Cryptography
+- AesGcm و RandomNumberGenerator
+- Data Protection API
+- هرگز Cryptography خودت را نساز
+
+--------------------------------------------------------------------------------
+11.3 — OWASP & Web Vulnerabilities
+--------------------------------------------------------------------------------
+- OWASP Top 10 (آخرین نسخه)
+- Broken Access Control
+- IDOR / BOLA
+- Privilege Escalation
+- Cryptographic Failures
+- Injection (SQL, NoSQL, OS Command, LDAP)
+- XSS (Stored, Reflected, DOM)
+- CSRF
+- Insecure Design
+- Security Misconfiguration
+- Vulnerable and Outdated Components
+- Authentication Failures
+- Software and Data Integrity Failures
+- Insecure Deserialization
+- Logging و Monitoring Failures
+- SSRF
+- XXE
+- Path Traversal
+- Open Redirect
+- Clickjacking
+- Mass Assignment و Overposting
+- Race Condition و TOCTOU
+- File Upload Attacks
+- HTTP Request Smuggling
+- Host Header Injection
+- CORS Misconfiguration
+- Subdomain Takeover
+- Timing Attacks
+- ReDoS
+- Business Logic Flaws
+- Brute Force و Credential Stuffing
+- Session Fixation و Hijacking
+- Supply Chain Attacks
+- OWASP API Security Top 10
+- BOLA, BFLA, BOPLA
+- Unrestricted Resource Consumption
+- Unrestricted Access to Sensitive Business Flows
+- Improper Inventory Management
+- Unsafe Consumption of APIs
+
+--------------------------------------------------------------------------------
+11.4 — Secure Coding in ASP.NET Core
+--------------------------------------------------------------------------------
+- Input Validation
+- Output Encoding
+- Parameterized Queries
+- EF Core و SQL Injection (FromSqlRaw)
+- Antiforgery Tokens
+- CORS Configuration
+- Security Headers (CSP, HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy)
+- HTTPS Enforcement
+- Cookie Security (HttpOnly, Secure, SameSite)
+- Data Protection API
+- Secrets Management (User Secrets, Environment Variables, Key Vault, Vault)
+- Overposting Protection
+- Rate Limiting
+- Request Size Limits
+- File Upload Validation
+- Deserialization Safety
+- Error Handling بدون Information Leak
+- Logging بدون Secret
+- Dependency Scanning (NuGet Audit, Dependabot, Snyk)
+- Static Analysis (Roslyn Security Analyzers, SonarQube, CodeQL, Semgrep)
+- Dynamic Analysis (OWASP ZAP)
+- Secure Configuration
+- Production Hardening
+- Kestrel Hardening
+- Docker Hardening
+
+--------------------------------------------------------------------------------
+11.5 — Authentication
+--------------------------------------------------------------------------------
+- Password-based Authentication
+- Password Policy
+- Multi-factor Authentication
+- TOTP
+- WebAuthn و Passkeys
+- FIDO2
+- Magic Links
+- Session vs Token
+- Cookie Authentication
+- Session Management
+- Account Lockout
+- Brute Force Protection
+- Credential Stuffing Protection
+- Account Recovery
+- Email Verification
+- ASP.NET Core Identity Internals
+- UserManager و SignInManager
+- Identity Stores
+- PasswordHasher
+- API Keys
+- Basic Authentication
+- Client Certificate Authentication
+- Windows Authentication و Kerberos (Awareness)
+- Social Login
+- Device Flow
+
+--------------------------------------------------------------------------------
+11.6 — Authorization
+--------------------------------------------------------------------------------
+- RBAC
+- ABAC
+- ReBAC
+- PBAC
+- Claims-based Authorization
+- Policy-based Authorization
+- Resource-based Authorization
+- Scope vs Role vs Permission
+- Multi-tenant Authorization
+- Hierarchical Permissions
+- Authorization در API و Service
+- Centralized Authorization (OPA, Cedar, OpenFGA, Casbin)
+- Zanzibar Model
+- Row-level Security
+- Field-level Authorization
+- جلوگیری از IDOR
+- Privilege Escalation
+- Admin و Impersonation
+- Audit
+
+--------------------------------------------------------------------------------
+11.7 — OAuth 2.0 & OpenID Connect
+--------------------------------------------------------------------------------
+- Roles (Resource Owner, Client, Authorization Server, Resource Server)
+- Grant Types
+- Authorization Code با PKCE
+- Client Credentials
+- Device Code
+- Refresh Token
+- Implicit و ROPC (منسوخ)
+- Public vs Confidential Clients
+- Scopes
+- Consent
+- Redirect URI Validation
+- State و Nonce
+- PKCE
+- Access Token, Refresh Token, ID Token
+- Token Lifetime
+- Refresh Token Rotation
+- Token Revocation
+- Token Introspection
+- Discovery Document
+- JWKS
+- OpenID Connect (ID Token, UserInfo, Claims)
+- OAuth 2.1
+- DPoP
+- mTLS-bound Tokens
+- Token Exchange و On-Behalf-Of
+- BFF Pattern برای SPA
+- Back-channel و Front-channel Logout
+- Dynamic Client Registration
+- Common Vulnerabilities
+- Security Best Current Practice
+
+--------------------------------------------------------------------------------
+11.8 — JWT & Token Security
+--------------------------------------------------------------------------------
+- JWT Structure (Header, Payload, Signature)
+- JWS vs JWE
+- Algorithms (HS256, RS256, ES256, EdDSA)
+- حمله alg=none و Algorithm Confusion
+- Claims (iss, sub, aud, exp, nbf, iat, jti)
+- Token Validation
+- Key Rotation
+- Symmetric vs Asymmetric Signing
+- JWK
+- Token Storage (Cookie vs localStorage)
+- XSS vs CSRF Trade-off
+- Stateless vs Revocation
+- Short-lived Tokens
+- Reference Tokens و Opaque Tokens
+- JWT Pitfalls
+- Microsoft.IdentityModel
+- JwtBearer Middleware
+- TokenValidationParameters
+- Clock Skew
+
+--------------------------------------------------------------------------------
+11.9 — SSO & Identity Management
+--------------------------------------------------------------------------------
+- Single Sign-On
+- SAML 2.0
+- OIDC SSO
+- Identity Provider vs Service Provider
+- Federation
+- Active Directory
+- Microsoft Entra ID
+- Keycloak
+- Duende IdentityServer
+- OpenIddict
+- Auth0 و Okta
+- AWS Cognito
+- Identity Brokering
+- SCIM
+- LDAP
+- B2B vs B2C
+- Multi-tenant Identity
+- Machine-to-machine Authentication
+- Service Accounts
+- Workload Identity
+- Managed Identity
+- Federated Credentials
+- Single Logout
+- Passwordless
+
+--------------------------------------------------------------------------------
+11.10 — API & Service Security
+--------------------------------------------------------------------------------
+- API Key Management
+- Rate Limiting و Throttling
+- WAF
+- API Gateway Security
+- mTLS بین Service ها
+- Zero Trust Networking
+- Service-to-service Authentication
+- Network Segmentation
+- Secrets در Microservices
+- Input Schema Validation
+- GraphQL Security (Depth و Complexity Limit)
+- gRPC Security
+- Webhook Signature Verification
+- Replay Protection
+- DDoS Basics
+- Bot Protection
+- Abuse Prevention
+
+--------------------------------------------------------------------------------
+11.11 — Threat Modeling
+--------------------------------------------------------------------------------
+- Threat Modeling Process
+- Assets
+- Trust Boundaries
+- Data Flow Diagram
+- STRIDE
+- DREAD
+- PASTA
+- Attack Trees
+- LINDDUN
+- Abuse Cases
+- Risk Matrix
+- Mitigation Strategies
+- Tools (Microsoft Threat Modeling Tool, OWASP Threat Dragon)
+- Threat Modeling در Agile
+- Security Requirements
+- Security Design Review
+- Attack Surface Analysis
+- MITRE ATT&CK (Awareness)
+- CVE و CVSS
+- Penetration Testing Basics
+- Red Team, Blue Team, Purple Team
+- Bug Bounty
+
+--------------------------------------------------------------------------------
+11.12 — Infrastructure & Supply Chain Security
+--------------------------------------------------------------------------------
+- Container Security
+- Non-root Containers
+- Minimal Images
+- Image Scanning (Trivy)
+- Image Signing
+- Kubernetes Security (RBAC, NetworkPolicy, Pod Security)
+- Secrets Management (Vault, Key Vault, Sealed Secrets, SOPS, External Secrets)
+- IaC Security
+- SBOM
+- Dependency Vulnerabilities
+- NuGet Security (Audit, Package Source Mapping, Lock Files, Signed Packages)
+- Typosquatting
+- CI/CD Pipeline Security
+- OIDC برای CI/CD
+- SLSA
+- Sigstore
+- Cloud IAM
+- Network Security (VPC, Security Groups, WAF, Private Endpoints)
+- SIEM
+- Incident Response
+- Backup و Ransomware
+- Patch Management
+- Vulnerability Management
+
+--------------------------------------------------------------------------------
+11.13 — Data Protection & Privacy
+--------------------------------------------------------------------------------
+- PII
+- Data Classification
+- Encryption at Rest و in Transit
+- Field-level Encryption
+- Tokenization
+- Data Masking
+- Anonymization و Pseudonymization
+- GDPR (Rights, Retention, DPIA)
+- Data Minimization
+- Audit Trail
+- Backup Security
+- PII در Log
+- Data Residency
+- PCI-DSS Basics
+- Right to be Forgotten و Event Sourcing
+
+خروجی این مرحله: بتوانی آسیب‌پذیری‌های رایج را تشخیص بدهی و جلوگیری کنی،
+Authentication و Authorization درست طراحی کنی، OAuth2/OIDC/JWT را عمیق
+بفهمی و Threat Model یک سیستم را بسازی.
+
+================================================================================
+Phase 12 — DevOps & Cloud Native
+================================================================================
+
+اولویت: بالا
+پیش‌نیاز: Phase 01 و Phase 04
+
+کد تا وقتی در Production اجرا نشده ارزشی ندارد. یک Backend Engineer قوی باید
+بداند کدش چطور Build، Package، Deploy و اجرا می‌شود و در Container و Cluster
+چه رفتاری دارد.
+
+--------------------------------------------------------------------------------
+12.1 — Linux Fundamentals
+--------------------------------------------------------------------------------
+- Filesystem Hierarchy
+- Permissions
+- Users و Groups
+- sudo
+- Processes (ps, top, htop, kill)
+- Signals
+- systemd
+- Units و Services
+- journald
+- Package Managers (apt, dnf)
+- Bash
+- Shell Scripting
+- Pipes و Redirection
+- grep, sed, awk, find, xargs
+- curl و jq
+- cron
+- Disk (df, du, lsblk, mount)
+- Memory (free, vmstat)
+- CPU و Load Average
+- I/O (iostat)
+- Network Tools (ip, ss, dig, nslookup, traceroute, tcpdump, nc)
+- SSH (Keys, Config, Tunneling, Port Forwarding, Agent)
+- Firewall (iptables, nftables, ufw)
+- Logs (/var/log, journalctl)
+- strace, lsof, perf
+- cgroups
+- namespaces
+- File Descriptors
+- ulimit
+- OOM Killer
+- Swap
+- Environment Variables
+- vim و nano
+- Troubleshooting Methodology
+
+--------------------------------------------------------------------------------
+12.2 — Containers & Docker
+--------------------------------------------------------------------------------
+- Containers vs Virtual Machines
+- Namespaces و cgroups
+- Union File System
+- Images و Layers
+- Dockerfile (FROM, RUN, COPY, ENTRYPOINT, CMD, ENV, ARG, EXPOSE, USER, HEALTHCHECK)
+- Multi-stage Builds
+- Build Cache
+- .dockerignore
+- .NET Base Images (SDK, aspnet, runtime-deps)
+- Chiseled و Distroless Images
+- Alpine و محدودیت‌های آن
+- dotnet publish Container Support
+- Image Size Optimization
+- Non-root User
+- Networking (bridge, host, overlay)
+- Volumes و Bind Mounts
+- Docker Compose
+- Compose برای Dev Environment (PostgreSQL, Redis, RabbitMQ)
+- Registries (Docker Hub, ACR, ECR, GHCR)
+- Image Tagging Strategy
+- Image Scanning
+- BuildKit
+- Podman
+- containerd, runc, CRI-O
+- OCI
+- Resource Limits
+- Logging Drivers
+- Container Health Checks
+- Debugging Containers
+- .NET در Container: Memory Limit، CPU Limit، GC و ThreadPool
+
+--------------------------------------------------------------------------------
+12.3 — Kubernetes
+--------------------------------------------------------------------------------
+- Architecture (API Server, etcd, Scheduler, Controller Manager, kubelet, kube-proxy)
+- Pod
+- ReplicaSet
+- Deployment
+- StatefulSet
+- DaemonSet
+- Job و CronJob
+- Service (ClusterIP, NodePort, LoadBalancer, Headless)
+- Ingress و Ingress Controller
+- Gateway API
+- ConfigMap و Secret
+- Volumes
+- PV و PVC
+- StorageClass
+- Namespaces
+- Labels, Selectors, Annotations
+- Probes (Liveness, Readiness, Startup)
+- Resource Requests و Limits
+- QoS Classes
+- HPA
+- VPA
+- KEDA
+- Cluster Autoscaler
+- Rolling Update و Rollback
+- PodDisruptionBudget
+- Affinity و Anti-affinity
+- Taints و Tolerations
+- Topology Spread
+- RBAC
+- ServiceAccount
+- NetworkPolicy
+- Pod Security
+- CRD و Operators
+- Helm
+- Kustomize
+- kubectl
+- Debugging (logs, describe, exec, port-forward, events, ephemeral containers)
+- CNI
+- CoreDNS
+- Init Containers و Sidecars
+- Graceful Termination (SIGTERM, preStop, terminationGracePeriod)
+- .NET روی Kubernetes (Health Checks, Graceful Shutdown, Config, CPU Limit و ThreadPool)
+- Managed Kubernetes (AKS, EKS, GKE)
+- Local Clusters (kind, minikube, k3d)
+- Lens و k9s
+- GitOps (Argo CD, Flux)
+- Cluster Upgrades
+- Cost Management
+
+--------------------------------------------------------------------------------
+12.4 — CI/CD
+--------------------------------------------------------------------------------
+- Continuous Integration
+- Continuous Delivery vs Continuous Deployment
+- Build, Test, Package, Deploy
+- Pipeline as Code
+- GitHub Actions
+- Azure DevOps Pipelines
+- GitLab CI
+- Jenkins
+- TeamCity
+- Runners و Agents
+- Caching
+- Artifacts
+- Matrix Builds
+- Secrets در CI
+- Environments و Approvals
+- Branch Protection
+- Quality Gates
+- Code Coverage
+- Static Analysis در CI
+- Security Scans (SAST, DAST, SCA)
+- Container Builds
+- Versioning (SemVer, GitVersion)
+- NuGet Publishing
+- Release Management
+- Deployment Strategies (Rolling, Blue-Green, Canary, Recreate, Shadow, A/B)
+- Feature Flags
+- Progressive Delivery (Argo Rollouts, Flagger)
+- Database Migrations در Pipeline
+- Rollback
+- Trunk-based Development
+- Monorepo Pipelines
+- Pipeline Performance
+- DORA Metrics
+- Hotfix Process
+- Smoke Tests
+- Post-deploy Verification
+
+--------------------------------------------------------------------------------
+12.5 — Infrastructure as Code
+--------------------------------------------------------------------------------
+- Infrastructure as Code Concepts
+- Declarative vs Imperative
+- Terraform
+- Providers, State, Modules
+- plan و apply
+- Workspaces و Remote State
+- Drift
+- OpenTofu
+- Pulumi (C#)
+- Bicep و ARM
+- CloudFormation و CDK
+- Ansible
+- Packer
+- Immutable Infrastructure
+- Secrets در IaC
+- Policy as Code (OPA, Sentinel)
+- Environments (Dev, Stage, Prod)
+- Cost Management
+
+--------------------------------------------------------------------------------
+12.6 — Cloud Fundamentals
+--------------------------------------------------------------------------------
+- IaaS, PaaS, SaaS, FaaS
+- Public, Private, Hybrid, Multi-cloud
+- Shared Responsibility Model
+- Regions و Availability Zones
+- IAM
+- Compute (VM, Containers, Serverless)
+- Storage (Block, File, Object)
+- Networking (VPC/VNet, Subnet, Route Table, NAT, Security Group, Peering, VPN, Private Link)
+- Managed Databases
+- Messaging Services
+- Monitoring Services
+- FinOps
+- Reserved و Spot Instances
+- Azure (App Service, AKS, Container Apps, Functions, Azure SQL, Cosmos DB, Service Bus, Event Hubs, Blob Storage, Key Vault, Application Insights, API Management, Front Door, Entra ID, Managed Identity)
+- AWS (EC2, ECS, EKS, Lambda, RDS, DynamoDB, SQS, SNS, S3, Secrets Manager, CloudWatch, API Gateway, CloudFront, IAM)
+- GCP (Awareness)
+- Serverless Architecture
+- Well-Architected Framework
+- Landing Zone
+- Multi-region
+- Disaster Recovery
+- Cloud Migration Strategies
+- Vendor Lock-in
+- Compliance و Data Residency
+
+--------------------------------------------------------------------------------
+12.7 — Networking for DevOps
+--------------------------------------------------------------------------------
+- DNS در عمق
+- L4 و L7 Load Balancing
+- Reverse Proxy
+- NGINX (Config, Upstream, TLS Termination, Caching, Rate Limit)
+- HAProxy
+- Envoy
+- Traefik
+- TLS Termination
+- Certificates (Let's Encrypt, cert-manager)
+- VPN
+- NAT
+- Firewalls
+- CIDR و Subnetting
+- Routing
+- Proxy Protocol
+- HTTP/2
+- WebSocket Proxying
+- mTLS
+- CDN
+- Anycast
+- BGP (Awareness)
+- Ingress و Egress
+- Private Networking
+- Bastion Host
+- Network Debugging
+- Edge Services (Cloudflare)
+
+--------------------------------------------------------------------------------
+12.8 — Configuration, Secrets & Environments
+--------------------------------------------------------------------------------
+- Twelve-Factor App
+- Configuration Management
+- Environment Variables
+- Secrets Managers (Vault, Key Vault)
+- Feature Flags
+- Environment Parity
+- Dev, Stage, Prod
+- Preview Environments
+- Configuration Drift
+- .NET Configuration در Container
+- Aspire برای Local Orchestration
+- Dev Containers
+- Docker Compose برای Local Development
+
+--------------------------------------------------------------------------------
+12.9 — Release Engineering & Reliability
+--------------------------------------------------------------------------------
+- Zero-downtime Deployment
+- Graceful Shutdown
+- Database Migration Compatibility (Expand/Contract)
+- Backward Compatibility
+- Blue-Green و Canary
+- Rollback Strategies
+- Feature Toggles
+- Dark Launch
+- Release Notes
+- Versioning
+- Change Management
+- SRE Practices
+- Capacity Planning
+- Backup و Restore Test
+- DR Drill
+- Chaos Engineering Tools (Chaos Mesh, Litmus, Gremlin, Azure Chaos Studio)
+- Cost Optimization
+
+--------------------------------------------------------------------------------
+12.10 — Platform Engineering
+--------------------------------------------------------------------------------
+- Internal Developer Platform
+- Golden Paths
+- Backstage
+- Self-service Infrastructure
+- Service Templates
+- Developer Experience
+- Paved Road
+- Platform as a Product
+- Policy Enforcement
+- Multi-tenant Clusters
+- Observability Platform
+
+خروجی این مرحله: بتوانی یک سرویس .NET را Containerize کنی، با Pipeline کامل
+Build و Deploy کنی، روی Kubernetes اجرا کنی، مشکلات آن را Debug کنی و رفتار
+سرویس در Container و Cluster را (Memory، CPU، Shutdown و Scaling) پیش‌بینی
+کنی.
+
+================================================================================
+Phase 13 — Technical Leadership
+================================================================================
+
+هدف نهایی
+پیش‌نیاز: مهارت‌های فنی Phase 01 تا Phase 12 (این مرحله از ابتدای مسیر به‌صورت
+موازی تمرین می‌شود، نه فقط در انتها)
+
+Tech Lead شدن یعنی علاوه بر حل مسائل فنی، تصمیم‌های فنی تیم را هدایت کنی،
+ریسک‌ها را ببینی، بین گزینه‌ها تصمیم بگیری و مسئولیت کیفیت فنی را بپذیری. این
+مهارت‌ها فقط با مطالعه یاد گرفته نمی‌شوند؛ باید در طول مسیر تمرین شوند.
+
+--------------------------------------------------------------------------------
+13.1 — Role & Mindset
+--------------------------------------------------------------------------------
+- Senior → Staff → Principal
+- Tech Lead vs Engineering Manager vs Architect
+- مسئولیت‌های Tech Lead
+- Leading without Authority
+- Ownership و Accountability
+- Multiplier Effect
+- Impact vs Output
+- Maker Schedule vs Manager Schedule
+- Delegation
+- Trust
+- Influence
+- Context Switching
+- تعادل بین Coding و Leading
+- پرهیز از Bottleneck شدن و Hero Culture
+- Growth Mindset
+- Humility
+- Decision-making under Uncertainty
+- Bias for Action
+- Pragmatism
+- مدیریت انرژی شخصی
+
+--------------------------------------------------------------------------------
+13.2 — Technical Decision Making
+--------------------------------------------------------------------------------
+- Trade-off Analysis
+- Decision Frameworks
+- Architecture Decision Record
+- RFC و Design Doc Process
+- نوشتن Design Doc خوب
+- Options Analysis
+- Reversible vs Irreversible Decisions
+- Build vs Buy
+- Technology Selection Criteria
+- Technology Radar
+- Spike و Proof of Concept
+- Risk Assessment
+- Cost of Delay
+- کاهش Uncertainty
+- Consensus vs Disagree and Commit
+- مدیریت اختلاف نظر فنی
+- Cognitive Biases
+- Second-order Effects
+- Sunk Cost
+- Hype Cycle
+- Standardization vs Autonomy
+- Pre-mortem
+- Decision Log
+- ارزیابی Vendor
+
+--------------------------------------------------------------------------------
+13.3 — Code Review & Quality Ownership
+--------------------------------------------------------------------------------
+- هدف Code Review
+- موارد بررسی (Correctness, Design, Readability, Tests, Security, Performance)
+- Feedback سازنده
+- پذیرش Feedback
+- Review Checklist
+- اندازه مناسب PR
+- PR Template
+- Turnaround Time
+- خودکارسازی با Linter و Analyzer
+- Pair Programming
+- Mob Programming
+- Code Standards
+- Definition of Done
+- Quality Gates
+- Test Strategy
+- Tech Lead به عنوان Quality Owner
+- جلوگیری از Regression
+- Quality Metrics
+- Style Guides
+- CODEOWNERS
+- Blameless Culture
+- Review Anti-patterns (Nitpicking, Bikeshedding, Gatekeeping, Rubber Stamp)
+
+--------------------------------------------------------------------------------
+13.4 — Mentoring & Team Growth
+--------------------------------------------------------------------------------
+- Mentoring vs Coaching vs Sponsoring
+- تکنیک‌های آموزش
+- Growth Plan
+- Skill Matrix
+- Career Ladder
+- جلسات 1:1
+- Feedback Models (SBI, Radical Candor)
+- Onboarding
+- Knowledge Sharing (Tech Talk, Brown Bag, Documentation, Pairing)
+- Delegation Levels
+- Stretch Assignment
+- رشد دادن Senior ها
+- Psychological Safety
+- مدیریت Underperformance
+- Recognition
+- Hiring (Interview, Rubric, Bias, Take-home, System Design Interview)
+- Bus Factor
+- Succession
+- Remote Teams
+
+--------------------------------------------------------------------------------
+13.5 — Technical Debt & Quality Management
+--------------------------------------------------------------------------------
+- انواع Debt (Fowler's Quadrant)
+- شناسایی Debt
+- اندازه‌گیری و Quantify کردن
+- اولویت‌بندی
+- توضیح Debt به Business
+- Debt Budget
+- Refactoring Strategy
+- Strangler Pattern
+- Boy Scout Rule
+- Legacy Modernization
+- Rewrite vs Refactor
+- Dependency Upgrades
+- Deprecation
+- End-of-life Management
+- Architectural Debt
+- Documentation Debt
+- Test Debt
+- Debt Register
+- تعادل بین Feature و Debt
+
+--------------------------------------------------------------------------------
+13.6 — Planning, Estimation & Delivery
+--------------------------------------------------------------------------------
+- Agile, Scrum, Kanban, Lean
+- Breaking Down Work (Slicing)
+- Estimation (Story Points, T-shirt, Three-point)
+- Cone of Uncertainty
+- Roadmapping
+- Dependencies
+- Risk Management
+- Critical Path
+- Milestones
+- Prioritization (MoSCoW, RICE, WSJF, Impact/Effort)
+- Scope Management
+- MVP
+- نه گفتن
+- Technical Roadmap
+- OKR
+- Team Capacity Planning
+- Sprint Planning و Retrospective
+- Flow Metrics (Cycle Time, Lead Time, Throughput, WIP)
+- DORA Metrics
+- SPACE Framework
+- Predictability
+- Release Planning
+- مدیریت Deadline
+- Incident vs Planned Work
+- On-call Management
+- Cross-team Coordination
+
+--------------------------------------------------------------------------------
+13.7 — Communication & Stakeholder Management
+--------------------------------------------------------------------------------
+- ارتباط با Stakeholder غیرفنی
+- ترجمه مسائل فنی به اثر کسب‌وکاری
+- نوشتن (Design Doc, Status Update, Postmortem, Email, Slack)
+- Presentation
+- جلسات مؤثر
+- Async-first Communication
+- Negotiation
+- Managing Up
+- مدیریت انتظارات
+- همکاری با Product و Design
+- همکاری با QA، DevOps، Security و Data
+- Conflict Resolution
+- Difficult Conversations
+- Active Listening
+- Storytelling
+- مستندسازی تصمیم‌ها
+- Cross-functional Influence
+- Executive Communication
+- Escalation
+- دادن خبر بد
+- Status Reporting
+- کار با Time Zone و فرهنگ‌های مختلف
+- English برای ارتباط فنی
+
+--------------------------------------------------------------------------------
+13.8 — Engineering Processes & Culture
+--------------------------------------------------------------------------------
+- Engineering Principles
+- Working Agreements
+- Branching و Release Process
+- Incident Management
+- Postmortem Culture
+- On-call Rotation
+- Documentation Culture
+- Inner Source
+- Engineering Metrics و خطر Goodhart's Law
+- Culture of Ownership
+- Blameless Culture
+- Innovation Time
+- Tech Talks
+- Communities of Practice
+- Guilds و Standards
+- Team Topologies
+- Stream-aligned, Platform, Enabling, Complicated-subsystem Teams
+- Interaction Modes
+- Conway's Law در عمل
+- Org Design Basics
+- Remote و Hybrid Work
+- Diversity و Inclusion
+- پیشگیری از Burnout
+- Sustainable Pace
+- Retrospectives
+
+--------------------------------------------------------------------------------
+13.9 — Architecture & Strategy Leadership
+--------------------------------------------------------------------------------
+- Technical Vision
+- Technical Strategy
+- Roadmap
+- هم‌راستا کردن Tech با Business
+- Platform Thinking
+- Reuse vs Duplication
+- Standardization
+- Cost Awareness و FinOps
+- Vendor Management
+- Compliance و Security Leadership
+- Reliability Leadership و SLO
+- Technology Radar
+- Architecture Governance
+- Lightweight Architecture Review
+- Evolving Architecture
+- Technical Migration در مقیاس بزرگ
+- Deprecation Campaign
+- Organizational Change
+- Influence across Teams
+- Staff Engineer Archetypes (Tech Lead, Architect, Solver, Right Hand)
+- نوشتن Strategy Document
+- Business Metrics Literacy
+- Product Thinking
+- Unit Economics و ROI
+- Startup vs Enterprise Context
+
+--------------------------------------------------------------------------------
+13.10 — Career & Personal Development
+--------------------------------------------------------------------------------
+- Learning Strategy
+- Deliberate Practice
+- خواندن Research Paper
+- Engineering Blogs
+- Open Source Contribution
+- Writing و Blogging
+- Speaking
+- Networking
+- Personal Branding (LinkedIn, Blog, GitHub)
+- آمادگی مصاحبه Senior و Tech Lead
+- System Design و Behavioral Interview
+- STAR Method
+- Resume و Portfolio
+- Salary Negotiation
+- Career Ladder
+- Brag Document
+- Time Management
+- پیشگیری از Burnout
+- English Language
+- Certifications (اختیاری)
+- Side Projects
+- Capstone Projects
+
+خروجی این مرحله: بتوانی تصمیم‌های فنی تیم را با شواهد و Trade-off ها هدایت
+کنی، کیفیت کد و معماری را مدیریت کنی، هم‌تیمی‌ها را رشد بدهی، با Stakeholder
+ها شفاف ارتباط بگیری و مسئولیت موفقیت فنی سیستم را بپذیری.
+
+################################################################################
+پایان فایل
+################################################################################

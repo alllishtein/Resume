@@ -1,0 +1,2193 @@
+BACKEND ENGINEERING → SENIOR BACKEND DEVELOPER → BACKEND TECH LEAD
+COMPREHENSIVE 13-PHASE LEARNING SYLLABUS
+Daily study time: 2–3 hours
+Primary ecosystem: C# / Modern .NET / ASP.NET Core
+Learning language: Persian explanations with English technical terminology
+Purpose: Deep engineering mastery, production competence, architecture and technical leadership
+
+========================================================================
+HOW TO STUDY THIS ROADMAP
+========================================================================
+
+This document is a syllabus, not a checklist for memorizing technology names.
+Complete the phases in order. Some topics may overlap, but do not skip a prerequisite
+because a later technology appears more attractive.
+
+For EVERY topic, study it through these dimensions:
+
+1. Definition: What is it? What problem does it solve?
+2. Motivation: Why was it introduced? What problem existed before it?
+3. Mental model: What happens step by step?
+4. Internals: What does the runtime, framework, operating system, database, or network do?
+5. Correctness: What assumptions must hold? What can make the result incorrect?
+6. Trade-offs: What do we gain, what do we pay, and what alternatives exist?
+7. .NET application: How is it implemented in C# / ASP.NET Core?
+8. Production behavior: How can it fail under real traffic, concurrency, deployment, or partial failure?
+9. Diagnosis: Which logs, metrics, traces, profilers, debuggers, or database tools reveal the problem?
+10. Practice: Implement a small example, test edge cases, and explain the result without notes.
+
+A topic is NOT complete merely because its syntax is familiar. It is complete when you
+can explain its behavior, implement it, identify failure modes, and justify when to use it.
+
+DAILY STUDY STRUCTURE (ABOUT 150 MINUTES)
+- 50–60 min: Learn one concept carefully; draw its execution or data flow.
+- 40–50 min: Write code, run experiments, inspect runtime behavior, or query a database.
+- 25–30 min: Solve questions and production scenarios.
+- 10–15 min: Explain the concept from memory and record unanswered questions.
+
+WEEKLY STRUCTURE
+- 4 days: New concepts plus small experiments.
+- 1 day: A connected practical exercise.
+- 1 day: Review, oral questions, debugging, and correction of weak points.
+- 1 day: Rest or optional reading.
+
+LEARNING GATE AT THE END OF EACH SECTION
+Before moving forward, answer:
+- Conceptual questions: explain the mechanism, not just the definition.
+- Code questions: predict output, identify bugs, and explain why.
+- Design questions: choose an approach and defend its trade-offs.
+- Production questions: diagnose a realistic failure.
+If the explanation is memorized but the reasoning is weak, revisit the topic.
+
+PARALLEL HABITS THROUGH ALL PHASES
+- Git and code review from the beginning.
+- SQL practice from the beginning; database depth increases in Phase 05.
+- Testing from the first C# exercises; formal testing depth increases in Phase 06.
+- Security awareness in every API and data exercise; deep security study in Phase 11.
+- Logging and debugging from Phase 01; observability depth increases in Phase 10.
+- Technical writing, ADRs, diagrams, and trade-off explanations throughout; leadership depth increases in Phase 13.
+
+========================================================================
+PHASE 01 — COMPUTER SCIENCE & ENGINEERING FUNDAMENTALS
+========================================================================
+Priority: Critical
+Prerequisites: None
+Purpose: Understand the machine, operating system, memory, algorithms, and network
+beneath every backend application. This phase prevents framework-level memorization
+without understanding what the computer is actually doing.
+
+1.1 COMPUTER REPRESENTATION AND DIGITAL FOUNDATIONS
+- Bits, bytes, words, addressable memory, and why computers represent information in binary.
+- Binary, decimal, and hexadecimal systems; conversions and reading hexadecimal dumps.
+- Signed and unsigned integer representation; two's complement; numeric ranges.
+- Overflow, underflow, checked and unchecked arithmetic as general computing concepts.
+- Floating-point representation; IEEE 754; precision loss, rounding, NaN, positive and negative infinity.
+- Why decimal fractions such as 0.1 may not be represented exactly in binary floating point.
+- Character sets and encodings: ASCII, Unicode, UTF-8, UTF-16, code points, code units, grapheme clusters.
+- Endianness: little-endian and big-endian; where byte order matters.
+- Boolean logic, truth tables, bitwise AND/OR/XOR/NOT, shifts, masks, flags.
+- Text data versus binary data; serialization and deserialization at a conceptual level.
+- Data size units: bit, byte, KB/MB/GB and the difference between decimal and binary units.
+
+1.2 COMPUTER ARCHITECTURE AND CPU
+- CPU role and the instruction execution cycle: fetch, decode, execute, and write-back.
+- CPU cores, logical processors, hardware threads, and the difference between a core and a thread.
+- Instruction Set Architecture (ISA), machine instructions, registers, program counter, stack pointer.
+- ALU, control unit, registers, and the role of CPU caches.
+- Clock frequency, instructions per cycle, and why GHz alone does not measure application performance.
+- Cache hierarchy: L1, L2, L3; cache lines; cache hits and misses.
+- Temporal and spatial locality; why data layout can affect performance.
+- Main memory latency versus memory bandwidth.
+- RAM versus persistent storage; HDD, SSD, and NVMe at a conceptual level.
+- Interrupts, hardware events, DMA, SIMD/vectorization, and NUMA concepts.
+- CPU-bound workload characteristics and how to recognize CPU saturation.
+
+1.3 OPERATING SYSTEM FUNDAMENTALS
+- What an operating system manages: CPU, memory, files, devices, and process isolation.
+- Kernel mode versus user mode; privilege boundaries.
+- System calls and why application code sometimes crosses into the kernel.
+- Process lifecycle, process identifiers, exit codes, and process termination.
+- Threads, thread lifecycle, user threads versus kernel scheduling concepts.
+- Virtual address spaces and process isolation.
+- Scheduling, time slices, context switching, preemptive and cooperative scheduling.
+- Multitasking, multiprocessing, concurrency, and parallelism.
+- Blocking versus non-blocking operations; synchronous versus asynchronous behavior.
+- File descriptors/handles, sockets, environment variables, standard input/output/error.
+- Services and daemons; process resource limits and monitoring.
+- Signals and process termination concepts; graceful shutdown versus forced termination.
+
+1.4 MEMORY, VIRTUAL MEMORY, AND ALLOCATION
+- Virtual memory versus physical memory; why processes do not directly use physical addresses.
+- Address spaces, pages, page tables, page faults, and memory mapping.
+- Stack memory and heap memory at the operating-system level.
+- Allocation, deallocation, fragmentation, working sets, paging, and swapping.
+- Internal versus external fragmentation.
+- Shared memory, copy-on-write, memory protection, and memory-mapped files.
+- Memory leak versus high memory usage; how to distinguish them.
+- Why stack/heap explanations at OS level differ from C# managed-memory explanations.
+
+1.5 THREADING, CONCURRENCY, AND SYNCHRONIZATION
+- Thread creation and scheduling; shared process resources.
+- Shared mutable state and why it creates correctness problems.
+- Race conditions; atomicity, visibility, and ordering.
+- Critical sections, mutual exclusion, locks, mutexes, semaphores, and counting semaphores.
+- Condition variables and producer-consumer coordination.
+- Deadlock: mutual exclusion, hold-and-wait, no preemption, circular wait.
+- Deadlock prevention, avoidance, detection, and recovery.
+- Starvation, fairness, livelock, and lock contention.
+- Reader-writer synchronization and lock granularity.
+- Atomic operations, memory barriers, and happens-before concepts.
+- Thread-safe design, immutability, and reducing shared mutable state.
+
+1.6 DATA STRUCTURES
+- Abstract Data Types (ADT) and the distinction between interface and implementation.
+- Arrays and dynamic arrays; contiguous memory and resizing cost.
+- Singly and doubly linked lists; insertion/removal trade-offs.
+- Stacks, queues, circular queues, and deques.
+- Hash tables, hash functions, collisions, chaining, and open addressing.
+- Sets, maps, dictionaries, and equality/hash-code requirements.
+- Binary trees, binary search trees, balanced trees, AVL trees, and red-black trees.
+- Heaps, min-heap/max-heap, and priority queues.
+- Tries and prefix trees.
+- Graphs, vertices, edges, directed/undirected and weighted/unweighted graphs.
+- Adjacency lists versus adjacency matrices.
+- Disjoint Set / Union-Find.
+- Select a data structure based on operations, data size, ordering, lookup, and memory constraints.
+- Compare time and space costs rather than choosing structures by familiarity.
+
+1.7 ALGORITHMS AND COMPLEXITY
+- What an algorithm is; correctness, termination, and input constraints.
+- Time complexity and space complexity.
+- Big O, Big Omega, and Big Theta; best, average, and worst cases.
+- Amortized analysis and why a single expensive operation may still have low amortized cost.
+- Constant, logarithmic, linear, linearithmic, quadratic, and exponential growth.
+- Linear search and binary search; sorted-input requirement.
+- Sorting: bubble, selection, insertion, merge, quick, and heap sort.
+- Stable versus unstable sorting; in-place versus extra-memory sorting.
+- Recursion, base cases, recursive calls, and call-stack growth.
+- Divide and conquer, greedy algorithms, backtracking, dynamic programming, memoization.
+- Two pointers, sliding window, prefix sums, and hash-based lookup.
+- BFS, DFS, topological sorting, Dijkstra, and minimum spanning tree concepts.
+- Practical algorithm selection from input constraints and expected workload.
+- Recognize nested loops that are not automatically O(n²), and loops whose hidden operations increase complexity.
+
+1.8 NETWORKING FUNDAMENTALS
+- Why backend applications communicate over networks; packet switching at a conceptual level.
+- OSI model and TCP/IP model; what each layer helps us reason about.
+- Encapsulation and decapsulation.
+- MAC addresses, Ethernet, switches, routers, and local networks.
+- IPv4, IPv6, public/private addresses, subnet masks, and CIDR notation.
+- Default gateways, routing, ARP, and neighbor discovery concepts.
+- DNS purpose, records, recursive resolution, caching, TTL, and common DNS failures.
+- DHCP, ports, sockets, and the relationship between IP address and port.
+- TCP connection lifecycle; three-way handshake and connection termination.
+- Reliability, ordered delivery, retransmission, flow control, and congestion control.
+- UDP and its trade-offs; QUIC at a conceptual level.
+- TLS, certificates, certificate chains, trust, handshake, and encryption in transit.
+- HTTP request/response model: methods, status codes, headers, body, and content negotiation.
+- HTTP/1.1, HTTP/2, HTTP/3; keep-alive, multiplexing, and connection reuse.
+- Cookies, sessions, CORS, preflight requests, and browser security boundaries.
+- WebSocket, Server-Sent Events, gRPC, and Protocol Buffers.
+- REST constraints and resource-oriented API concepts.
+- Forward proxy, reverse proxy, load balancer, CDN, NAT, and firewall.
+- Latency, bandwidth, throughput, packet loss, jitter, and connection timeout.
+- Diagnose DNS failure, connection refusal, timeout, TLS failure, and HTTP error separately.
+- Basic tools: ping, traceroute/tracert, nslookup/dig, curl, netstat/ss, and packet capture concepts.
+
+1.9 SOFTWARE ENGINEERING FOUNDATIONS
+- Source code, compilation, interpretation, linking, loading, and execution.
+- Compiler, linker, loader, runtime, machine code, bytecode, and intermediate language.
+- Static and dynamic typing; strong and weak typing as language-design concepts.
+- Imperative, declarative, procedural, object-oriented, and functional styles.
+- Abstraction, encapsulation, modularity, and separation of concerns.
+- Coupling, cohesion, dependency direction, and API contracts.
+- Readability, maintainability, testability, reliability, and availability.
+- Technical debt, refactoring, and the cost of delayed design decisions.
+- Version control: commits, branches, merges, rebases, conflicts, tags, and pull requests.
+- Debugging: reproduce, isolate, inspect, hypothesize, test, and verify.
+- Logs, stack traces, breakpoints, call stacks, and minimal reproductions.
+- Requirements, acceptance criteria, assumptions, and definition of done.
+
+PHASE 01 PRACTICAL WORK
+- Convert numbers between binary, decimal, and hexadecimal; inspect byte representations.
+- Write small examples that demonstrate integer overflow and floating-point precision.
+- Draw a process with multiple threads and identify shared versus isolated resources.
+- Compare array, linked-list, dictionary, and queue operations using complexity.
+- Trace a DNS lookup and TCP/TLS/HTTP request from browser to server.
+- Use curl and network diagnostic tools to distinguish DNS, TCP, TLS, and HTTP failures.
+- Use Git branches, merge, resolve a conflict, and explain the resulting history.
+
+PHASE 01 EXIT CRITERIA
+- Explain how a process executes and how threads share resources.
+- Explain virtual memory, stack, heap, CPU cache, and context switching accurately.
+- Analyze algorithmic complexity and choose suitable data structures.
+- Explain DNS, TCP, TLS, HTTP, reverse proxies, and common network failure modes.
+- Use Git and a debugger confidently enough to investigate a small program.
+
+========================================================================
+PHASE 02 — C# DEEP MASTERY
+========================================================================
+Priority: Critical
+Prerequisites: Phase 01 fundamentals; selected networking/OS topics can be learned alongside.
+Purpose: Become fluent in C# as a language, understand its type system and abstractions,
+write correct asynchronous/concurrent code, and reason about memory and performance.
+
+2.1 LANGUAGE BASICS AND COMPILATION MODEL
+- C# syntax, program structure, statements, expressions, blocks, and scope.
+- Variables, constants, literals, built-in types, aliases, and type inference.
+- Numeric types, conversions, checked/unchecked arithmetic, and overflow.
+- Boolean, character, string, and object types.
+- Operators, precedence, associativity, and short-circuit evaluation.
+- Control flow: if, switch, loops, break, continue, return, and throw.
+- Methods, return values, overloads, optional/named arguments, and params.
+- Value passing, ref, out, and in parameters; understand what is copied or aliased.
+- Local variables, local functions, namespaces, using directives, and global using.
+- Top-level statements, file-scoped namespaces, and project/solution structure.
+- SDK, target framework, language version, compilation, and Roslyn overview.
+- Nullable reference type context and compiler flow analysis.
+
+2.2 TYPE SYSTEM AND TYPE SAFETY
+- Compile-time type versus runtime type; variable versus object.
+- Value types and reference types; storage and copying semantics.
+- Assignment behavior, object identity, value equality, and reference equality.
+- ==, Equals, GetHashCode, and the equality/hash-code contract.
+- Object, dynamic, and var: their distinct meanings.
+- Implicit/explicit conversions, numeric conversions, and user-defined conversions.
+- Boxing/unboxing and their runtime/allocation implications.
+- Nullable value types; nullable reference types; null-state analysis.
+- Null-coalescing, null-conditional, null-forgiving operators.
+- is, as, typeof, nameof, default, and pattern-based type checks.
+- Generic type safety and constraints.
+- Understand that “value type = stack” and “reference type = heap” are oversimplifications.
+
+2.3 OBJECT-ORIENTED PROGRAMMING IN C#
+- Classes, objects, fields, properties, backing fields, and auto-properties.
+- get/set/init accessors; required members and object initialization.
+- Constructors, constructor overloads, primary constructors, and static constructors.
+- Instance versus static members; access modifiers and accessibility boundaries.
+- Encapsulation, invariants, and protecting valid object state.
+- Inheritance, composition, association, aggregation, and dependency.
+- Polymorphism, abstract classes, interfaces, virtual/override, and member hiding with new.
+- sealed types/members and why sealing may matter.
+- Explicit interface implementation and default interface methods.
+- Partial classes/methods, nested types, and object lifecycle.
+- Finalizers and why they are not deterministic resource cleanup.
+- Equality design for entities and value-like objects.
+- Prefer composition when inheritance does not represent a true substitutability relationship.
+
+2.4 STRUCTS, RECORDS, ENUMS, AND TYPE DESIGN
+- Struct versus class: identity, copying, allocation context, mutability, and size.
+- Mutable structs, readonly structs, ref structs, and ref-like restrictions.
+- Record class and record struct; positional and nominal forms.
+- Value-based equality, synthesized members, with-expressions, and non-destructive mutation.
+- Enums, underlying integral types, flags enums, and safe enum validation.
+- Tuples, ValueTuple, named tuple elements, and deconstruction.
+- Anonymous types, indexers, nested generic types, and type aliases.
+- Choose class, struct, record, enum, or tuple based on semantics, not syntax preference.
+
+2.5 GENERICS AND VARIANCE
+- Generic classes, methods, interfaces, delegates, and type parameters.
+- Generic constraints: class, struct, notnull, unmanaged, new(), and base/interface constraints.
+- Type inference and generic method invocation.
+- Open generic types versus closed constructed types.
+- Covariance, contravariance, and invariance.
+- in/out variance annotations and why they are restricted to safe positions.
+- Generic collections and reusable algorithms.
+- Runtime behavior of generics; value-type and reference-type considerations.
+- Generic constraints as executable design contracts.
+- Avoid generic abstractions that make a simple domain model harder to understand.
+
+2.6 DELEGATES, EVENTS, LAMBDAS, AND CLOSURES
+- Delegate types, invocation, multicast delegates, and invocation lists.
+- Action, Func, Predicate, custom delegates, and delegate signatures.
+- Delegate equality and invocation behavior.
+- Anonymous methods and lambda expressions.
+- Expression-bodied members versus expression trees.
+- Captured variables, closure semantics, and captured-variable lifetime.
+- Closure allocation considerations and loop-capture behavior.
+- Local functions and when they improve readability.
+- Events, event keyword, EventHandler patterns, and custom event accessors.
+- Subscribe/unsubscribe lifecycle and memory leaks caused by event subscriptions.
+- Delegate versus interface-based design; callbacks versus event notification.
+
+2.7 ADVANCED LANGUAGE FEATURES
+- Extension methods and resolution rules.
+- Operator overloading and user-defined conversions.
+- Pattern matching: type, constant, relational, property, positional, and list patterns.
+- Switch expressions, guards, and exhaustive handling.
+- Target-typed expressions and target-typed new.
+- Expression trees: structure, compilation, and provider consumption.
+- Attributes, custom attributes, reflection, assemblies, and type inspection.
+- Dynamic binding and runtime binder behavior.
+- Caller information attributes and conditional compilation.
+- Iterators, yield return, deferred execution, and iterator state machines.
+- ref locals, ref returns, ref readonly, Span-friendly APIs, and stackalloc.
+- Unsafe code, pointers, fixed, and function pointer concepts; know when not to use them.
+- Source generators: compile-time code generation and analyzer integration.
+- Collection expressions, spread elements, raw string literals, and UTF-8 string literals.
+- Required members, init accessors, global usings, file-local types, and primary constructors.
+- Version compatibility: language feature availability versus target runtime support.
+
+2.8 COLLECTIONS AND ITERATION ABSTRACTIONS
+- IEnumerable and IEnumerator; generic and non-generic enumeration.
+- ICollection, IReadOnlyCollection, IList, IReadOnlyList, IDictionary, and read-only variants.
+- IQueryable and its provider-based query model.
+- Array, multidimensional arrays, List, Dictionary, HashSet, SortedSet.
+- Queue, Stack, LinkedList, PriorityQueue.
+- Concurrent collections and immutable collections.
+- Frozen collections and read-heavy lookup scenarios.
+- Capacity, resizing, enumeration, equality comparers, and hash comparers.
+- Collection ordering guarantees and mutation during enumeration.
+- Choose a collection based on required operations, ordering, concurrency, and semantics.
+
+2.9 LINQ AND EXPRESSION TREES
+- Query syntax versus method syntax.
+- Deferred execution, immediate execution, lazy evaluation, and materialization.
+- Streaming versus buffering operators.
+- Where, Select, SelectMany, OrderBy, ThenBy, GroupBy, Join, GroupJoin.
+- Set operators: Distinct, Union, Intersect, Except.
+- Aggregation: Aggregate, Sum, Min, Max, Average.
+- Any, All, Contains, First, FirstOrDefault, Single, SingleOrDefault.
+- Count versus Any; understand whether the source can answer Count cheaply.
+- ToList, ToArray, ToDictionary, ToLookup and when they force execution.
+- Multiple enumeration risks, side effects, and repeated database queries.
+- IEnumerable versus IQueryable; Func versus Expression<Func<T,bool>>.
+- Expression tree structure, provider translation, and client/server evaluation.
+- Query composition, ordering requirements, pagination correctness, and allocations.
+- Diagnose LINQ that unexpectedly executes in memory or loads too much data.
+
+2.10 EXCEPTION HANDLING AND ERROR MODELING
+- System.Exception hierarchy and exception categories.
+- try/catch/finally; catch ordering and exception filters.
+- throw versus throw ex; stack-trace preservation.
+- InnerException, wrapping, and preserving diagnostic context.
+- Custom exception types and when they are justified.
+- Exceptions versus expected validation/business failures.
+- Result types and ErrorOr-style explicit error modeling.
+- Error codes, error contracts, and mapping errors to API responses.
+- Exception boundaries, global handling, and unhandled exception behavior.
+- Exception performance considerations and avoiding swallowed exceptions.
+- Never use exceptions as ordinary branching for expected high-frequency outcomes.
+
+2.11 ASYNCHRONOUS PROGRAMMING
+- Synchronous versus asynchronous execution; blocking versus non-blocking I/O.
+- CPU-bound versus I/O-bound workloads.
+- Thread versus Task; Task as an abstraction for an operation, not necessarily a thread.
+- async/await syntax and compiler-generated state machine.
+- Awaiter pattern and what happens before and after an await.
+- Task lifecycle, completion, faulting, cancellation, and continuations.
+- Task.WhenAll and Task.WhenAny; concurrency limits and failure behavior.
+- Task.Run and when it is or is not appropriate in server applications.
+- CancellationToken, CancellationTokenSource, linked tokens, and cooperative cancellation.
+- Cancellation propagation through controller → handler → database/HTTP calls.
+- Timeout design; distinguish timeout from cancellation and business failure.
+- ConfigureAwait, SynchronizationContext, and ExecutionContext.
+- AsyncLocal and context flow; understand its implications.
+- Exception propagation through awaited tasks and unobserved task exceptions.
+- Fire-and-forget risks, async void restrictions, and reliable background work.
+- ValueTask and trade-offs; do not use it without evidence.
+- TaskCompletionSource and RunContinuationsAsynchronously.
+- IAsyncEnumerable, async streams, await foreach, and cancellation.
+- IAsyncDisposable and await using.
+- SemaphoreSlim for async coordination; why lock cannot be awaited.
+- Channels, producer-consumer flow, and backpressure.
+- Parallel.ForEachAsync and bounded parallelism.
+- Parallel computation versus asynchronous I/O.
+- Sync-over-async, deadlocks, thread-pool starvation, and request scalability.
+- Structured concurrency concepts and current .NET limitations.
+
+2.12 MEMORY, RESOURCE MANAGEMENT, AND PERFORMANCE
+- Managed heap, stack frames, object allocation, and object lifetime.
+- Managed versus unmanaged resources.
+- Garbage collection fundamentals, roots, reachability, and generations.
+- Large Object Heap (LOH), Pinned Object Heap (POH), and pinning.
+- Finalization, IDisposable, IAsyncDisposable, and deterministic cleanup.
+- Dispose pattern, using statement/declaration, and SafeHandle.
+- Resource leaks versus managed memory leaks.
+- Event subscriptions, static references, closures, and object retention.
+- Object pooling, ArrayPool, MemoryPool, and ownership rules.
+- Span<T>, ReadOnlySpan<T>, Memory<T>, and ReadOnlyMemory<T>.
+- MemoryMarshal concepts, stackalloc, fixed, and unsafe boundaries.
+- String immutability, interning, concatenation, and StringBuilder.
+- Boxing, struct copying, defensive copies, LINQ iterator allocations, delegates, closures.
+- Allocation profiling and BenchmarkDotNet.
+- Benchmark design: warm-up, iteration, noise, runtime version, and realistic inputs.
+- Avoid premature optimization; measure before and after.
+
+2.13 CONCURRENCY PRIMITIVES IN C#
+- Thread, ThreadPool, TaskScheduler, and work scheduling concepts.
+- lock and Monitor; reentrancy and lock ownership.
+- Mutex versus Semaphore versus SemaphoreSlim.
+- ReaderWriterLockSlim, SpinLock, and SpinWait.
+- Interlocked, Volatile, memory barriers, and atomicity.
+- ConcurrentDictionary, ConcurrentQueue, ConcurrentStack, and BlockingCollection.
+- Channel as an async producer-consumer abstraction.
+- CancellationToken coordination and cancellation races.
+- Lock ordering, deadlock, lock contention, and critical-section size.
+- Thread safety, immutability, and safe publication.
+- Lock-free and wait-free concepts; understand complexity before attempting implementation.
+- Choose synchronization primitives based on the coordination problem.
+
+PHASE 02 PRACTICAL WORK
+- Build small examples for class/struct/record copying and equality.
+- Implement a generic repository-like collection and explain its constraints and limitations.
+- Demonstrate covariance and contravariance with assignability examples.
+- Compare IEnumerable and IQueryable using a real query provider.
+- Write LINQ examples that demonstrate deferred execution and multiple enumeration.
+- Implement async methods with cancellation and correct exception propagation.
+- Compare Task.WhenAll with sequential awaits and bounded parallelism.
+- Create a producer-consumer example with Channel<T>.
+- Profile allocations in a small benchmark and explain the measured result.
+- Demonstrate a race condition, then fix it with immutability or synchronization.
+
+PHASE 02 EXIT CRITERIA
+- Explain C# type and copying semantics accurately, without the stack/heap oversimplification.
+- Design classes, interfaces, records, generics, delegates, and collections appropriately.
+- Explain LINQ execution and avoid enumeration and translation mistakes.
+- Implement asynchronous code with correct cancellation and exception handling.
+- Explain allocation, disposal, GC, and common concurrency hazards.
+- Write and benchmark small implementations rather than relying on assumptions.
+
+========================================================================
+PHASE 03 — .NET RUNTIME, CLR, AND INTERNALS
+========================================================================
+Priority: Critical
+Prerequisites: Phase 02
+Purpose: Understand how .NET compiles, loads, executes, allocates, schedules, and
+diagnoses applications. This phase connects C# language behavior to actual runtime behavior.
+
+3.1 .NET PLATFORM AND TOOLCHAIN
+- .NET Framework, .NET Core, and modern .NET evolution; compatibility differences.
+- .NET SDK versus runtime; what each installation provides.
+- CLR, CoreCLR, Mono, and the role of the runtime.
+- Base Class Library (BCL), framework libraries, and application dependencies.
+- Framework-dependent versus self-contained deployment.
+- Runtime Identifiers (RID), target frameworks, and platform-specific assets.
+- NuGet package resolution, dependency graphs, transitive dependencies, and lock files.
+- Assemblies, references, metadata, manifests, and strong naming concepts.
+- MSBuild projects, properties, items, targets, tasks, and build configuration.
+- Roslyn compiler pipeline: parsing, binding, semantic analysis, lowering, and IL emission.
+- C# source → IL → JIT/native code execution pipeline.
+- Debug and Release builds; optimization and symbols.
+
+3.2 IL, ASSEMBLIES, AND LOADING
+- Common Intermediate Language (CIL/IL) and metadata.
+- Method bodies, metadata tables, signatures, and tokens at a conceptual level.
+- Assembly identity, versioning, references, and dependency resolution.
+- AssemblyLoadContext and dependency isolation.
+- Default load context and custom load contexts.
+- Reflection-only concepts versus runtime loading.
+- Type loading, generic instantiation, and static initialization.
+- Module initializers and static constructors.
+- Trimming, single-file deployment, and Native AOT implications.
+- Diagnose missing assembly, version conflict, and load-context problems.
+
+3.3 JIT COMPILATION AND EXECUTION
+- Just-In-Time compilation and why IL is not directly executed by the CPU.
+- Method compilation triggers and first-call cost.
+- Tiered compilation and tiered PGO concepts.
+- ReadyToRun images and trade-offs.
+- Native AOT: compilation model, startup, size, reflection and dynamic-code constraints.
+- Inlining, devirtualization, loop optimizations, and bounds-check elimination.
+- Generic code sharing and value-type specialization concepts.
+- Warm-up behavior and cold-start performance.
+- Inspect generated IL and native code with appropriate diagnostic tools.
+- Understand why source code shape does not always predict machine-code behavior.
+
+3.4 CLR MEMORY MODEL AND GARBAGE COLLECTOR
+- Managed heap organization and allocation fast paths.
+- GC roots: stack references, static fields, handles, and runtime roots.
+- Object reachability and graph traversal.
+- Generational GC: Gen 0, Gen 1, Gen 2 and generational hypothesis.
+- Workstation versus server GC.
+- Background GC and blocking phases.
+- LOH and POH; compaction and pinning.
+- Allocation pressure, promotion, fragmentation, and GC pauses.
+- Finalization queue, critical finalizers, and SafeHandle.
+- GC latency modes and memory pressure.
+- GC counters, dumps, and diagnosing memory growth.
+- Memory leak patterns: static caches, event handlers, timers, closures, and unbounded collections.
+- Understand that disposing an object does not necessarily force its memory to be collected.
+
+3.5 THREADPOOL AND TASK SCHEDULING
+- ThreadPool purpose and worker versus I/O completion concepts.
+- Work-item scheduling and queue behavior at a conceptual level.
+- ThreadPool hill-climbing and worker-thread injection.
+- Blocking calls and thread-pool starvation.
+- Async I/O completion and why awaiting I/O need not occupy a worker thread for the wait.
+- TaskScheduler and default scheduler behavior.
+- Work stealing concepts and local/global queues.
+- Long-running work and dedicated-thread trade-offs.
+- Diagnose queue length, thread count, blocked workers, and latency.
+- Avoid sync-over-async and unbounded Task.Run in web request paths.
+
+3.6 ASYNC STATE MACHINES AND EXECUTION CONTEXT
+- How compiler transforms async methods into state machines.
+- State-machine fields, state transitions, and awaiter storage.
+- Fast path when an awaited operation is already complete.
+- Continuation registration and resumption.
+- SynchronizationContext versus TaskScheduler.
+- ExecutionContext flow and AsyncLocal.
+- Exception and cancellation state propagation.
+- ValueTask sources and pooling concepts.
+- IAsyncStateMachine and awaiter pattern at an advanced conceptual level.
+- Allocation behavior of async methods and when optimizations matter.
+
+3.7 RUNTIME TYPES, GENERICS, AND REFLECTION
+- Runtime type handles and Type objects.
+- Generic type definitions and constructed generic types.
+- Generic sharing and runtime specialization.
+- Reflection costs and caching metadata.
+- Dynamic invocation versus compiled delegates.
+- Expression compilation and dynamic code generation constraints.
+- Attributes and metadata-driven frameworks.
+- Source generators versus runtime reflection.
+- Trimming warnings and reflection-safe code.
+- Plugin loading and AssemblyLoadContext isolation.
+
+3.8 DIAGNOSTICS, PROFILING, AND RUNTIME TROUBLESHOOTING
+- dotnet CLI: build, test, publish, run, restore, list package, tool.
+- dotnet-counters for runtime counters.
+- dotnet-trace and EventPipe concepts.
+- dotnet-dump and dump analysis.
+- Visual Studio / Rider debugger: threads, tasks, memory, and call stacks.
+- PerfView and Windows performance tooling concepts.
+- CPU profiling versus allocation profiling versus heap analysis.
+- Thread dumps and deadlock investigation.
+- Runtime events, EventCounters, and diagnostic ports.
+- Create a minimal reproduction and compare expected versus observed behavior.
+
+PHASE 03 PRACTICAL WORK
+- Inspect IL for simple C# constructs and compare Debug/Release output.
+- Observe GC collections and allocation counters while running a controlled workload.
+- Create a thread-pool starvation example in a safe local environment and diagnose it.
+- Compare blocking I/O with async I/O under concurrent requests.
+- Capture and inspect a memory dump from a deliberately retained object graph.
+- Publish a small app framework-dependent, self-contained, and trimmed; compare behavior.
+
+PHASE 03 EXIT CRITERIA
+- Explain the source-to-IL-to-JIT execution path.
+- Explain GC roots, generations, LOH, pinning, and memory-retention causes.
+- Diagnose thread-pool starvation and async scheduling problems.
+- Understand assembly loading, deployment modes, and runtime diagnostics.
+- Use runtime tools to support performance and memory conclusions.
+
+========================================================================
+PHASE 04 — ASP.NET CORE DEEP MASTERY
+========================================================================
+Priority: Critical
+Prerequisites: Phases 01–03
+Purpose: Understand the complete HTTP request lifecycle and the ASP.NET Core hosting,
+middleware, DI, endpoint, security, configuration, and background-processing models.
+
+4.1 ASP.NET CORE HOSTING AND APPLICATION STARTUP
+- ASP.NET Core architecture and relationship with the .NET Generic Host.
+- WebApplication, WebApplicationBuilder, Host, and application lifetime.
+- Kestrel server responsibilities and HTTP.sys overview.
+- Startup sequence, service registration, host building, and app startup.
+- Environment names: Development, Staging, Production; environment-specific behavior.
+- Content root, web root, application name, and hosting configuration.
+- IHostApplicationLifetime and graceful shutdown.
+- IHostedService and BackgroundService lifecycle.
+- Startup failure, readiness, and shutdown timeout behavior.
+- Reverse proxy hosting and forwarded headers.
+
+4.2 HTTP PIPELINE AND MIDDLEWARE
+- Request pipeline as an ordered chain of delegates.
+- Use, Run, Map, MapWhen, and branching behavior.
+- Middleware constructor versus Invoke/InvokeAsync and lifetime implications.
+- RequestDelegate and HttpContext.
+- Middleware ordering and why ordering changes behavior.
+- Exception handling, HTTPS redirection, static files, routing, authentication, authorization, endpoints.
+- Short-circuiting and response generation.
+- Request/response body streams and buffering constraints.
+- Custom middleware design; avoid storing request state in singleton middleware fields.
+- Correlation ID, tenant resolution, localization, and security headers as cross-cutting examples.
+- Diagnose middleware that never runs or runs in the wrong order.
+
+4.3 ROUTING, ENDPOINTS, CONTROLLERS, AND MINIMAL APIS
+- Endpoint Routing architecture and route matching.
+- Route templates, constraints, optional parameters, catch-all routes.
+- Attribute routing versus conventional routing.
+- Controllers, actions, action selection, and model binding.
+- Minimal APIs, endpoint groups, route handlers, and endpoint filters.
+- Filters versus middleware: scope, access to action/endpoint context, and use cases.
+- Route groups, endpoint metadata, conventions, and OpenAPI metadata.
+- Binding from route, query, header, body, and services.
+- Form files, multipart requests, and upload limits.
+- Content negotiation, formatters, and serialization.
+- Action results, IResult, IActionResult, and typed results.
+- API versioning strategies and compatibility.
+- OpenAPI generation and accurate API contracts.
+
+4.4 DEPENDENCY INJECTION IN .NET
+- Inversion of Control and Dependency Injection.
+- Composition root and service registration.
+- Transient, Scoped, and Singleton lifetimes.
+- Scope creation and disposal.
+- Captive dependency and singleton-to-scoped dependency problems.
+- Constructor injection, factory injection, and keyed services.
+- IServiceProvider and why service locator usage should be limited.
+- IServiceScopeFactory and creating scopes in background services.
+- Open generic registrations and multiple implementations.
+- TryAdd, Replace, RemoveAll, and registration ordering.
+- Options pattern and DI integration.
+- Scrutor scanning/decorator concepts where appropriate.
+- Circular dependencies and how to redesign them.
+- ValidateOnBuild/ValidateScopes and startup-time validation.
+- Disposal of services and ownership of externally created instances.
+
+4.5 MODEL BINDING, VALIDATION, AND SERIALIZATION
+- Model binding sources and value providers.
+- Binding complex objects and collection parameters.
+- ModelState and binding errors.
+- DataAnnotations versus FluentValidation and validation boundaries.
+- Automatic validation behavior in controllers and manual validation in endpoints.
+- Input DTOs versus domain entities.
+- System.Text.Json options, converters, naming policies, enum serialization.
+- Null handling, required members, polymorphic serialization, and reference handling.
+- Date/time formats, timezone correctness, decimal precision, and culture.
+- Large payloads, streaming, and memory implications.
+- Avoid over-posting and mass assignment.
+
+4.6 FILTERS, ENDPOINT FILTERS, AND ACTION EXECUTION
+- Authorization, resource, action, exception, and result filters.
+- Filter execution order and scopes.
+- IAsyncActionFilter and synchronous filter behavior.
+- Endpoint filters in Minimal APIs.
+- Filter factories and dependency injection.
+- Middleware versus filters versus endpoint filters.
+- Appropriate use: action-specific concerns versus request-wide concerns.
+- Avoid hiding essential business logic inside filters.
+
+4.7 CONFIGURATION, OPTIONS, AND ENVIRONMENTS
+- Configuration providers and precedence.
+- appsettings.json, environment-specific JSON, environment variables, command-line arguments.
+- User secrets for local development.
+- Strongly typed options and binding.
+- IOptions, IOptionsSnapshot, and IOptionsMonitor differences.
+- ValidateOnStart and custom options validation.
+- ReloadOnChange and configuration reload limitations.
+- Secrets versus ordinary configuration.
+- Environment-specific service registration and safe defaults.
+
+4.8 AUTHENTICATION AND AUTHORIZATION
+- Authentication versus authorization.
+- Authentication schemes and default scheme selection.
+- ClaimsPrincipal, ClaimsIdentity, claims, roles, and policies.
+- Cookie authentication and JWT Bearer authentication.
+- Token validation: issuer, audience, signature, lifetime, signing keys.
+- Access tokens versus refresh tokens.
+- OAuth 2.0 and OpenID Connect concepts.
+- Authorization policies, requirements, and handlers.
+- Resource-based authorization and ownership checks.
+- Role-based versus permission-based authorization.
+- CORS: origin, methods, headers, credentials, and preflight.
+- CSRF, XSS, clickjacking, and security headers.
+- SignalR authentication considerations.
+- Avoid trusting client-supplied identity, tenant, role, or permission data.
+
+4.9 HTTP CLIENT AND OUTBOUND COMMUNICATION
+- HttpClient lifetime and socket exhaustion.
+- IHttpClientFactory and handler pooling.
+- Named and typed clients.
+- DelegatingHandler pipeline.
+- DNS refresh and connection lifetime.
+- Timeouts, cancellation, and resilience policies.
+- Retry safety and idempotent HTTP methods.
+- Circuit breaker and bulkhead concepts.
+- Authentication propagation and token acquisition.
+- Serialization, error handling, and ProblemDetails mapping.
+- Avoid retrying non-idempotent operations without a safe idempotency design.
+
+4.10 ERROR HANDLING AND API CONTRACTS
+- ExceptionHandler middleware and centralized error handling.
+- ProblemDetails and RFC 9457 concepts.
+- Validation errors versus business errors versus infrastructure errors.
+- Status code selection and stable error codes.
+- Logging exceptions once at the correct boundary.
+- Avoid exposing stack traces, secrets, SQL, and internal implementation details.
+- Correlation IDs and trace IDs in error responses.
+- Backward-compatible error contract evolution.
+
+4.11 CACHING, RATE LIMITING, AND RESPONSE FEATURES
+- IMemoryCache and distributed cache abstractions.
+- Cache keys, expiration, invalidation, and stampede protection.
+- Output caching versus response caching.
+- Cache variation by query, headers, tenant, and identity.
+- Rate limiting algorithms: fixed window, sliding window, token bucket, concurrency limiter.
+- Per-IP, per-user, and per-tenant policies.
+- Request decompression/compression and response compression.
+- Response streaming and file responses.
+- Health checks: liveness, readiness, dependency checks, and health aggregation.
+
+4.12 BACKGROUND WORK AND REAL-TIME COMMUNICATION
+- Hosted services and BackgroundService.
+- Scoped services inside background workers.
+- Timers, queues, Channels, and worker loops.
+- Graceful cancellation and shutdown.
+- Why in-process background work is not durable across process restarts.
+- Durable jobs and external schedulers: conceptual comparison.
+- SignalR hubs, connections, groups, and user targeting.
+- WebSocket transport and fallback transports.
+- Scale-out, backplanes, sticky sessions, and Azure SignalR concepts.
+- gRPC services, contracts, streaming, and HTTP/2 constraints.
+
+4.13 FILES, STREAMING, AND LARGE REQUESTS
+- IFormFile versus streaming request body.
+- Multipart parsing, file size limits, and request buffering.
+- Stream ownership and disposal.
+- Memory pressure from loading full files into byte arrays.
+- Safe file names, content type validation, and file signature checks.
+- Upload authorization, malware scanning concepts, and storage boundaries.
+- Range requests and download streaming.
+- Object storage integration patterns.
+
+4.14 ASP.NET CORE TESTING AND PRODUCTION READINESS
+- WebApplicationFactory and TestServer.
+- Integration testing middleware, routing, DI, auth, and serialization.
+- Test authentication handlers and authorization policies.
+- Test configuration and environment behavior.
+- Kestrel configuration, limits, and reverse proxy deployment.
+- Forwarded headers and trusted proxy configuration.
+- Logging, metrics, tracing, and health checks.
+- Graceful shutdown, readiness, and deployment behavior.
+- Production configuration review and secure defaults.
+
+PHASE 04 PRACTICAL WORK
+- Build a small API with controllers and Minimal APIs; compare their execution models and conventions.
+- Add custom middleware, an endpoint filter, and an action filter; explain which concern belongs where.
+- Demonstrate DI lifetime errors and fix captive dependencies.
+- Implement JWT authentication plus policy- and resource-based authorization.
+- Build typed HttpClient integration with timeout and cancellation.
+- Add ProblemDetails, validation, health checks, structured logging, and integration tests.
+- Implement a background worker using a bounded Channel and graceful shutdown.
+- Stream a large file without loading the entire file into memory.
+
+PHASE 04 EXIT CRITERIA
+- Trace an HTTP request from Kestrel through middleware, routing, endpoint execution, and response.
+- Design correct DI lifetimes and explain scope/disposal behavior.
+- Implement secure authentication and authorization.
+- Build stable APIs with validation, serialization, versioning, and consistent errors.
+- Test and operate a production-oriented ASP.NET Core service.
+
+========================================================================
+PHASE 05 — DATABASE ENGINEERING
+========================================================================
+Priority: Critical
+Prerequisites: Phases 01–04; basic SQL can begin earlier.
+Purpose: Become capable of designing, querying, tuning, and operating relational data
+systems, with PostgreSQL as a practical primary engine and SQL Server concepts as useful comparison.
+
+5.1 RELATIONAL DATABASE FOUNDATIONS
+- Database, schema, table, row, column, domain, and constraints.
+- Relational model, tuples, relations, keys, and referential integrity.
+- Primary keys, candidate keys, alternate keys, natural keys, and surrogate keys.
+- Foreign keys, unique constraints, check constraints, and not-null constraints.
+- Data types: integer, numeric/decimal, text, date/time, boolean, UUID, JSON/JSONB.
+- NULL semantics and three-valued logic.
+- Normalization: 1NF, 2NF, 3NF, BCNF and practical denormalization.
+- Functional dependencies and update/insert/delete anomalies.
+- One-to-one, one-to-many, and many-to-many relationships.
+- Junction tables, composite keys, and relationship ownership.
+- Schema naming, constraints, and data integrity at the database boundary.
+
+5.2 SQL QUERY MASTERY
+- SELECT, projection, filtering, aliases, expressions, and CASE.
+- WHERE, NULL checks, IN, BETWEEN, LIKE, pattern matching.
+- ORDER BY, deterministic ordering, LIMIT/OFFSET, FETCH.
+- DISTINCT and when it creates unnecessary work.
+- Aggregate functions and GROUP BY.
+- HAVING versus WHERE.
+- INNER, LEFT, RIGHT, FULL, CROSS, and self joins.
+- Subqueries, correlated subqueries, EXISTS, and NOT EXISTS.
+- Common Table Expressions (CTEs) and recursive CTE concepts.
+- Window functions: ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD, partitioning.
+- Set operations: UNION, UNION ALL, INTERSECT, EXCEPT.
+- INSERT, UPDATE, DELETE, UPSERT, RETURNING/output.
+- Transactions in SQL scripts.
+- Parameterized queries and SQL injection prevention.
+- Query correctness with NULL, duplicate rows, and join cardinality.
+- Pagination: offset pagination versus keyset/seek pagination.
+- Avoid N+1 query patterns and unnecessary data transfer.
+
+5.3 INDEXING AND QUERY PLANNING
+- Why indexes accelerate some reads and slow some writes.
+- B-tree indexes, hash indexes, and engine-specific index types.
+- Composite indexes and leftmost-prefix behavior.
+- Selectivity, cardinality, and column order.
+- Covering indexes and included columns.
+- Partial/filtered indexes and expression indexes.
+- Unique indexes and constraint enforcement.
+- Index-only scans and visibility considerations.
+- Statistics, histograms, cardinality estimation, and stale statistics.
+- Execution plans: scan, seek, join algorithms, sort, aggregate, filter.
+- Nested loop, hash join, and merge join.
+- EXPLAIN and EXPLAIN ANALYZE in PostgreSQL; actual versus estimated rows.
+- Query plan regressions and parameter-sensitive plans.
+- Index bloat, fragmentation concepts, maintenance, and unused-index analysis.
+- Optimize based on workload and measurements, not on adding indexes blindly.
+
+5.4 TRANSACTIONS AND ACID
+- Transaction boundaries and atomicity.
+- Consistency as preservation of constraints/invariants.
+- Isolation and durability.
+- Autocommit and explicit transactions.
+- Commit, rollback, savepoints, and nested-transaction misconceptions.
+- Dirty reads, non-repeatable reads, phantom reads, and lost updates.
+- Isolation levels: Read Uncommitted, Read Committed, Repeatable Read, Serializable.
+- Engine-specific differences in isolation semantics.
+- Optimistic and pessimistic concurrency control.
+- Row locks, table locks, predicate locks, and lock modes.
+- Deadlocks: detection, victim selection, prevention, and retry.
+- Long-running transactions and their operational cost.
+- Transaction scope in EF Core and multiple SaveChanges calls.
+- Why a transaction in one database does not make a multi-service workflow atomic.
+
+5.5 MVCC AND DATABASE INTERNALS
+- Multi-Version Concurrency Control (MVCC).
+- Row versions and snapshot visibility.
+- PostgreSQL tuple versions, vacuum, and autovacuum concepts.
+- SQL Server row versioning concepts for comparison.
+- WAL / Write-Ahead Logging and durability.
+- Checkpoints, buffers, fsync, and crash recovery.
+- Buffer pool/shared buffers and page cache.
+- Storage pages, records, and index structures.
+- Replication slots and WAL retention concepts.
+- Vacuum pressure, bloat, and long-lived snapshots.
+- Connection pooling and database connection limits.
+- Understand how isolation, MVCC, and locks interact.
+
+5.6 POSTGRESQL ENGINEERING
+- PostgreSQL architecture: postmaster, backend processes, shared memory, background workers.
+- Database, schema, role, ownership, grants, and privileges.
+- Search path and schema qualification.
+- Sequences, identity columns, UUID generation, and key design.
+- JSON versus JSONB and indexing JSONB.
+- Arrays, enums, domains, generated columns, and useful extensions.
+- GIN, GiST, BRIN, and B-tree use cases.
+- EXPLAIN ANALYZE, BUFFERS, ANALYZE, VACUUM, and maintenance.
+- Autovacuum configuration concepts and monitoring.
+- Streaming replication, logical replication, slots, and failover concepts.
+- Backup with pg_dump/pg_restore and physical backup concepts.
+- Point-in-time recovery (PITR) and WAL archiving.
+- Connection poolers such as PgBouncer; transaction versus session pooling.
+- Roles, least privilege, TLS, and secure database access.
+
+5.7 SQL SERVER CONCEPTS FOR CROSS-ENGINE UNDERSTANDING
+- SQL Server database, schema, login, user, role, and permissions.
+- Clustered versus nonclustered indexes.
+- Included columns, filtered indexes, and execution plans.
+- Statistics, parameter sniffing, and plan cache.
+- Transaction log, recovery models, and checkpoints.
+- Locking, row versioning, and isolation behavior.
+- Query Store and plan regression investigation.
+- Compare SQL Server terminology with PostgreSQL rather than mixing engine-specific assumptions.
+
+5.8 ENTITY FRAMEWORK CORE DEEP MASTERY
+- DbContext as unit-of-work and identity-map concepts.
+- DbContext lifetime and why it is not thread-safe.
+- Entity states: Added, Modified, Deleted, Unchanged, Detached.
+- Change tracking, snapshots, notifications, and DetectChanges.
+- Tracking versus AsNoTracking and identity resolution.
+- Relationships, navigation properties, foreign keys, and fix-up.
+- Fluent API versus Data Annotations.
+- Owned types, complex types, value converters, and backing fields.
+- Inheritance mapping: TPH, TPT, TPC.
+- Query translation and client evaluation boundaries.
+- Include, ThenInclude, projection, split queries, and cartesian explosion.
+- N+1 problem and explicit loading.
+- Compiled queries and query cache concepts.
+- Global query filters and multi-tenancy/soft-delete caveats.
+- Concurrency tokens and optimistic concurrency exceptions.
+- Transactions, execution strategies, retries, and idempotency.
+- SaveChanges pipeline, interceptors, and domain/outbox integration.
+- Migrations, migration review, deployment ordering, and data backfills.
+- Raw SQL, FromSql, ExecuteSql, and safe parameterization.
+- EF Core performance diagnostics and generated SQL inspection.
+
+5.9 DAPPER AND DIRECT SQL ACCESS
+- Micro-ORM versus full ORM.
+- Query and Execute semantics.
+- Parameter binding and SQL injection prevention.
+- Object mapping and multi-mapping.
+- Buffered versus unbuffered query execution.
+- Transactions and connection ownership.
+- When Dapper is appropriate and when EF Core is simpler.
+- Keep SQL behavior, mapping, and transaction boundaries explicit.
+
+5.10 DATA MODELING AND PRODUCTION OPERATIONS
+- Schema evolution and backward-compatible changes.
+- Expand-and-contract migrations.
+- Online index creation and lock impact.
+- Large table migration and batching.
+- Data archival, retention, and deletion policies.
+- Backup strategy, restore testing, RPO, and RTO.
+- Read replicas and read-after-write consistency.
+- Connection pool saturation and query concurrency.
+- Database monitoring: connections, locks, slow queries, cache hit, I/O, replication lag.
+- Data privacy, encryption, auditing, and least privilege.
+- Disaster recovery exercises and restore verification.
+
+PHASE 05 PRACTICAL WORK
+- Design a normalized schema for a realistic business workflow.
+- Write queries using joins, CTEs, window functions, and keyset pagination.
+- Inspect query plans and tune a slow query with evidence.
+- Demonstrate a lost update and solve it with concurrency control.
+- Implement EF Core relationships, projections, tracking choices, and migrations.
+- Compare EF Core and Dapper for the same read use case.
+- Create a backup and perform a restore into a separate local database.
+
+PHASE 05 EXIT CRITERIA
+- Design relational schemas with constraints and correct relationships.
+- Write and explain non-trivial SQL queries.
+- Read execution plans and identify common performance problems.
+- Explain isolation levels, locking, MVCC, and concurrency conflicts.
+- Use EF Core without hidden assumptions about tracking, translation, or DbContext safety.
+- Plan schema changes and backups with production safety in mind.
+
+========================================================================
+PHASE 06 — SOFTWARE ENGINEERING, DESIGN PATTERNS, TESTING, AND CODE QUALITY
+========================================================================
+Priority: Critical
+Prerequisites: C# OOP, collections, async, and basic database knowledge.
+Purpose: Produce maintainable software and make design choices based on change,
+complexity, correctness, and testability rather than pattern memorization.
+
+6.1 OBJECT-ORIENTED DESIGN PRINCIPLES
+- Abstraction, encapsulation, invariants, and object validity.
+- Cohesion, coupling, dependency direction, and information hiding.
+- Composition over inheritance; substitutability and Liskov reasoning.
+- Tell, Don't Ask; Law of Demeter; command-query separation.
+- SOLID: SRP, OCP, LSP, ISP, DIP; apply with realistic examples.
+- DRY, KISS, YAGNI and the danger of applying slogans mechanically.
+- Primitive obsession, anemic models, feature envy, and inappropriate intimacy.
+- Designing for change without predicting every possible future.
+- Boundary design and keeping business rules out of infrastructure concerns.
+- Distinguish a useful abstraction from an unnecessary interface.
+
+6.2 CREATIONAL DESIGN PATTERNS
+- Singleton: shared identity, lifetime, thread safety, and global-state risks.
+- Factory Method: defer construction choice.
+- Abstract Factory: families of related objects.
+- Builder: constructing complex objects with valid configuration.
+- Prototype: cloning and its deep/shallow-copy hazards.
+- Object Pool: reuse expensive objects and lifecycle constraints.
+- DI as a composition technique rather than a universal replacement for factories.
+- Recognize when ordinary constructors are better than a pattern.
+
+6.3 STRUCTURAL DESIGN PATTERNS
+- Adapter: translate one contract into another.
+- Bridge: separate abstraction from implementation variation.
+- Composite: uniform treatment of tree structures.
+- Decorator: add behavior while preserving a contract.
+- Facade: simplify a subsystem boundary.
+- Flyweight: share intrinsic state.
+- Proxy: control access, lazy loading, or remote interaction.
+- Dependency composition and wrapping external dependencies.
+- Risks of excessive indirection and debugging complexity.
+
+6.4 BEHAVIORAL DESIGN PATTERNS
+- Chain of Responsibility and middleware/pipeline relationships.
+- Command and encapsulated requests.
+- Interpreter and rule-expression use cases.
+- Iterator and collection traversal.
+- Mediator and request dispatch.
+- Memento and state snapshots.
+- Observer and event subscription lifecycle.
+- State and explicit state-transition behavior.
+- Strategy and interchangeable algorithms.
+- Template Method and controlled extension points.
+- Visitor and operations over object structures.
+- Specification, Null Object, Policy Objects, and event-driven design.
+- Pattern combinations, trade-offs, and anti-patterns.
+
+6.5 ENTERPRISE APPLICATION PATTERNS
+- Layered application structure and Service Layer.
+- Domain Model versus Transaction Script.
+- Table Module and Active Record.
+- Data Mapper, Repository, and Unit of Work.
+- DTOs, mapping, and data-transfer boundaries.
+- Domain Events and Integration Events.
+- Domain Services versus Application Services.
+- Factories and aggregate creation.
+- CQRS at use-case level versus separate read/write infrastructure.
+- Pipeline behaviors, decorators, and cross-cutting concerns.
+- Outbox, Inbox, idempotency, and anti-corruption layers.
+- When Repository over EF Core is useful and when it adds only indirection.
+
+6.6 API AND CONTRACT DESIGN
+- Resource modeling and practical REST.
+- HTTP method semantics, safe methods, and idempotency.
+- Status code selection and stable error response contracts.
+- Problem Details and validation errors.
+- Pagination strategies, filtering, sorting, and search contracts.
+- API versioning, backward/forward compatibility, and deprecation.
+- OpenAPI contracts; contract-first versus code-first.
+- DTO evolution and avoiding internal model leakage.
+- Idempotency keys and duplicate request handling.
+- Consumer expectations and compatibility testing.
+
+6.7 TESTING FOUNDATIONS
+- Why tests exist: confidence, regression protection, design feedback, and documentation.
+- Testing pyramid/trophy as heuristics, not laws.
+- Unit, integration, component, functional, end-to-end, contract, regression, smoke, acceptance tests.
+- Test scope and what should remain real versus isolated.
+- Arrange-Act-Assert and readable test structure.
+- Equivalence partitioning, boundary values, state transitions, and decision tables.
+- Deterministic tests, isolation, test data, and cleanup.
+- Flaky tests: timing, shared state, environment, network, and order dependence.
+- Test naming, assertions, and failure diagnostics.
+- Avoid testing private implementation details.
+
+6.8 TEST DOUBLES AND .NET TEST TOOLS
+- Dummy, stub, fake, spy, and mock; differences and suitable use cases.
+- State verification versus behavior verification.
+- Over-mocking and brittle tests.
+- xUnit, NUnit, MSTest; fixture lifecycle and parallel execution.
+- Moq, NSubstitute, FakeItEasy; choose one and understand its semantics.
+- FluentAssertions or native assertions; avoid assertion-library dependence.
+- WebApplicationFactory and TestServer.
+- Testcontainers and real database/broker integration.
+- Testing EF Core queries against the actual provider when provider behavior matters.
+- Testing message consumers, background services, authorization, and time-dependent logic.
+- Code coverage limitations and mutation-testing concepts.
+
+6.9 REFACTORING AND CODE QUALITY
+- Clean code principles, naming, intent, and cohesive methods.
+- Code smells: long method, large class, feature envy, shotgun surgery, divergent change.
+- Primitive obsession, speculative generality, duplicated logic, and dead code.
+- Extract method/class, replace conditional with polymorphism, parameter object, encapsulate collection.
+- Refactor behind tests and preserve behavior.
+- Static analysis, Roslyn analyzers, EditorConfig, formatting, and conventions.
+- SonarQube concepts and quality gates.
+- Dependency vulnerability scanning and software bill of materials concepts.
+- Technical debt register and prioritization.
+- Code review standards: correctness, clarity, tests, security, performance, operability.
+
+PHASE 06 PRACTICAL WORK
+- Refactor a large service into cohesive responsibilities without creating unnecessary abstractions.
+- Implement Strategy, Decorator, Factory, and Specification in realistic examples.
+- Write unit and integration tests for a business use case.
+- Test a real database query and an HTTP integration.
+- Review a pull request and identify correctness, security, and maintainability issues.
+
+PHASE 06 EXIT CRITERIA
+- Explain and apply SOLID without turning every class into an interface.
+- Recognize useful patterns and avoid pattern-driven overengineering.
+- Design testable code and write meaningful unit/integration tests.
+- Refactor safely while preserving behavior.
+- Review code for correctness, maintainability, security, performance, and operational impact.
+
+========================================================================
+PHASE 07 — SOFTWARE ARCHITECTURE AND DOMAIN DESIGN
+========================================================================
+Priority: Critical
+Prerequisites: Phases 05 and 06
+Purpose: Design boundaries, dependencies, domain models, and architecture that can evolve
+as business requirements, teams, traffic, and deployment constraints change.
+
+7.1 ARCHITECTURE FOUNDATIONS
+- Architecture versus detailed design and implementation.
+- Functional requirements and non-functional requirements.
+- Quality attributes: performance, scalability, availability, reliability, security, modifiability, testability.
+- Architectural drivers, constraints, assumptions, and risks.
+- Component/module boundaries, dependency direction, coupling, and cohesion.
+- Modularity, information hiding, and explicit contracts.
+- Architecture trade-offs and cost of complexity.
+- Architecture Decision Records (ADR): context, decision, alternatives, consequences.
+- C4 model: Context, Container, Component, Code.
+- Sequence, deployment, data-flow, and runtime diagrams.
+- Architecture fitness functions and automated boundary checks.
+- Evolutionary architecture and architecture runway.
+- Technical risk analysis and proof-of-concept discipline.
+
+7.2 ARCHITECTURAL STYLES AND PATTERNS
+- Layered and N-tier architecture.
+- Monolithic architecture and modular monolith.
+- Clean Architecture, Onion Architecture, and Hexagonal Architecture.
+- Ports and Adapters and dependency inversion.
+- Vertical Slice Architecture and feature-oriented organization.
+- Component-based architecture and plugin/microkernel architecture.
+- Event-driven architecture and service-oriented architecture.
+- Microservices and serverless architecture.
+- Space-based and pipe-and-filter concepts.
+- Compare logical boundaries with deployment boundaries.
+- Understand that architecture names do not automatically guarantee quality.
+- Choose an architecture based on requirements, team capability, operational maturity, and change patterns.
+
+7.3 DOMAIN-DRIVEN DESIGN — STRATEGIC
+- Domain, domain model, and domain complexity.
+- Core, supporting, and generic subdomains.
+- Ubiquitous Language and shared terminology.
+- Bounded Context and why one universal model often fails.
+- Context mapping and relationships between contexts.
+- Shared Kernel, Customer-Supplier, Conformist, Anti-Corruption Layer.
+- Open Host Service, Published Language, and Separate Ways.
+- Team ownership and domain boundaries.
+- Domain discovery workshops and stakeholder interviews.
+- Event Storming: commands, events, policies, actors, and hotspots.
+- Business process modeling and translating language into software boundaries.
+
+7.4 DOMAIN-DRIVEN DESIGN — TACTICAL
+- Entity and identity.
+- Value Object, immutability, equality, and validation.
+- Aggregate and Aggregate Root.
+- Aggregate invariants and transactional consistency boundary.
+- Repository as aggregate persistence abstraction.
+- Domain Service versus Application Service.
+- Domain Event and event timing.
+- Factory and valid aggregate creation.
+- Domain validation and invariant enforcement.
+- Rich domain model versus anemic model.
+- Aggregate sizing, cross-aggregate references, and consistency.
+- Persistence ignorance as a design goal with practical limits.
+- Domain model versus DTO and persistence model.
+- Avoid both anemic models and overcomplicated domain frameworks.
+
+7.5 CLEAN / HEXAGONAL IMPLEMENTATION IN .NET
+- Domain, Application, Infrastructure, and Presentation responsibilities.
+- Dependency inversion and allowed dependency directions.
+- Ports and adapters; inbound versus outbound ports.
+- Use cases, handlers, and application orchestration.
+- Persistence adapters and external service adapters.
+- Composition root and DI registration.
+- Mapping, validation, authorization, and transaction boundaries.
+- Cross-cutting concerns without contaminating domain logic.
+- Avoid circular dependencies and shared-kernel sprawl.
+- Organize by feature versus technical layer; understand trade-offs.
+- Keep EF Core out of domain logic where it creates harmful coupling; avoid dogma.
+- Test domain and application layers independently.
+
+7.6 CQRS AND MEDIATOR
+- Command/query separation and its motivation.
+- Command handlers, query handlers, read models, and write models.
+- CQRS without separate databases or distributed infrastructure.
+- Mediator pattern and MediatR concepts.
+- Pipeline behaviors: validation, logging, tracing, authorization, transactions.
+- Query projection and avoiding loading full aggregates for reads.
+- Separate read/write stores and synchronization cost.
+- Eventual consistency in advanced CQRS.
+- Benefits, complexity, operational cost, and anti-patterns.
+- Determine whether CQRS solves an actual complexity problem.
+
+7.7 EVENT SOURCING
+- State-based persistence versus event-based persistence.
+- Event store, event stream, append, and optimistic concurrency.
+- Event replay and snapshots.
+- Projections and read-model rebuilding.
+- Event versioning, schema evolution, and upcasting.
+- Idempotent handlers, ordering, and concurrency.
+- Eventual consistency and projection lag.
+- Event sourcing with CQRS.
+- Debugging, data correction, privacy deletion, and operational complexity.
+- When event sourcing is justified and when ordinary relational persistence is better.
+
+7.8 MODULAR MONOLITH AND MICROSERVICE BOUNDARIES
+- Module boundaries, module APIs, and internal encapsulation.
+- Enforcing module dependency rules.
+- Shared kernel risks and duplication trade-offs.
+- In-process calls versus broker-based integration events.
+- Database schema ownership and cross-module data access.
+- Modular monolith testing and deployment simplicity.
+- Extracting a service safely; Strangler Fig migration.
+- Service decomposition by business capability and data ownership.
+- Database per service and avoiding shared-database coupling.
+- Independent deployment, autonomy, and distributed ownership.
+- Detect distributed monoliths and chatty service boundaries.
+
+7.9 ARCHITECTURE DECISION PRACTICE
+- Map requirements and quality attributes to architectural choices.
+- Monolith versus modular monolith versus microservices.
+- Synchronous versus asynchronous communication.
+- Relational versus document/search/object storage.
+- CQRS and Event Sourcing justification.
+- Cache boundaries, consistency guarantees, and data ownership.
+- Security and observability as architecture concerns.
+- Record alternatives, rejected options, assumptions, and consequences.
+- Estimate operational complexity and total cost of ownership.
+- Revisit decisions when constraints change.
+
+PHASE 07 PRACTICAL WORK
+- Model a business domain using Event Storming and identify bounded contexts.
+- Design aggregates and invariants for one workflow.
+- Implement a modular monolith with enforced module boundaries.
+- Write ADRs comparing monolith, modular monolith, and microservices.
+- Design a safe extraction of one module into a separate service.
+
+PHASE 07 EXIT CRITERIA
+- Design a modular application with explicit boundaries.
+- Model a business domain using strategic and tactical DDD where appropriate.
+- Explain Clean, Onion, and Hexagonal Architecture without treating names as magic.
+- Decide whether CQRS, Event Sourcing, or Microservices are justified.
+- Document architecture decisions and their trade-offs.
+
+========================================================================
+PHASE 08 — DISTRIBUTED SYSTEMS AND MESSAGING
+========================================================================
+Priority: Critical
+Prerequisites: Networking, database transactions, ASP.NET Core, and architecture.
+Purpose: Understand partial failure, consistency, messaging, coordination, and
+communication between independent processes and services.
+
+8.1 DISTRIBUTED SYSTEMS FOUNDATIONS
+- Nodes, networks, independent processes, and independent failure.
+- Partial failure and why a remote timeout does not prove the remote operation failed.
+- Network partitions, latency, jitter, packet loss, and unreliable communication.
+- Failure detection limitations and timeouts as imperfect suspicions.
+- Fault tolerance, availability, reliability, scalability, replication, and partitioning.
+- CAP theorem and correct interpretation under network partition.
+- PACELC and latency/consistency trade-offs.
+- Consistency models: strong, eventual, causal, linearizable, sequential.
+- Read-your-writes, monotonic reads, and session guarantees.
+- Quorums, leader/follower, split brain, and coordination.
+- Clock skew, physical clocks, logical clocks, Lamport clocks, vector clocks concepts.
+- Idempotency, duplicate delivery, ordering, and delivery guarantees.
+- At-most-once and at-least-once; limits of exactly-once claims.
+
+8.2 SYNCHRONOUS SERVICE COMMUNICATION
+- REST and gRPC between services.
+- Request-response coupling and dependency chains.
+- HTTP/2, HTTP/3, connection pooling, and streaming considerations.
+- Timeout budgets and deadline propagation.
+- Retry amplification and retry storms.
+- Circuit breakers, bulkheads, and concurrency limits.
+- Service discovery and load balancing.
+- API Gateway and Backend for Frontend.
+- Client-side versus server-side load balancing.
+- Contract evolution and backward compatibility.
+- Failure propagation and graceful degradation.
+- When synchronous calls are simpler and safer than messaging.
+
+8.3 ASYNCHRONOUS MESSAGING CONCEPTS
+- Broker responsibilities and decoupling.
+- Queue versus topic; point-to-point versus publish-subscribe.
+- Producer, consumer, exchange, routing key, binding, and queue.
+- Acknowledgements, prefetch, redelivery, and retries.
+- Dead-letter queues, TTL, delayed delivery, and poison messages.
+- Ordering guarantees and their limits.
+- Competing consumers, consumer groups, and partitioned logs.
+- Backpressure and load leveling.
+- Payload size, serialization, schema evolution, and compatibility.
+- Correlation ID, causation ID, trace context, and message metadata.
+- Delivery guarantees and application-level idempotency.
+
+8.4 RABBITMQ DEEP DIVE
+- Broker architecture and connection/channel distinction.
+- Exchanges: direct, topic, fanout, headers.
+- Queues, bindings, routing keys, and routing behavior.
+- Durable versus transient queues and persistent messages.
+- Publisher confirms and consumer acknowledgements.
+- Prefetch/QoS and consumer throughput.
+- Requeue behavior, dead-letter exchanges, TTL, and delayed messages.
+- Quorum queues and high-availability concepts.
+- Ordering limitations and redelivery effects.
+- Connection recovery and network failure behavior.
+- Monitoring, management UI, queue depth, unacked messages, and consumers.
+- RabbitMQ failure scenarios and MassTransit integration.
+- Consumer idempotency and duplicate message handling.
+
+8.5 APACHE KAFKA DEEP DIVE
+- Distributed append-only log and topic/partition model.
+- Brokers, clusters, replication factor, leader and follower replicas.
+- Producer acknowledgements, idempotence, and batching.
+- Consumer groups, offsets, commits, and rebalancing.
+- Ordering within a partition and partition-key selection.
+- Retention, compaction, and log segments.
+- Delivery semantics and transaction boundaries.
+- Schema Registry concepts and payload evolution.
+- Consumer lag, hot partitions, and throughput tuning.
+- Kafka Connect and Kafka Streams overview.
+- Kafka versus RabbitMQ: workload, retention, replay, routing, and operations.
+
+8.6 REDIS AND DISTRIBUTED COORDINATION
+- Redis architecture and event-loop concepts.
+- Strings, hashes, lists, sets, sorted sets, streams, and probabilistic structures.
+- TTL, expiration, eviction policies, and memory management.
+- Persistence: RDB and AOF concepts.
+- Replication, Sentinel, and Cluster.
+- Pub/Sub versus Streams.
+- Cache-aside, read-through, write-through, and write-behind.
+- Cache invalidation, stale data, stampede, penetration, and hot keys.
+- Distributed locks, lease expiry, ownership tokens, and fencing tokens.
+- Why a distributed lock is not a universal correctness mechanism.
+- Rate limiting and atomic Redis operations.
+
+8.7 DISTRIBUTED TRANSACTION PATTERNS
+- Why a local ACID transaction does not span independent services.
+- Dual-write problem and failure windows.
+- Two-phase commit concepts, coordinator, blocking, and operational limitations.
+- Saga pattern: choreography versus orchestration.
+- Compensating actions and business-level reversibility.
+- Transactional Outbox and atomic persistence of business state plus event.
+- Polling publisher and Change Data Capture concepts.
+- Inbox pattern, deduplication, and idempotent consumers.
+- Retry with exponential backoff and jitter.
+- Dead-letter handling and poison-message remediation.
+- Reconciliation jobs and repair workflows.
+- Process managers and long-running business processes.
+- Eventual consistency and user experience implications.
+
+8.8 RESILIENCE AND DISTRIBUTED OPERATIONS
+- Timeout budgets and deadline propagation.
+- Retry policies, backoff, jitter, retry budgets, and idempotency.
+- Circuit breaker states and half-open behavior.
+- Bulkhead isolation and resource pools.
+- Rate limiting, load shedding, and admission control.
+- Backpressure and queue-depth management.
+- Graceful degradation and fallback correctness.
+- Failover, health checks, and dependency health.
+- Disaster recovery and recovery testing.
+- Chaos testing and controlled fault injection.
+- Distributed tracing, correlation IDs, and causality.
+- Incident analysis and operational runbooks.
+
+PHASE 08 PRACTICAL WORK
+- Build two services communicating synchronously and document failure modes.
+- Add RabbitMQ messaging with acknowledgement, retry, and dead-letter behavior.
+- Implement Outbox + Inbox + idempotent consumer.
+- Simulate duplicate delivery, delayed delivery, broker outage, and consumer crash.
+- Implement a Saga for a workflow with a compensating action.
+- Compare RabbitMQ and Kafka for a concrete workload.
+
+PHASE 08 EXIT CRITERIA
+- Design service communication with explicit failure behavior.
+- Explain consistency and delivery guarantees accurately.
+- Implement idempotent consumers and an outbox workflow.
+- Choose RabbitMQ, Kafka, Redis, REST, or gRPC based on requirements.
+- Diagnose duplicate messages, consumer lag, retries, and partial failures.
+
+========================================================================
+PHASE 09 — SYSTEM DESIGN AND LARGE-SCALE ARCHITECTURE
+========================================================================
+Priority: Critical
+Prerequisites: Phases 01–08
+Purpose: Translate product requirements into a complete, measurable, secure,
+reliable, scalable, and operable system design.
+
+9.1 REQUIREMENT DISCOVERY
+- Clarify product goals, users, actors, and critical journeys.
+- Functional and non-functional requirements.
+- Scope, assumptions, constraints, dependencies, and unknowns.
+- Traffic patterns, read/write ratios, peak periods, and burst behavior.
+- Data retention, consistency, availability, and latency expectations.
+- Security, privacy, compliance, and audit requirements.
+- Cost limits, team capability, operational maturity, and delivery timeline.
+- Separate must-have requirements from optional future capabilities.
+- Convert vague statements such as “fast” or “highly available” into measurable targets.
+
+9.2 CAPACITY ESTIMATION AND BACK-OF-THE-ENVELOPE MATH
+- Daily active users and monthly active users.
+- Requests per second, peak-to-average ratio, and concurrency.
+- Read/write throughput and request fan-out.
+- Data size per record, storage growth, and retention.
+- Replication overhead, backups, and archival growth.
+- Network bandwidth and payload-size estimation.
+- Cache capacity and hit-rate assumptions.
+- Queue throughput, consumer capacity, and lag.
+- Database connection capacity and query concurrency.
+- CPU and memory estimation; safety margins.
+- Validate estimates with load tests and production measurements.
+
+9.3 API, DOMAIN, AND DATA DESIGN
+- Identify entities, aggregates, relationships, and ownership.
+- API resources, commands, queries, and event contracts.
+- Pagination, filtering, sorting, search, and idempotency.
+- Authentication, authorization, and tenant boundaries.
+- Read/write paths and data consistency requirements.
+- Schema ownership, index strategy, partition keys, and data lifecycle.
+- Auditability, retention, deletion, and privacy requirements.
+- Migration and backward compatibility.
+- Design API and data contracts before selecting infrastructure.
+
+9.4 SCALABILITY AND TRAFFIC MANAGEMENT
+- Vertical versus horizontal scaling.
+- Stateless application instances and externalized state.
+- Layer 4 versus Layer 7 load balancing.
+- Reverse proxies, health-aware routing, and connection draining.
+- Sticky sessions and their drawbacks.
+- Autoscaling signals and scale-out delay.
+- Queue-based load leveling and admission control.
+- Rate limiting, backpressure, and load shedding.
+- CDN and edge caching.
+- Read replicas, partitioning, sharding, and hot partitions.
+- Fan-out/fan-in and read-heavy versus write-heavy systems.
+- Identify the bottleneck before scaling the wrong component.
+
+9.5 CACHING ARCHITECTURE
+- Browser/client, CDN, reverse proxy, application, distributed, and database caches.
+- Cache-aside, read-through, write-through, and write-behind.
+- Cache key design and tenant/user variation.
+- TTL, stale-while-revalidate concepts, and invalidation.
+- Versioned keys and schema changes.
+- Cache stampede, thundering herd, penetration, and hot-key mitigation.
+- Negative caching and cache warming.
+- Consistency, stale reads, and read-after-write behavior.
+- Cache observability: hit rate, misses, evictions, latency, and memory.
+
+9.6 DATA SCALING AND STORAGE
+- Relational versus document versus key-value versus search storage.
+- Object storage and metadata separation.
+- Replication, read replicas, synchronous and asynchronous replication.
+- Range/hash partitioning and sharding.
+- Shard-key selection, rebalancing, and cross-shard queries.
+- Distributed joins and data locality.
+- CQRS read models and materialized views.
+- Archival, cold storage, retention, and deletion.
+- Backup, restore, PITR, and data migration at scale.
+- Search indexing and index freshness.
+
+9.7 HIGH AVAILABILITY AND RELIABILITY
+- Availability, reliability, durability, and fault tolerance.
+- Uptime calculations and error budgets.
+- Redundancy and single points of failure.
+- Active-active versus active-passive.
+- Leader election, failover, failback, and split-brain risk.
+- Health checks, graceful degradation, and fault isolation.
+- Circuit breakers, retry budgets, and bulkheads.
+- Disaster Recovery: RTO and RPO.
+- Backup verification and recovery drills.
+- Multi-zone and multi-region architecture.
+- Dependency failure analysis and cascading failures.
+
+9.8 SECURITY AND MULTI-TENANCY IN SYSTEM DESIGN
+- Trust boundaries and threat modeling.
+- Identity, authorization, and ownership boundaries.
+- Tenant isolation strategies: shared database, schema per tenant, database per tenant.
+- Tenant-aware cache keys, messaging, search, and background jobs.
+- Prevent cross-tenant data leakage.
+- Encryption at rest and in transit.
+- Secret management and key rotation.
+- Audit trails, data residency, and retention.
+- Abuse prevention, per-tenant rate limits, and noisy-neighbor mitigation.
+
+9.9 DEPLOYMENT AND SYSTEM EVOLUTION
+- Deployment topology and environment strategy.
+- Rolling, blue-green, and canary deployment.
+- Feature flags and progressive delivery.
+- Backward-compatible database changes and expand-contract migrations.
+- Zero-downtime deployment and connection draining.
+- Rollback versus roll-forward decisions.
+- Service/API version compatibility.
+- Deprecation and migration plans.
+- Strangler Fig modernization and legacy integration.
+- Operational readiness review and launch checklist.
+
+9.10 SYSTEM DESIGN CASE STUDIES
+For every case study, produce:
+- Functional and non-functional requirements.
+- Traffic, storage, and capacity estimates.
+- API contracts and data model.
+- Architecture diagram and request/data flow.
+- Consistency and transaction strategy.
+- Scaling and caching strategy.
+- Failure analysis and recovery behavior.
+- Security and tenant-isolation model.
+- Observability and deployment plan.
+- Cost estimate, alternatives, and trade-off explanation.
+
+Suggested case studies, increasing in complexity:
+- URL shortener with redirect analytics.
+- Rate limiter and API gateway.
+- Notification delivery platform.
+- File/document storage service.
+- Appointment/booking system with conflict prevention.
+- Order/payment workflow with Saga and idempotency.
+- Multi-tenant SaaS backend.
+- Audit/event ingestion pipeline.
+- Search service with indexing and eventual consistency.
+- Real-time presence or live status system.
+- Large reporting/read-model platform.
+
+PHASE 09 EXIT CRITERIA
+- Lead a system-design discussion from requirements to deployment.
+- Estimate capacity with explicit assumptions.
+- Explain bottlenecks, failure modes, consistency, and security.
+- Defend architecture choices with trade-offs and cost implications.
+- Produce diagrams and a design document another engineer can implement.
+
+========================================================================
+PHASE 10 — PERFORMANCE ENGINEERING AND OBSERVABILITY
+========================================================================
+Priority: High
+Prerequisites: Phases 03–09
+Purpose: Measure real behavior, find bottlenecks, improve latency and throughput,
+and operate systems using logs, metrics, traces, profiles, and service-level objectives.
+
+10.1 PERFORMANCE FUNDAMENTALS
+- Latency, throughput, concurrency, utilization, and saturation.
+- Average versus median, percentiles, p95/p99, and tail latency.
+- Little's Law and its assumptions.
+- Queueing delay and why utilization near capacity causes disproportionate latency.
+- CPU-bound, I/O-bound, memory-bound, and lock-bound workloads.
+- Cold start, warm-up, steady state, and burst behavior.
+- Benchmarking versus load testing versus stress testing versus soak testing.
+- Coordinated omission and measurement pitfalls.
+- Establish a baseline and define a measurable performance objective.
+
+10.2 .NET PERFORMANCE INVESTIGATION
+- CPU profiling, allocation profiling, heap profiling, and thread profiling.
+- dotnet-counters, dotnet-trace, dotnet-dump, and runtime counters.
+- BenchmarkDotNet methodology and realistic workloads.
+- GC allocation rate, Gen 0/1/2 collections, LOH, and pause time.
+- ThreadPool queue length, thread count, and starvation signals.
+- Async overhead, sync-over-async, and blocking calls.
+- Lock contention and hot paths.
+- Serialization, reflection, LINQ, and allocation hot spots.
+- JIT warm-up, tiered compilation, and cold-start costs.
+- Optimize only after profiling and verify no correctness regression.
+
+10.3 ASP.NET CORE PERFORMANCE
+- Kestrel limits and connection handling.
+- Middleware cost and unnecessary per-request allocations.
+- HTTP connection reuse and HttpClientFactory.
+- Request body buffering versus streaming.
+- JSON serialization cost and source generation concepts.
+- Compression and payload size.
+- Output caching and response caching.
+- Rate limiting and concurrency limits.
+- Async I/O and thread-pool health.
+- Database round trips and N+1 query problems.
+- Request queueing, timeouts, and cancellation.
+- Load-test endpoints under realistic concurrency and payload sizes.
+
+10.4 DATABASE PERFORMANCE
+- Slow query identification and query-plan analysis.
+- Index design, statistics, and plan regressions.
+- Connection pool saturation.
+- Lock waits, deadlocks, long transactions, and blocking chains.
+- N+1 queries, over-fetching, and excessive round trips.
+- Pagination and keyset pagination.
+- Batch operations and bulk loading.
+- Read replicas and replication lag.
+- Cache effectiveness versus database load.
+- Database resource saturation: CPU, memory, I/O, and connections.
+
+10.5 CACHING AND PERFORMANCE TRADE-OFFS
+- Measure cache hit ratio and actual latency benefit.
+- Cache key correctness and invalidation complexity.
+- Local versus distributed cache latency.
+- Cache stampede prevention and request coalescing.
+- Serialization and network overhead in distributed cache.
+- Cache memory pressure and eviction.
+- Avoid caching authorization-sensitive or tenant-mixed data incorrectly.
+- Evaluate whether a database index is better than adding a cache.
+
+10.6 OBSERVABILITY FOUNDATIONS
+- Monitoring versus observability.
+- Logs, metrics, traces, profiles, and events.
+- Structured logging and semantic fields.
+- Correlation IDs, trace IDs, span IDs, and context propagation.
+- Distributed trace spans and parent-child relationships.
+- RED method: Rate, Errors, Duration.
+- USE method: Utilization, Saturation, Errors.
+- Golden signals and service-level indicators.
+- High-cardinality labels and metric cost.
+- Sampling strategies and trace completeness.
+- Avoid secrets and personal data in telemetry.
+
+10.7 OPENTELEMETRY IN .NET
+- OpenTelemetry architecture and signal model.
+- Instrumentation libraries and manual instrumentation.
+- Traces, metrics, and logs.
+- Activity, ActivitySource, Meter, instruments, and baggage.
+- Resource attributes and service identity.
+- Context propagation across HTTP, messaging, and background jobs.
+- OTLP exporters and collector/agent architecture.
+- Sampling: head-based and tail-based concepts.
+- Semantic conventions and naming.
+- Instrument ASP.NET Core, HttpClient, EF Core, database, Redis, and messaging.
+- Diagnose missing spans, broken trace context, and duplicate instrumentation.
+
+10.8 LOGGING, METRICS, AND TRACING STACKS
+- Serilog and structured logging.
+- Log levels, event IDs, enrichers, and sinks.
+- Prometheus scraping and metric types: counter, gauge, histogram, summary concepts.
+- Grafana dashboards, variables, and alert visualization.
+- Loki labels, log streams, and query concepts.
+- Tempo trace storage and trace-to-log navigation.
+- Grafana Alloy / OpenTelemetry Collector pipeline concepts.
+- Retention, storage sizing, and telemetry cost.
+- Alert rules, notification routing, and actionable alerts.
+- Avoid dashboards that display data without an operational question.
+
+10.9 SLO, SLI, SLA, AND INCIDENT RESPONSE
+- Service Level Indicator, Objective, and Agreement.
+- Availability and latency SLOs.
+- Error budgets and release decisions.
+- Burn-rate alerts and multi-window alerting concepts.
+- Alert fatigue and actionable alert design.
+- Incident severity, roles, communication, and timelines.
+- Runbooks and operational ownership.
+- Root cause analysis versus blame.
+- Postmortems, corrective actions, and verification.
+- Capacity planning and performance regression monitoring.
+
+10.10 LOAD TESTING AND CAPACITY VALIDATION
+- Workload models and realistic traffic distributions.
+- Open versus closed workload models.
+- Ramp-up, steady-state, spike, stress, and soak tests.
+- k6, JMeter, or equivalent tooling concepts.
+- Test data realism and environment isolation.
+- Measure p50/p95/p99, throughput, errors, CPU, memory, and database load.
+- Identify bottleneck migration as one layer is optimized.
+- Define pass/fail thresholds before running tests.
+- Compare before/after using repeatable methodology.
+
+PHASE 10 PRACTICAL WORK
+- Add OpenTelemetry traces and metrics to a sample ASP.NET Core service.
+- Export telemetry to a local collector and a dashboard/log/trace backend.
+- Create dashboards for RED and USE signals.
+- Load-test an endpoint and identify the dominant bottleneck.
+- Fix one measured database or allocation issue and compare results.
+- Define an SLO and create one actionable alert with a runbook.
+
+PHASE 10 EXIT CRITERIA
+- Profile an application and identify the actual bottleneck.
+- Explain latency percentiles, throughput, saturation, and queueing.
+- Implement useful logs, metrics, and distributed traces.
+- Build actionable dashboards and alerts.
+- Use SLOs and load tests to guide operational and performance decisions.
+
+========================================================================
+PHASE 11 — SECURITY ENGINEERING
+========================================================================
+Priority: Critical
+Prerequisites: Phases 04–10; security principles apply from the beginning.
+Purpose: Design secure APIs and systems by understanding threats, trust boundaries,
+identity, authorization, data protection, and secure operational practices.
+
+11.1 SECURITY FOUNDATIONS AND THREAT MODELING
+- Confidentiality, Integrity, Availability (CIA).
+- Authentication, authorization, accounting/auditing, and non-repudiation concepts.
+- Assets, actors, trust boundaries, attack surfaces, and entry points.
+- Threat modeling with STRIDE concepts.
+- Abuse cases and attacker goals.
+- Risk = likelihood and impact; prioritization.
+- Security requirements and secure defaults.
+- Principle of least privilege and defense in depth.
+- Secure failure behavior and avoiding fail-open authorization.
+- Security review during design, implementation, deployment, and operation.
+
+11.2 WEB AND API VULNERABILITIES
+- OWASP Top 10 concepts and API Security Top 10.
+- Injection: SQL, command, LDAP, and template injection.
+- Broken access control and IDOR/BOLA.
+- Authentication and session failures.
+- Security misconfiguration.
+- Cryptographic failures and weak key handling.
+- SSRF and unsafe outbound URL fetching.
+- XSS: reflected, stored, and DOM-based.
+- CSRF and SameSite/cookie protections.
+- Clickjacking and security headers.
+- Path traversal and unsafe file handling.
+- Deserialization risks and unsafe polymorphic payloads.
+- Mass assignment and over-posting.
+- Denial of Service and resource exhaustion.
+- Rate limiting and abuse controls.
+
+11.3 IDENTITY, AUTHENTICATION, AND TOKEN SECURITY
+- Password storage: modern password hashing, salt, work factor, and migration.
+- Multi-factor authentication and recovery risks.
+- Sessions, cookies, secure/HttpOnly/SameSite flags.
+- OAuth 2.0 roles, grants, scopes, and authorization server.
+- OpenID Connect and ID tokens versus access tokens.
+- JWT structure, signing, encryption distinction, and validation.
+- Issuer, audience, expiry, not-before, signing key, and algorithm validation.
+- Refresh token rotation, reuse detection, and revocation.
+- Token storage risks in browser and server environments.
+- Key rotation, JWKS, asymmetric signing, and secret protection.
+- Avoid trusting decoded-but-unvalidated token content.
+
+11.4 AUTHORIZATION AND ACCESS CONTROL
+- RBAC, ABAC, ReBAC, and permission-based models.
+- Claims, roles, policies, requirements, and handlers.
+- Resource-based authorization and ownership.
+- Tenant isolation and authorization scoping.
+- Object-level and function-level access control.
+- Least privilege and separation of duties.
+- Default deny and explicit allow.
+- Prevent horizontal and vertical privilege escalation.
+- Authorization testing and negative test cases.
+- Audit access decisions without leaking sensitive data.
+
+11.5 DATA PROTECTION AND CRYPTOGRAPHY
+- Encryption at rest versus in transit.
+- Symmetric and asymmetric cryptography.
+- Hashing, HMAC, digital signatures, and key derivation.
+- Password hashing versus general-purpose hashing.
+- TLS certificate validation and trust chains.
+- Key management, rotation, storage, and access boundaries.
+- Secrets management and avoiding secrets in source control/logs.
+- Data classification and minimization.
+- PII handling, masking, retention, deletion, and audit.
+- Cryptographic agility and avoiding custom cryptography.
+
+11.6 SECURE CODING IN .NET
+- Parameterized SQL and ORM query safety.
+- Input validation, canonicalization, and output encoding.
+- Safe file upload and download.
+- Path normalization and storage outside executable web roots.
+- HttpClient SSRF controls and destination allowlists.
+- Secure XML/JSON parsing and payload size limits.
+- Secure random number generation.
+- Data Protection APIs and key-ring persistence.
+- Security headers, HTTPS enforcement, and HSTS.
+- CORS configuration without wildcard credential mistakes.
+- Exception handling that does not disclose internals.
+- Dependency and package vulnerability management.
+
+11.7 INFRASTRUCTURE AND SUPPLY-CHAIN SECURITY
+- Container image provenance and minimal base images.
+- Non-root containers and filesystem permissions.
+- Secret injection and rotation.
+- Network segmentation and firewall rules.
+- Database least privilege and service identities.
+- CI/CD permissions and protected deployment environments.
+- Dependency pinning, lock files, SBOM, and vulnerability scanning.
+- Signed artifacts and image scanning concepts.
+- Build pipeline integrity and software supply-chain risks.
+- Audit logs and security monitoring.
+
+11.8 SECURITY TESTING AND INCIDENT RESPONSE
+- Static Application Security Testing (SAST).
+- Dynamic Application Security Testing (DAST).
+- Software Composition Analysis (SCA).
+- Secret scanning and infrastructure scanning.
+- Penetration testing scope and authorization.
+- Fuzz testing and malformed-input testing.
+- Threat-model review and security regression tests.
+- Incident detection, containment, eradication, and recovery.
+- Credential rotation and breach response.
+- Evidence preservation and post-incident corrective actions.
+
+PHASE 11 PRACTICAL WORK
+- Threat-model a multi-tenant ASP.NET Core API.
+- Implement resource-based authorization and tests for cross-tenant access.
+- Secure file upload and outbound HTTP integration.
+- Review JWT validation and refresh-token lifecycle.
+- Add dependency scanning and secret scanning to a CI pipeline.
+- Conduct an authorized security review of a local test application.
+
+PHASE 11 EXIT CRITERIA
+- Identify trust boundaries and realistic threats.
+- Design authentication and authorization correctly.
+- Prevent common API vulnerabilities and tenant data leakage.
+- Handle secrets, cryptography, and sensitive data safely.
+- Integrate security testing and incident readiness into delivery.
+
+========================================================================
+PHASE 12 — DEVOPS, CONTAINERS, CLOUD NATIVE, AND DELIVERY
+========================================================================
+Priority: High
+Prerequisites: ASP.NET Core, databases, networking, observability, and security basics.
+Purpose: Build, package, deploy, scale, monitor, and recover backend services reliably.
+The objective is engineering fluency, not memorizing every cloud vendor.
+
+12.1 LINUX AND SERVER FUNDAMENTALS
+- Linux filesystem hierarchy, users, groups, permissions, and ownership.
+- Processes, signals, services, systemd, and logs.
+- Environment variables, shell basics, pipes, and exit codes.
+- File permissions, executable bits, and process identity.
+- CPU, memory, disk, and network inspection.
+- DNS, routing, firewall, ports, and listening sockets.
+- SSH keys, host verification, and secure remote access.
+- Disk space, inode exhaustion, file descriptors, and process limits.
+- Troubleshoot a service that fails to start or cannot reach a dependency.
+
+12.2 DOCKER FUNDAMENTALS
+- Container versus virtual machine.
+- Image, container, registry, layer, and writable container layer.
+- Docker Engine, daemon, client, and container runtime concepts.
+- Dockerfile instructions: FROM, WORKDIR, COPY, RUN, ENV, ARG, USER, ENTRYPOINT, CMD.
+- Build context and .dockerignore.
+- Image layers, caching, and reproducible builds.
+- Ports and port publishing.
+- Environment variables and configuration injection.
+- Volumes and bind mounts; persistence and ownership.
+- Container networks, bridge networks, DNS, and service-to-service communication.
+- Logs, exec, inspect, stats, stop, restart, and cleanup.
+- Resource limits and container health checks.
+- Non-root execution and image hardening.
+- Multi-stage builds for ASP.NET Core.
+- Image tags, digests, registries, and image lifecycle.
+
+12.3 DOCKER COMPOSE AND LOCAL ENVIRONMENTS
+- Compose services, networks, volumes, configs, and secrets concepts.
+- Dependency ordering versus readiness.
+- Health checks and service startup behavior.
+- Environment-specific Compose files.
+- Profiles and local development dependencies.
+- Database initialization and persistent volumes.
+- Networking between API, database, Redis, broker, and telemetry services.
+- Logs and troubleshooting in multi-container applications.
+- Avoid hard-coded container IP addresses.
+- Reproducible local development environments.
+
+12.4 CI/CD AND BUILD ENGINEERING
+- Continuous Integration versus Continuous Delivery/Deployment.
+- Pipeline stages: restore, build, test, scan, package, publish, deploy.
+- Build artifacts and immutable artifact promotion.
+- Git branching strategies and trunk-based development concepts.
+- Pull request checks and required quality gates.
+- Environment variables, secrets, and protected variables.
+- Caching NuGet packages and build outputs safely.
+- Versioning, tags, release notes, and artifact traceability.
+- Database migration deployment strategy.
+- Deployment approvals, rollback, and roll-forward.
+- GitHub Actions/GitLab CI concepts; learn transferable pipeline principles.
+- Pipeline failure diagnosis and build reproducibility.
+
+12.5 DEPLOYMENT AND REVERSE PROXY
+- Kestrel behind reverse proxy.
+- Nginx, YARP, and ingress/gateway responsibilities.
+- TLS termination and certificate lifecycle.
+- Forwarded headers and trusted proxy configuration.
+- DNS records and domain routing.
+- Environment-specific configuration and secrets.
+- Process supervision and graceful shutdown.
+- Blue-green, rolling, and canary deployment.
+- Health checks, readiness, and connection draining.
+- Zero-downtime database changes.
+- Static assets and CDN concepts.
+
+12.6 CLOUD FUNDAMENTALS
+- IaaS, PaaS, SaaS, and managed services.
+- Regions, availability zones, and fault domains.
+- Virtual networks, subnets, route tables, gateways, and security groups.
+- Load balancers and managed ingress.
+- Compute instances, containers, and managed container platforms.
+- Managed databases, object storage, cache, and messaging.
+- IAM roles, service identities, and least privilege.
+- Secrets managers and key vault concepts.
+- Cloud monitoring, logging, and cost controls.
+- Shared responsibility model.
+- Vendor lock-in, portability, and build-versus-buy trade-offs.
+- Learn one cloud provider deeply enough to deploy and operate a representative system.
+
+12.7 KUBERNETES FUNDAMENTALS
+- Why orchestration exists and what Kubernetes does not solve.
+- Cluster, control plane, worker node, and kubelet.
+- API Server, scheduler, controller manager, and etcd concepts.
+- Pod, container, sidecar, init container, and pod lifecycle.
+- Deployment, ReplicaSet, StatefulSet, DaemonSet, and Job/CronJob.
+- Service types: ClusterIP, NodePort, LoadBalancer.
+- DNS and service discovery.
+- Ingress and Gateway API concepts.
+- ConfigMap and Secret; secure handling limitations.
+- Volumes, PersistentVolume, PersistentVolumeClaim, and StorageClass.
+- Requests, limits, QoS classes, and resource pressure.
+- Liveness, readiness, and startup probes.
+- Rolling updates, rollback, and deployment strategy.
+- Namespaces, labels, selectors, and annotations.
+- RBAC, ServiceAccounts, and network policies.
+- Horizontal Pod Autoscaler and cluster autoscaling concepts.
+- Pod disruption budgets and graceful termination.
+- Debugging: get, describe, logs, exec, events, and resource inspection.
+
+12.8 KUBERNETES OPERATIONS AND ADVANCED TOPICS
+- Helm charts, values, templates, and release management.
+- Kustomize and environment overlays.
+- Operators and custom resources concepts.
+- Stateful workloads and database deployment trade-offs.
+- Secrets encryption and external secret managers.
+- Network policies and service-to-service security.
+- Ingress controllers and TLS automation.
+- Persistent storage behavior and backup/restore.
+- Autoscaling signals and resource tuning.
+- Scheduling constraints, affinity, anti-affinity, taints, and tolerations.
+- Pod security standards and admission controls.
+- Cluster upgrades and version compatibility.
+- Multi-cluster and disaster recovery concepts.
+- Avoid deploying a database to Kubernetes without understanding its operational requirements.
+
+12.9 INFRASTRUCTURE AS CODE AND CONFIGURATION
+- Desired-state infrastructure and declarative configuration.
+- Terraform concepts: providers, resources, state, modules, plan, apply, destroy.
+- State security, locking, drift, and import.
+- Environment separation and reusable modules.
+- Configuration drift and reconciliation.
+- Ansible concepts for configuration management.
+- Policy as code and infrastructure validation.
+- Review infrastructure changes like application code.
+- Avoid manual production changes that cannot be reproduced.
+
+12.10 RELEASE, RELIABILITY, AND COST MANAGEMENT
+- Release readiness and operational checklist.
+- Rollback and roll-forward decision-making.
+- Deployment observability and change correlation.
+- Capacity and autoscaling cost.
+- Resource requests/limits and waste.
+- Cloud cost allocation, tagging, and budgets.
+- Backup/restore drills and disaster recovery.
+- Incident response and on-call practices.
+- Reliability trade-offs and service ownership.
+- Platform engineering and paved-road concepts.
+
+PHASE 12 PRACTICAL WORK
+- Containerize an ASP.NET Core API using a multi-stage Dockerfile.
+- Run API, PostgreSQL, Redis, RabbitMQ, and observability services with Compose.
+- Build a CI pipeline that tests, scans, builds, and publishes an immutable image.
+- Deploy the service to a local Kubernetes cluster.
+- Configure probes, resources, secrets, ingress, and rolling updates.
+- Simulate a failed deployment and perform rollback.
+- Document a backup and restore procedure.
+
+PHASE 12 EXIT CRITERIA
+- Build secure, reproducible container images.
+- Operate a multi-container local environment.
+- Design and troubleshoot a CI/CD pipeline.
+- Deploy and diagnose an application on Kubernetes.
+- Understand cloud networking, IAM, storage, reliability, and cost fundamentals.
+- Explain the operational trade-offs of the platform being used.
+
+========================================================================
+PHASE 13 — TECHNICAL LEADERSHIP AND ENGINEERING MANAGEMENT
+========================================================================
+Priority: Critical for Tech Lead readiness
+Prerequisites: Continuous practice throughout all phases; formal study after strong engineering foundations.
+Purpose: Move from being an engineer who completes assigned tasks to an engineer who
+owns technical outcomes, guides design, raises team quality, and makes sustainable decisions.
+
+13.1 ROLE OF A TECH LEAD
+- Difference between Senior Engineer, Tech Lead, Staff Engineer, Architect, and Engineering Manager.
+- Technical leadership versus people management.
+- Ownership of technical direction, delivery quality, and engineering health.
+- Balance hands-on coding, design, review, mentoring, and coordination.
+- Understand team and product context before prescribing architecture.
+- Lead through clarity, evidence, and influence rather than title.
+- Recognize when to delegate and when direct intervention is necessary.
+- Avoid becoming the only person who understands the system.
+
+13.2 TECHNICAL DECISION-MAKING
+- Clarify problem, constraints, stakeholders, and success criteria.
+- Identify alternatives and compare trade-offs.
+- Evaluate complexity, reliability, performance, security, cost, and maintainability.
+- Distinguish reversible from irreversible decisions.
+- Use prototypes to reduce uncertainty.
+- Record decisions with ADRs.
+- Communicate uncertainty and assumptions explicitly.
+- Revisit decisions when evidence changes.
+- Avoid technology choices driven by hype or personal preference.
+
+13.3 SYSTEM AND CODE REVIEW
+- Review architecture, module boundaries, APIs, data models, and deployment plans.
+- Review code for correctness, clarity, security, performance, and operability.
+- Review tests for meaningful coverage and deterministic behavior.
+- Identify concurrency, transaction, and failure-mode defects.
+- Give specific, respectful, actionable feedback.
+- Distinguish blocking defects from suggestions.
+- Avoid style-only review when automated tooling can enforce conventions.
+- Encourage shared ownership and knowledge transfer.
+- Build review checklists appropriate to the system.
+
+13.4 TECHNICAL PLANNING AND DELIVERY
+- Break initiatives into milestones, deliverables, and vertical slices.
+- Identify dependencies, risks, and critical paths.
+- Estimate with uncertainty rather than false precision.
+- Define acceptance criteria and definition of done.
+- Balance technical debt and feature delivery.
+- Plan migrations and incremental modernization.
+- Coordinate API, database, frontend, and infrastructure changes.
+- Manage scope and communicate trade-offs early.
+- Use delivery metrics carefully; avoid vanity metrics and individual productivity scoring.
+
+13.5 MENTORING AND ENGINEER DEVELOPMENT
+- Assess current skill and learning goals.
+- Explain concepts through mental models, examples, and guided questions.
+- Delegate tasks with context, boundaries, and expected outcomes.
+- Pair program and conduct design walkthroughs.
+- Give feedback focused on behavior and impact.
+- Create opportunities for engineers to own components.
+- Encourage documentation and knowledge sharing.
+- Build a team that can operate without constant Tech Lead intervention.
+- Handle disagreement and different experience levels constructively.
+
+13.6 COMMUNICATION AND TECHNICAL WRITING
+- Write clear design documents and ADRs.
+- Explain architecture to engineers, product managers, and non-technical stakeholders.
+- Present options and consequences, not only a preferred answer.
+- Ask precise questions and surface hidden assumptions.
+- Communicate risks, blockers, and changes early.
+- Write incident updates, postmortems, and operational runbooks.
+- Facilitate design reviews and technical discussions.
+- Summarize decisions, owners, and next steps.
+
+13.7 INCIDENT AND PRODUCTION OWNERSHIP
+- Incident roles, severity, triage, communication, and escalation.
+- Stabilize service before pursuing perfect root-cause understanding.
+- Use logs, metrics, traces, profiles, and recent changes.
+- Form hypotheses and test them systematically.
+- Distinguish symptom, contributing factor, and root cause.
+- Create corrective actions with owners and deadlines.
+- Conduct blameless postmortems.
+- Improve runbooks, alerts, tests, and architecture after incidents.
+- Practice game days and disaster-recovery exercises.
+
+13.8 ENGINEERING STANDARDS AND GOVERNANCE
+- Coding standards, repository conventions, and architecture boundaries.
+- Definition of done and quality gates.
+- Testing strategy and minimum expectations.
+- Dependency management and security policy.
+- API and database migration standards.
+- Observability requirements for new services.
+- Documentation standards and ownership.
+- Release management and operational readiness.
+- Technical debt prioritization.
+- Avoid process that creates bureaucracy without reducing risk.
+
+13.9 TEAM AND SYSTEM ARCHITECTURE OWNERSHIP
+- Align bounded contexts with ownership where possible.
+- Identify single points of knowledge and operational ownership.
+- Balance autonomy with consistency.
+- Define platform standards and paved roads.
+- Evaluate build versus buy and vendor lock-in.
+- Plan long-term evolution and deprecation.
+- Coordinate cross-team contracts.
+- Manage architecture drift and fitness functions.
+- Keep the system understandable as the team grows.
+
+13.10 PERSONAL TECH LEAD PORTFOLIO
+Create evidence of capability, not only a list of technologies:
+- One production-quality .NET service with tests, security, observability, and deployment.
+- One architecture document with requirements, diagrams, ADRs, and trade-offs.
+- One system-design case study with capacity estimates and failure analysis.
+- One distributed workflow using messaging, Outbox/Inbox, idempotency, and recovery.
+- One performance investigation with before/after measurements.
+- One incident postmortem and corrective-action plan.
+- One example of mentoring, code review, or engineering standards.
+- A concise explanation of decisions, alternatives, and lessons learned.
+
+PHASE 13 EXIT CRITERIA
+- Make and communicate technical decisions with evidence.
+- Review architecture and code constructively.
+- Delegate work while preserving clear ownership.
+- Guide incident response and continuous improvement.
+- Develop engineers and reduce team dependency on one person.
+- Own technical outcomes, not just code output.
+
+========================================================================
+CROSS-CUTTING ENGINEERING PRACTICES
+========================================================================
+
+A. DOCUMENTATION AND TECHNICAL READING
+- Read official Microsoft/.NET documentation and API references.
+- Read release notes and breaking changes before upgrading.
+- Inspect source code when behavior is unclear.
+- Read RFCs and standards when protocol behavior matters.
+- Evaluate technical articles critically; verify claims with experiments.
+- Record assumptions, discoveries, and unresolved questions.
+- Maintain a searchable personal engineering knowledge base.
+
+B. DEBUGGING AND INVESTIGATION
+- Reproduce a bug and create a minimal reproduction.
+- Use breakpoints, conditional breakpoints, watch windows, and call stacks.
+- Inspect memory, threads, tasks, and async call stacks.
+- Read logs, metrics, and traces together.
+- Form hypotheses and test one variable at a time.
+- Distinguish root cause from symptom.
+- Write regression tests after fixing defects.
+- Do not change production state during investigation without an approved plan.
+
+C. VERSION CONTROL AND COLLABORATION
+- Keep commits focused and meaningful.
+- Understand merge, rebase, cherry-pick, revert, and reset.
+- Review diffs before committing.
+- Use pull requests and clear descriptions.
+- Maintain code ownership and branch protections.
+- Resolve conflicts intentionally.
+- Tag releases and preserve traceability.
+- Keep documentation close to the code it describes.
+
+D. PROFESSIONAL COMMUNICATION
+- Explain a technical decision in plain language.
+- Write design documents and ADRs.
+- Present alternatives and trade-offs.
+- Ask precise questions.
+- Give and receive review feedback.
+- Communicate uncertainty.
+- Write incident reports and postmortems.
+- Record decisions, owners, and follow-up actions.
+
+E. ENGINEERING ECONOMICS
+- Infrastructure and cloud cost.
+- Operational complexity and maintenance cost.
+- Licensing and vendor lock-in.
+- Opportunity cost and delivery delay.
+- Build versus buy.
+- Total cost of ownership.
+- Cost of overengineering.
+- Cost of failure and recovery.
+- Optimize for sustainable outcomes, not theoretical elegance.
+
+========================================================================
+RECOMMENDED LEARNING ORDER AND PARALLEL TRACKS
+========================================================================
+
+MAIN SEQUENTIAL TRACK
+01. Computer Science & Engineering Fundamentals
+02. C# Deep Mastery
+03. .NET Runtime, CLR, and Internals
+04. ASP.NET Core Deep Mastery
+05. Database Engineering
+06. Software Engineering, Design Patterns, Testing, and Code Quality
+07. Software Architecture and Domain Design
+08. Distributed Systems and Messaging
+09. System Design and Large-Scale Architecture
+10. Performance Engineering and Observability
+11. Security Engineering
+12. DevOps, Containers, Cloud Native, and Delivery
+13. Technical Leadership and Engineering Management
+
+TOPICS THAT START EARLY AND CONTINUE
+- Git: start in Phase 01 and use daily.
+- SQL: start with simple queries early; deepen in Phase 05.
+- Testing: begin with C# exercises; formalize in Phase 06.
+- Security: apply secure coding from Phase 04; deepen in Phase 11.
+- Observability: learn debugging/logging early; deepen in Phase 10.
+- Docker: learn basic containers during Phase 04/05; deepen in Phase 12.
+- System design: practice small design questions after Phase 05; formalize in Phase 09.
+- Technical leadership: practice communication, documentation, and review throughout; formalize in Phase 13.
+
+========================================================================
+DEPTH GUIDELINES — WHAT TO MASTER AND WHAT TO KNOW PRACTICALLY
+========================================================================
+
+DEEP MASTERY
+- C# language and type system.
+- .NET runtime, GC, async, ThreadPool, and diagnostics.
+- ASP.NET Core request lifecycle, DI, security, and hosting.
+- SQL, relational modeling, transactions, indexing, and query plans.
+- EF Core behavior and performance.
+- Software design, testing, architecture, and DDD fundamentals.
+- Distributed systems principles and failure handling.
+- System design and trade-off analysis.
+- Debugging, performance, and security fundamentals.
+
+STRONG PRACTICAL COMPETENCE
+- PostgreSQL and one additional relational database engine.
+- Redis and one message broker deeply enough to operate it.
+- Docker, Compose, Kubernetes, and CI/CD.
+- OpenTelemetry, Prometheus, Grafana, and log/trace systems.
+- Cloud networking, identity, managed services, and cost controls.
+- Incident response, deployment, backup, and recovery.
+
+WORKING FAMILIARITY
+- Alternative cloud providers.
+- Alternative message brokers and database engines.
+- Specialized storage and search technologies.
+- Every architecture pattern or framework not required by the current system.
+- Niche tools that do not improve the engineering outcome.
+
+The goal is transferable engineering judgment, not memorizing every product or collecting certificates.
+
+========================================================================
+FINAL DEFINITION OF READINESS
+========================================================================
+
+You are approaching Backend Tech Lead readiness when you can:
+
+1. Explain the runtime and framework behavior behind your code.
+2. Design a domain model and enforce clear module boundaries.
+3. Build secure, testable, observable ASP.NET Core services.
+4. Design and tune relational data models and SQL workloads.
+5. Handle concurrency, transactions, messaging, and partial failures correctly.
+6. Design systems from requirements, estimates, constraints, and quality attributes.
+7. Diagnose production incidents using evidence.
+8. Deploy and operate services with repeatable delivery and recovery processes.
+9. Explain architecture decisions, alternatives, and trade-offs clearly.
+10. Guide other engineers, review work, delegate ownership, and improve team capability.
+
+A roadmap cannot guarantee a Tech Lead role by itself. The capability comes from repeated
+implementation, production ownership, debugging, design decisions, communication, and review.
+At 2–3 hours per day, prioritize consistent progress and mastery gates over rushing through phases.
